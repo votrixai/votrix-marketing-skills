@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scroll-Story Product Launch</title>
+  <style>
+    :root {
+      --bg: #0d0e10;
+      --fg: #f4f3ef;
+      --muted: #a6a49d;
+      --accent: #d95d39;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --t-feedback: 220ms;
+      --t-enter: 700ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, sans-serif; }
+
+    /* Default static version (no-JS, reduced motion, or slow connection) */
+    .film-static { display: grid; gap: 3rem; padding: 4rem 1.5rem; max-width: 1200px; margin: 0 auto; }
+    .film-static figure { margin: 0; display: grid; gap: 1rem; }
+    .film-static img { width: 100%; height: auto; display: block; border-radius: 6px; }
+    .film-static figcaption { font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 500; letter-spacing: -0.02em; }
+
+    /* Live sticky scroll-scrubbed version */
+    .film-live { position: relative; }
+    .film-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--bg); }
+    .film-sticky canvas,
+    .film-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .film-poster { transition: opacity 250ms var(--ease); pointer-events: none; }
+
+    /* Beat headlines positioned in clean negative-space zones */
+    .film-beat {
+      position: absolute;
+      max-width: min(34rem, 86vw);
+      margin: 0;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 400ms var(--ease), transform 400ms var(--ease);
+      pointer-events: none;
+      text-shadow: 0 2px 18px rgb(0 0 0 / 0.45);
+    }
+    .film-beat.is-on { opacity: 1; transform: none; }
+    .film-beat h2 { margin: 0; font-size: clamp(1.75rem, 4vw, 3.5rem); line-height: 1.08; letter-spacing: -0.03em; }
+    .film-beat p { margin: 0.75rem 0 0; font-size: clamp(0.95rem, 1.4vw, 1.15rem); color: var(--muted); }
+
+    /* Zone helpers matching your beat sheet */
+    .zone-bottom-left  { left: clamp(1.25rem, 6vw, 5rem); bottom: clamp(2rem, 8vh, 5rem); }
+    .zone-bottom-right { right: clamp(1.25rem, 6vw, 5rem); bottom: clamp(2rem, 8vh, 5rem); text-align: right; }
+    .zone-center-bottom { left: 50%; bottom: clamp(2rem, 8vh, 5rem); transform: translate(-50%, 16px); text-align: center; }
+    .zone-center-bottom.is-on { transform: translate(-50%, 0); }
+
+    /* Below-the-fold sections inherit matching ground tone */
+    .section { max-width: 1200px; margin: 0 auto; padding: clamp(4rem, 10vh, 8rem) 1.5rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .film-beat { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section
+      class="film"
+      id="film"
+      data-frames='{
+        "desktop": {"base": "https://cdn.example.com/site-hero-d/", "count": 270, "fps": 30},
+        "mobile":  {"base": "https://cdn.example.com/site-hero-m/", "count": 216, "fps": 24}
+      }'
+      data-stops="[0, 3.4, 8.8]"
+    >
+      <!-- Static fallback: visible by default until JS upgrades -->
+      <div class="film-static">
+        <figure>
+          <img src="https://cdn.example.com/hero-beat-1.webp" alt="Opening view of the product">
+          <figcaption>Quiet, down to the last detail.</figcaption>
+        </figure>
+        <figure>
+          <img src="https://cdn.example.com/hero-beat-2.webp" alt="Close-up craft detail" loading="lazy">
+          <figcaption>Wear them all day. Forget they exist.</figcaption>
+        </figure>
+        <figure>
+          <img src="https://cdn.example.com/hero-beat-3.webp" alt="Full product silhouette" loading="lazy">
+          <figcaption>Studio One</figcaption>
+        </figure>
+      </div>
+
+      <!-- Live scroll-scrubbed stage -->
+      <div class="film-live" hidden>
+        <div class="film-sticky">
+          <img class="film-poster" src="https://cdn.example.com/site-hero-d/0001.webp" alt="">
+          <canvas aria-hidden="true"></canvas>
+
+          <div class="film-beat zone-bottom-left is-on" data-stop="0">
+            <h2>Quiet, down to the last detail.</h2>
+            <p>Machined anodized shell with acoustic isolation.</p>
+          </div>
+          <div class="film-beat zone-bottom-right" data-stop="1">
+            <h2>Wear them all day. Forget they exist.</h2>
+          </div>
+          <div class="film-beat zone-center-bottom" data-stop="2">
+            <h2>Studio One</h2>
+            <p>Pre-orders open now.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Below-the-fold sections: tone matches final film frame -->
+    <section class="section" id="details">
+      <h2 data-reveal="rise">Built for daily listening.</h2>
+      <p>Put lifestyle photography, technical specs, pricing, reviews, and FAQ below the scroll story.</p>
+      <a href="#buy" data-track="buy_click">Reserve Studio One</a>
+    </section>
+  </main>
+
+  <!-- Load local vendor bundles in strict order -->
+  <script src="./vendor/gsap.min.js"></script>
+  <script src="./vendor/ScrollTrigger.min.js"></script>
+  <script src="./vendor/lenis.min.js"></script>
+  <script type="module">
+    import { scrollFilm } from './shared/scroll-film.js';
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce && typeof Lenis !== 'undefined') {
+      const lenis = new Lenis({ autoRaf: false });
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((t) => lenis.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    scrollFilm(document.getElementById('film'));
+
+    // Restrained below-the-fold reveals (never starts at opacity: 0)
+    if (!reduce) {
+      const from = {
+        rise: { y: 40 },
+        scale: { scale: 0.94 },
+        unmask: { clipPath: 'inset(0 0 30% 0)' },
+      };
+      document.querySelectorAll('[data-reveal]').forEach((el) => {
+        const type = el.dataset.reveal;
+        if (type === 'parallax') {
+          gsap.to(el, {
+            yPercent: -10,
+            ease: 'none',
+            scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true },
+          });
+          return;
+        }
+        if (from[type]) {
+          gsap.from(el, {
+            ...from[type],
+            ease: 'none',
+            scrollTrigger: { trigger: el, start: 'top 92%', end: 'top 55%', scrub: 0.6 },
+          });
+        }
+      });
+    }
+
+    window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+  </script>
+</body>
+</html>

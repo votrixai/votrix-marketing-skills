@@ -1,0 +1,13 @@
+{
+  "prompt": "<Paste contents of prompts/scroll-film.txt (<= 4000 chars, English prose, ordered @Image1..@ImageN)>",
+  "image_urls": [
+    "preview/keyframes/01.png",
+    "preview/keyframes/02.png",
+    "preview/keyframes/03.png"
+  ],
+  "duration": "9",
+  "resolution": "1080p",
+  "aspect_ratio": "16:9",
+  "generate_audio": false,
+  "task": "reference"
+}
