@@ -78,19 +78,25 @@ Under the hood, it extracts two tailored sequences:
 
 ---
 
-## 4. Publish Frames & Fallback Keyframes
+## 4. Publish Frames & Fallback Keyframes via Votrix CLI
 
 **Never place frame sequences inside `site/`** — static deployment archives (including `votrix tools site deploy`) enforce a strict **10 MB ZIP limit**.
 
-1. **Host the `desktop/` and `mobile/` directories on public static storage / CDN**:
-   - Check `votrix tools files --help` to see if your installed CLI version supports batch directory publishing (e.g. `publish-dir`).
-   - Otherwise upload `preview/frames/desktop/` and `preview/frames/mobile/` to any public HTTPS object store or CDN with CORS/caching enabled (Cloudflare R2, S3 + CloudFront, Bunny Storage, Vercel Blob, etc.) while preserving `0001.webp`, `0002.webp`, ... filenames.
-   - Verify the uploaded file count matches your local frame count and record both `base` URLs (with trailing slash) and exact `count` in `work/assets.md`.
-2. **Poster image**: reuse `${desktop.base}0001.webp` (and `${mobile.base}0001.webp` on mobile) — no separate poster upload needed.
-3. **Static fallback keyframes**: compress each approved beat keyframe (`01.png`, `02.png`, ...) to WebP (~1600w, quality 80) and publish them to public URLs:
+1. **Publish both frame directories with `votrix tools files publish-dir`** (one command per folder — never upload hundreds of frames one by one):
    ```bash
-   votrix tools files publish preview/keyframes/01.webp --name site-hero-beat1-v1
-   votrix tools files publish preview/keyframes/02.webp --name site-hero-beat2-v1
-   votrix tools files publish preview/keyframes/03.webp --name site-hero-beat3-v1
+   votrix tools files publish-dir preview/frames/desktop --name <site>-hero-d
+   votrix tools files publish-dir preview/frames/mobile  --name <site>-hero-m
+   ```
+   - Requires `@votrix-ai/cli` ≥ `0.2.10`.
+   - Returns `base_url`, `count`, and `files`, keeping filenames unchanged so frame `N` lives at `${base_url}${String(N).padStart(4, '0')}.webp`.
+   - **Verify `count`** matches your local extracted frame count, then record both `base_url` and `count` in `work/assets.md` and copy them into `data-frames`.
+   - **Prefix must be new**: if `--name` was already used (conflict / 409), bump a version suffix (e.g. `<site>-hero-d-v2`) and update the HTML `base` URL rather than overwriting live assets.
+   - *(Using your own CDN instead? Upload `desktop/` and `mobile/` preserving `0001.webp` filenames and plug those `base_url` prefixes into `data-frames`.)*
+2. **Poster image**: reuse `${desktop.base}0001.webp` (and `${mobile.base}0001.webp` on mobile) — no separate poster upload needed.
+3. **Static fallback keyframes**: compress each approved beat keyframe (`01.png`, `02.png`, ...) to WebP (~1600w, quality 80) and publish each one with `votrix tools files publish`:
+   ```bash
+   votrix tools files publish preview/keyframes/01.webp --name <site>-hero-beat1-v1
+   votrix tools files publish preview/keyframes/02.webp --name <site>-hero-beat2-v1
+   votrix tools files publish preview/keyframes/03.webp --name <site>-hero-beat3-v1
    ```
    Put those public URLs into `.film-static` so the page works with zero JS, slow networks, or reduced motion.

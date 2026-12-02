@@ -1,6 +1,6 @@
 # `votrix tools files` — Workspace Assets and Public URLs
 
-Manage reusable files inside your Votrix workspace: upload local files privately to obtain an `asset:<id>`, search saved files, download workspace assets, or publish a file to a permanent public URL for use in live websites and social posts.
+Manage reusable files inside your Votrix workspace: upload local files privately to obtain an `asset:<id>`, search saved files, download workspace assets, publish a single file to a permanent public URL, or publish an entire image folder (such as scroll-story WebP frame sequences) under one public prefix.
 
 ## Commands
 
@@ -9,21 +9,24 @@ votrix tools files upload <PATH> [<PATH> ...]
 votrix tools files get <ASSET_ID>
 votrix tools files pull <ASSET_ID> [<ASSET_ID> ...] [--out DIR]
 votrix tools files publish <ASSET_ID|PATH> --name <NAME>
+votrix tools files publish-dir <DIR> --name <PREFIX>
 votrix tools files library [--query TEXT] [--mime-group GROUP ...] [--before CURSOR] [--limit N]
 ```
 
-## Key Distinction: `upload` vs `publish`
+## Key Distinction: `upload` vs `publish` vs `publish-dir`
 
 | Command | Visibility | Returns | When to Use |
 |---|---|---|---|
 | `upload` | Private to workspace | `asset_id` + metadata | Passing files to other Votrix CLI tools (`media`, `ui`, `social`) or archiving inputs without exposing them publicly. |
-| `publish` | Permanent public URL | Public HTTPS URL + publication metadata | Embedding images, videos, posters, or downloadable files inside a live website (especially to keep `site deploy` bundles under 10 MB). |
+| `publish` | Permanent public URL | Public HTTPS URL + publication metadata | Embedding a single image, video, poster, or downloadable file in a live website. |
+| `publish-dir` | Public prefix for all images in a folder | `base_url`, `count`, and `files` | Publishing an entire sequence of images (`webp`, `jpg`, `png`, `avif` — e.g. scroll-story frames) in one command with filenames preserved (`base_url + filename`). |
 
 ## Rules and Tips
 
 - **Check `library` before re-uploading** large brand assets (logos, product photos, posters) that may already exist in the workspace.
-- **Give `publish --name` descriptive, versioned names** (e.g. `hero-poster-v1.webp`, `product-demo-muted.mp4`). If you replace an asset, bump the version suffix so live pages and caches stay predictable.
-- **Check for batch directory publishing**: if a newer CLI version supports directory publishing (check `votrix tools files --help`), use it for large frame sequences; otherwise host multi-hundred-frame sequences on static object storage / CDN (Cloudflare R2, S3, Bunny, Vercel Blob, etc.) and keep only lightweight HTML/CSS/JS inside your website deploy folder.
+- **Prefixes and names must be new**: `publish-dir --name <PREFIX>` requires an unused prefix (reusing an existing prefix returns a conflict). When re-exporting frames or replacing an asset, bump a version suffix (e.g. `<site>-hero-d-v2`) and update the page reference instead of overwriting live URLs.
+- **Verify `count` after `publish-dir`**: confirm returned `count` matches your local folder's image count before wiring `base_url` and `count` into your website.
+- **`publish-dir` publishes images directly inside `<DIR>`** (`webp`, `jpg`, `png`, `avif`) without altering filenames — frame `0001.webp` is served at `${base_url}0001.webp`.
 
 ## Examples
 
@@ -34,8 +37,12 @@ votrix tools files upload ./assets/product-front.jpg ./assets/logo.png
 # Search existing workspace files
 votrix tools files library --query hero --limit 20
 
-# Publish a poster or video to a public URL for HTML embedding
-votrix tools files publish ./preview/hero-poster.webp --name launch-hero-poster-v1
+# Publish a single file (e.g. static fallback keyframe or muted video) to a public URL
+votrix tools files publish ./preview/keyframes/01.webp --name launch-hero-beat1-v1
+
+# Publish entire desktop and mobile scroll-story frame folders in one command each
+votrix tools files publish-dir ./preview/frames/desktop --name launch-hero-d
+votrix tools files publish-dir ./preview/frames/mobile  --name launch-hero-m
 
 # Download an existing workspace asset locally
 votrix tools files pull ASSET_ID --out ./assets

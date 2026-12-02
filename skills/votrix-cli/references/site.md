@@ -5,7 +5,7 @@ Deploy static websites, manage versions and rollbacks, configure environment var
 ## Hard Deployment Limit: 10 MB ZIP
 
 Deployment archives **must not exceed 10 MB** (`10 × 1,024 × 1,024` bytes).
-- Before running `deploy`, upload heavy images, videos, posters, and scroll frame sequences to public cloud storage (`votrix tools files publish` or an external CDN), replace local paths with public HTTPS URLs, and remove unused media files from the deploy directory.
+- Before running `deploy`, publish heavy images/videos with `votrix tools files publish` and multi-frame image sequences with `votrix tools files publish-dir`, replace local paths with the returned public HTTPS URLs, and remove local media folders from the deploy directory.
 - Both the CLI (before upload) and the backend (including during version restores) enforce the 10 MB limit.
 
 ## 1. Deploy, Inspect, Rollback, and Pull

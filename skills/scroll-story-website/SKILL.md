@@ -72,7 +72,11 @@ Read [references/03-qa-and-frames.md](references/03-qa-and-frames.md).
 - **User Approval Gate 2**: share the rendered MP4 (along with `review/hero-sheet.png` and proposed stop timestamps) with the user and wait for explicit approval of video quality before extracting frames or wiring the scroll player. If the user flags a shot, patch only that shot in `prompts/scroll-film.txt` and regenerate.
 - Record each beat's **actual stop timestamp (seconds)** from the approved video back into your beat sheet (`data-stops`).
 - Run [scripts/extract-frames.sh](scripts/extract-frames.sh) to build desktop (`1920w`, `30fps`, ≤ 300 frames, ≤ 20 MB) and mobile (`9:16`, `828w`, `24fps`, ≤ 240 frames, ≤ 6 MB) WebP sequences.
-- Host the frame sequences on public static storage/CDN (outside the website deploy ZIP) and publish the static fallback keyframes (`votrix tools files publish`).
+- Publish both frame folders via `votrix tools files publish-dir` (outside the 10 MB deploy ZIP) and publish the static fallback keyframes via `votrix tools files publish`:
+  ```bash
+  votrix tools files publish-dir preview/frames/desktop --name <site>-hero-d
+  votrix tools files publish-dir preview/frames/mobile  --name <site>-hero-m
+  ```
 
 ### Step 5 — Implement the Progressive Scroll Player and Below-the-Fold Page
 Read [references/04-scroll-player-and-qa.md](references/04-scroll-player-and-qa.md) and adapt [templates/scroll-film.html](templates/scroll-film.html) + [templates/scroll-film.js](templates/scroll-film.js).

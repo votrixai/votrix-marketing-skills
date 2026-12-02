@@ -61,14 +61,14 @@ Then prompt your coding agent (Claude Code, Codex, Cursor, etc.):
 - `preview/keyframes/01.png ...` — approved clean keyframes
 - `prompts/scroll-film.txt` & `work/video-request.json` — multi-shot reference-to-video prompt and payload
 - `review/hero-sheet.png` & `review/hero-cuts.txt` — automated `ffmpeg` QA artifacts
-- `preview/frames/desktop/` & `preview/frames/mobile/` — dual-device WebP sequences for CDN/public hosting
+- `preview/frames/desktop/` & `preview/frames/mobile/` — dual-device WebP sequences published via `votrix tools files publish-dir`
 - `site/` — production website with progressive-enhancement scroll player ready for `votrix tools site deploy`
 
 ---
 
 ## Requirements
 
-- **Recommended**: [`@votrix-ai/cli`](../votrix-cli/README.md) for UI design (`tools ui`), keyframe editing and multi-shot video (`tools media`), asset publishing (`tools files`), and static deployment (`tools site`). You can swap in your own image/video/CDN stack if preferred.
+- **Recommended**: [`@votrix-ai/cli`](../votrix-cli/README.md) (v0.2.10+) for UI design (`tools ui`), keyframe editing and multi-shot video (`tools media`), one-command frame-folder publishing (`tools files publish-dir` / `publish`), and static deployment (`tools site`). You can swap in your own image/video/CDN stack if preferred.
 - **Local tools**: `ffmpeg` & `ffprobe` (for [scripts/qa-video.sh](scripts/qa-video.sh) and [scripts/extract-frames.sh](scripts/extract-frames.sh)), GSAP + ScrollTrigger + Lenis, and Playwright for browser QA.
 
 ---

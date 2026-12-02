@@ -6,6 +6,7 @@ Inspect connected social accounts, create draft or scheduled posts, update or ca
 
 ```bash
 votrix tools social accounts [--platform NAME]
+votrix tools social connect <PLATFORM> [--add-account | --account ID]
 
 votrix tools social posts create \
   [--file JSON_FILE|-] \
@@ -25,7 +26,7 @@ votrix tools social posts cancel <POST_ID>
 
 ## Rules and Guardrails
 
-1. **Verify accounts first**: run `votrix tools social accounts` and use returned `account_id` values. Accounts with `is_active: false` must be reconnected in the Votrix App before posting.
+1. **Verify or connect accounts first**: run `votrix tools social accounts` and use returned `account_id` values. To connect a new account (or reauthorize an inactive one), run `votrix tools social connect <platform>` (`instagram`, `facebook`, `tiktok`, `youtube`, `linkedin`, `pinterest`, `x`) and hand any returned `connect_url` to the user.
 2. **Default to `--draft` unless live publishing is explicitly approved**:
    - `posts create` **publishes immediately** if neither `--draft` nor a future `--schedule-at` (with explicit timezone, e.g. `2026-12-15T17:00:00Z`) is supplied.
    - Never publish live posts without explicit user approval of account, copy, media, and timing.
