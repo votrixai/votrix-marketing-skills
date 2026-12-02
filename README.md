@@ -12,13 +12,17 @@ Every workflow pairs cleanly with **`@votrix-ai/cli`** (`v0.2.10+`) so your codi
 # 1. Install all skills
 npx skills add votrixai/votrix-marketing-skills
 
-# 2. Install & sign in to the Votrix CLI (recommended, Node.js 18.17+)
+# 2. Install & sign in to the Votrix CLI (Node.js 18.17+)
 npm install -g @votrix-ai/cli
 votrix login
 votrix whoami
+# If you belong to multiple workspaces, select a default once:
+votrix workspace use <workspace-id>
 ```
 
-> Running on a remote server or CI? Generate a workspace CLI key in the Votrix App and run `votrix login --key vtx_...` (or export `VOTRIX_API_KEY`). Prefer your own image, video, or CDN providers? Every workflow skill can be swapped to your own stack.
+- **New to Votrix?** Sign up at [votrix.ai](https://votrix.ai/get-started) and view plans/credits at [votrix.ai/pricing](https://votrix.ai/pricing).
+- **Remote servers or CI**: generate a workspace CLI key in the Votrix App and run `votrix login --key vtx_...` (or export `VOTRIX_API_KEY`).
+- **Bring your own stack**: prefer your own image, video, or hosting providers? Every workflow skill can be swapped to your own stack.
 
 ---
 

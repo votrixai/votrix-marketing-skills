@@ -21,14 +21,16 @@ Instead of wiring up and maintaining five separate API keys and SDKs, install th
 
 ---
 
-## Setup (3 Lines)
+## Setup
 
-Requires Node.js 18.17+.
+Requires Node.js 18.17+. New to Votrix? Sign up at [votrix.ai](https://votrix.ai/get-started) (see [pricing & credits](https://votrix.ai/pricing)).
 
 ```bash
 npm install -g @votrix-ai/cli     # or run via: npx -y @votrix-ai/cli <command>
 votrix login                      # browser Google sign-in (or: votrix login --key vtx_...)
 votrix whoami                     # verify active account and workspace
+votrix workspace use <id>         # required once if you belong to multiple workspaces
+votrix credits                    # check available credit balance
 ```
 
 For servers or CI environments, create a workspace CLI key in the Votrix App and set `VOTRIX_API_KEY` or run `votrix login --key vtx_...`.
