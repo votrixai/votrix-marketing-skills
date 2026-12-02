@@ -29,15 +29,15 @@ votrix tools media run gpt-image-2.6 --mode edit \
   --out ./preview/keyframes
 ```
 
-### Keyframe Gate (Mandatory Before Video)
-Inspect every keyframe image before moving on:
+### Keyframe Gate & User Approval (Mandatory Before Video)
+First inspect every keyframe image yourself:
 - [ ] No watermarks, overlaid text, borders, or UI elements.
 - [ ] Product silhouette, finish, colors, and real marks match the source photo.
 - [ ] Zero people, faces, hands, or reflections of people.
 - [ ] Headline zone is visually calm and high-contrast for text legibility.
 - [ ] Clear visual progression from the previous keyframe.
 
-Regenerate any failing keyframe before generating video.
+Regenerate any failing keyframe first. Once all keyframes pass your self-check, **stop and present all keyframes in beat order to the user for visual quality approval** (showing file paths or previews). Do **not** submit a video generation run until the user approves the keyframes — unless the user explicitly instructed you to run end-to-end without pauses.
 
 ---
 

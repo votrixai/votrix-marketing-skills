@@ -32,7 +32,13 @@ ffmpeg -ss 3.5 -i preview/render/output.mp4 -frames:v 1 review/hero-beat2.png
 - [ ] **Clean text zones**: every beat's designated headline zone remains quiet and readable.
 - [ ] **Duration & aspect ratio** match the request (`16:9`, 6–10 s).
 
-If a specific beat fails, patch **only that shot's paragraph** in `prompts/scroll-film.txt` and regenerate once. If it still fails, ship the static keyframe version and report the exact findings in `review/hero-findings.md`.
+If a specific beat fails your self-check, patch **only that shot's paragraph** in `prompts/scroll-film.txt` and regenerate once. If it still fails, ship the static keyframe version and report the exact findings in `review/hero-findings.md`.
+
+### User Video Approval Gate (Mandatory Before Extracting Frames)
+Because automated frame grabs cannot catch subtle motion jitter, pacing feel, or micro-warping as well as a human eye, **stop and share the rendered MP4 with the user for quality review** before running `extract-frames.sh` or hosting frame sequences:
+- Provide the rendered video path (`preview/render/<file>.mp4`), `review/hero-sheet.png`, duration/resolution, cut count, and your proposed beat stop timestamps.
+- Wait for explicit user approval (unless the user explicitly requested fully autonomous execution).
+- If the user requests changes to a specific beat, patch only that shot block in `prompts/scroll-film.txt`, re-render, and re-verify before extracting frames.
 
 ---
 

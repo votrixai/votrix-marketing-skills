@@ -49,9 +49,9 @@ Then prompt your coding agent (Claude Code, Codex, Cursor, etc.):
 
 ```text
 1. Qualify & Beat Sheet   ──▶  Anti-template style direction + 3 filming styles + optional UI mockup
-2. Clean Keyframes        ──▶  1 text-free 16:9 keyframe per beat locked to real product photos
+2. Clean Keyframes        ──▶  1 text-free 16:9 keyframe per beat → [User Review Gate 1]
 3. Multi-Shot Video       ──▶  Ordered @Image1..N prompt + reference-to-video render (muted, 6–10s)
-4. Video QA & WebP Frames ──▶  Contact sheet + cut detection + calibrated stops + desktop/mobile WebP
+4. Video QA & WebP Frames ──▶  Contact sheet + cut check → [User Review Gate 2] → desktop/mobile WebP
 5. Scroll Player & Page   ──▶  Static fallback HTML → sticky <canvas> upgrade + below-the-fold sections
 6. Playwright QA & Deploy ──▶  0/25/50/75/100% scroll checks + mobile + reduced-motion → deploy (≤10 MB)
 ```

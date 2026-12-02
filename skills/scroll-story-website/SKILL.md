@@ -18,7 +18,7 @@ Build a brand homepage or flagship product page where the opening film is **boun
 4. **Keep the film tight (6–10 seconds, 2–4 beats)**: desktop extracts at 30 fps (≤ 300 frames, ≤ 20 MB) and mobile at 24 fps (≤ 240 frames, ≤ 6 MB). Never drop framerate to fit a budget — trim clip duration instead.
 5. **Progressive enhancement by default**: render stacked static keyframes + headlines in HTML first. Upgrade to the sticky `<canvas>` player only when JS loads, `prefers-reduced-motion` is off, and the connection is not `saveData`/2G.
 6. **Zero invisible-at-rest content**: never trap below-the-fold sections at `opacity: 0` waiting for scroll.
-7. **Always inspect generated media and rendered frames visually**: CLI exit code `0` does not mean a video or scroll sequence looks right.
+7. **Always inspect generated media and pause for user review**: CLI exit code `0` does not mean a keyframe or video looks right. After your own self-QA, **stop and get explicit user approval twice** — once after generating all keyframes (before spending credits on video), and once after rendering the video (before extracting WebP frames and building the live scroll player) — unless the user explicitly asked for fully autonomous execution.
 
 ## Recommended Tooling (`@votrix-ai/cli`)
 
@@ -50,7 +50,8 @@ Read [references/02-keyframes-and-video.md](references/02-keyframes-and-video.md
 - Generate 1 clean 16:9 keyframe per beat (`preview/keyframes/01.png`, `02.png`, ...):
   - Beat 1: image-edit from the real product photo via `votrix tools media run <image-model> --mode edit`.
   - Beats 2..N: image-edit referencing **both** Beat 1 and the real product photo to lock product geometry, lighting, and grade.
-- Inspect every keyframe: no watermarks, no overlaid text/UI, real product logo/label intact, zero people, clean negative space where the beat's headline sits. **Do not generate video until every keyframe passes.**
+- Inspect every keyframe: no watermarks, no overlaid text/UI, real product logo/label intact, zero people, clean negative space where the beat's headline sits.
+- **User Approval Gate 1**: present all approved keyframes to the user (in beat order) and wait for their explicit sign-off before generating video. Regenerate any individual keyframe the user rejects.
 
 ### Step 3 — Write the Multi-Shot Prompt and Render the Video
 Read [references/02-keyframes-and-video.md](references/02-keyframes-and-video.md) (Part 2) and copy [templates/video-request.json](templates/video-request.json).
@@ -68,7 +69,8 @@ Read [references/02-keyframes-and-video.md](references/02-keyframes-and-video.md
 Read [references/03-qa-and-frames.md](references/03-qa-and-frames.md).
 - Run [scripts/qa-video.sh](scripts/qa-video.sh) on the rendered MP4 to inspect duration/resolution, generate a 4×2 contact sheet, detect unexpected scene cuts, and grab beat frames.
 - Verify product accuracy, continuity, zero people, clean text zones, and reverse-scrub stability.
-- Record each beat's **actual stop timestamp (seconds)** from the rendered video back into your beat sheet (`data-stops`).
+- **User Approval Gate 2**: share the rendered MP4 (along with `review/hero-sheet.png` and proposed stop timestamps) with the user and wait for explicit approval of video quality before extracting frames or wiring the scroll player. If the user flags a shot, patch only that shot in `prompts/scroll-film.txt` and regenerate.
+- Record each beat's **actual stop timestamp (seconds)** from the approved video back into your beat sheet (`data-stops`).
 - Run [scripts/extract-frames.sh](scripts/extract-frames.sh) to build desktop (`1920w`, `30fps`, ≤ 300 frames, ≤ 20 MB) and mobile (`9:16`, `828w`, `24fps`, ≤ 240 frames, ≤ 6 MB) WebP sequences.
 - Host the frame sequences on public static storage/CDN (outside the website deploy ZIP) and publish the static fallback keyframes (`votrix tools files publish`).
 
