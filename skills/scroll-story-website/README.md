@@ -1,81 +1,65 @@
 # Scroll-Story Website Skill
 
-Build an **Apple-style scroll-driven product launch website** with your coding agent: scrolling down plays a pinned hero film forward, scrolling up rewinds it frame-by-frame, and key story beats pause smoothly so crisp headlines appear over clean negative space before transitioning into below-the-fold product sections.
+Build a **scroll-driven video website** with your coding agent: vertical scroll scrubs a pinned full-screen film forward and backward across 4–6 story beats (typically 15–30 seconds), pausing cleanly at each beat to reveal overlaid section titles, descriptions, and optional CTAs — powered end-to-end by **`@votrix-ai/cli`**.
 
-> **Demo Preview**: *(Drop a 10-second desktop/mobile scroll GIF or screenshot strip here)*  
+> **Demo Preview**: *(Add a 10-second scroll-capture GIF here)*  
 > **Live Demo**: *(Add live deployed URL here)*
 
 ---
 
 ## What It Builds
 
-- **Scroll-scrubbed hero film (`position: sticky` + `<canvas>`)**: liquid forward/reverse frame scrubbing powered by Lenis + GSAP ScrollTrigger on a single clock — no video seeking stutter on Safari/mobile and no pin-spacer blank bands.
-- **Hold-zone beats**: each visual beat pauses cleanly while a concise headline appears in a pre-planned negative-space zone (zero people, zero overlaid UI clutter).
-- **Dual-device performance**: 30 fps desktop WebP frames (`1920w`, ≤ 300 frames, ≤ 20 MB) and 24 fps 9:16 portrait mobile frames (`828w`, ≤ 240 frames, ≤ 6 MB), with sequential-then-radial preloading.
-- **Automatic static fallback**: renders clean stacked beat keyframes and captions by default when JavaScript is unavailable, `prefers-reduced-motion` is enabled, or the visitor is on a slow / Save-Data connection.
-- **Anti-template editorial sections below the fold**: tone-matched transition from the final film frame into specs, lifestyle scenes, pricing, and FAQ.
-
----
-
-## Best For vs. Not For
-
-| Best For | Not For |
-|---|---|
-| DTC physical products & flagship hardware launches | Pure SaaS dashboards or admin tools |
-| Coffee, audio, furniture, watches, luxury accessories | Dense multi-SKU catalogs or directories |
-| Hospitality, architecture, travel spaces, portfolios | Pricing-only, FAQ, blog, or docs pages |
+- **Scroll-scrubbed hero film (`position: sticky` + `<canvas>`)**: smooth forward/reverse frame scrubbing driven by Lenis + GSAP ScrollTrigger on a single clock — no Safari video-seeking stutter and no blank spacer gaps.
+- **Overlaid section titles & descriptions per beat**: each beat pauses in a hold zone while its eyebrow, headline, description, and optional CTA animate cleanly into a pre-planned text zone with readable contrast.
+- **3 built-in human approval checkpoints**: you review and approve the **script**, the **keyframes**, and the **rendered video** before moving on — keeping full creative control and preventing wasted credits.
+- **Dual-device WebP delivery + static fallback**: extracts desktop (`16:9`) and mobile (`9:16`) WebP frame sequences, publishes them in two commands via `votrix tools files publish-dir`, and falls back automatically to clean stacked beat sections when JS is off, `prefers-reduced-motion` is enabled, or the network is slow.
+- **Optional below-the-fold sections**: add specs, pricing, FAQ, or contact/RFQ sections below the scroll story whenever extra detail does not belong inside the video.
 
 ---
 
 ## Install & Try It
 
 ```bash
-# 1. Install this skill (plus the recommended votrix-cli companion skill)
+# 1. Install this skill + votrix-cli companion skill
 npx skills add votrixai/votrix-marketing-skills --skill scroll-story-website
 npx skills add votrixai/votrix-marketing-skills --skill votrix-cli
 
-# 2. Sign in to Votrix CLI (Node.js 18.17+)
+# 2. Install & sign in to Votrix CLI (v0.2.10+, Node.js 18.17+)
 npm install -g @votrix-ai/cli
 votrix login
 ```
 
-Then prompt your coding agent (Claude Code, Codex, Cursor, etc.):
+Then prompt your coding agent:
 
-> `"Use scroll-story-website to build a flagship product launch page for ./assets/headphones.jpg. Keep it 3 scroll beats with a product orbit, followed by specs, pricing, and FAQ."`
+> `"Use scroll-story-website to build a 5-beat (20s) scroll-story launch website for my product using ./assets/product.jpg. Pause for my approval on the script, keyframes, and rendered video."`
 
 ---
 
-## How the 6-Step Pipeline Works
+## The 6-Step Pipeline
 
 ```text
-1. Qualify & Beat Sheet   ──▶  Anti-template style direction + 3 filming styles + optional UI mockup
-2. Clean Keyframes        ──▶  1 text-free 16:9 keyframe per beat → [User Review Gate 1]
-3. Multi-Shot Video       ──▶  Ordered @Image1..N prompt + reference-to-video render (muted, 6–10s)
-4. Video QA & WebP Frames ──▶  Contact sheet + cut check → [User Review Gate 2] → desktop/mobile WebP
-5. Scroll Player & Page   ──▶  Static fallback HTML → sticky <canvas> upgrade + below-the-fold sections
-6. Playwright QA & Deploy ──▶  0/25/50/75/100% scroll checks + mobile + reduced-motion → deploy (≤10 MB)
+1. Collect Assets & Script   ──▶  4–6 beats (15–30s), beat titles/descriptions → [User Approval 1]
+2. Generate Keyframes        ──▶  1 clean 16:9 keyframe per beat (seedream)   → [User Approval 2]
+3. Render Multi-Shot Video   ──▶  @Image1..N prompt + reference_to_video      → [User Approval 3]
+4. Extract & Publish Frames  ──▶  Desktop + mobile WebP → votrix tools files publish-dir
+5. Wire Player & Overlays    ──▶  sticky <canvas> + beat title/description overlays (+ optional sections)
+6. Playwright QA & Deploy    ──▶  Desktop/mobile/reduced-motion check → votrix tools site deploy (≤10 MB)
 ```
-
-### Artifacts Your Agent Produces
-- `work/beat-sheet.md` & `work/design.md` — visual system, filming style, and calibrated beat stop timestamps
-- `preview/keyframes/01.png ...` — approved clean keyframes
-- `prompts/scroll-film.txt` & `work/video-request.json` — multi-shot reference-to-video prompt and payload
-- `review/hero-sheet.png` & `review/hero-cuts.txt` — automated `ffmpeg` QA artifacts
-- `preview/frames/desktop/` & `preview/frames/mobile/` — dual-device WebP sequences published via `votrix tools files publish-dir`
-- `site/` — production website with progressive-enhancement scroll player ready for `votrix tools site deploy`
 
 ---
 
 ## Requirements
 
-- **Recommended**: [`@votrix-ai/cli`](../votrix-cli/README.md) (v0.2.10+) for UI design (`tools ui`), keyframe editing and multi-shot video (`tools media`), one-command frame-folder publishing (`tools files publish-dir` / `publish`), and static deployment (`tools site`). You can swap in your own image/video/CDN stack if preferred.
-- **Local tools**: `ffmpeg` & `ffprobe` (for [scripts/qa-video.sh](scripts/qa-video.sh) and [scripts/extract-frames.sh](scripts/extract-frames.sh)), GSAP + ScrollTrigger + Lenis, and Playwright for browser QA.
+- **Recommended**: [`@votrix-ai/cli`](../votrix-cli/README.md) (`v0.2.10+`) for keyframe generation (`tools media`), multi-shot video (`tools media`), batch frame publishing (`tools files publish-dir` / `publish`), and deployment (`tools site deploy`).
+- **Local tools**: `ffmpeg` & `ffprobe`, GSAP + ScrollTrigger + Lenis, and Playwright for browser checks.
 
 ---
 
 ## Files in This Skill
 
-- [SKILL.md](SKILL.md) — Agent entry point and non-negotiable rules
-- [references/](references/) — Deep guides for planning, keyframes/prompting, video QA/frames, and scroll player/Playwright QA
-- [templates/](templates/) — Drop-in `beat-sheet.md`, `video-request.json`, `scroll-film.html`, and `scroll-film.js`
-- [scripts/](scripts/) — Executable `qa-video.sh` and `extract-frames.sh` helpers
+- [SKILL.md](SKILL.md) — Master agent workflow and the 3 approval gates
+- [references/01-keyframes-and-video.md](references/01-keyframes-and-video.md) — Keyframes via `seedream`, multi-shot `@Image1..N` prompting, Votrix CLI video execution & fallbacks
+- [references/02-frames-and-publish.md](references/02-frames-and-publish.md) — Video QA, stop calibration, 15–30 s WebP extraction, and `files publish-dir`
+- [references/03-player-and-deploy.md](references/03-player-and-deploy.md) — Sticky `<canvas>` + overlaid section titles/descriptions, Lenis/GSAP clock, Playwright QA, and `site deploy`
+- [templates/](templates/) — `script.md`, `video-request.json`, `scroll-film.html`, `scroll-film.js`
+- [scripts/](scripts/) — Executable `qa-video.sh` and `extract-frames.sh`

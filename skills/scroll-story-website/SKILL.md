@@ -1,93 +1,84 @@
 ---
 name: scroll-story-website
-description: "Build a scroll-driven product launch website (Apple-style scroll-scrubbed hero film): qualify whether the page fits the format, split content into scroll beats vs. below-the-fold sections, design an anti-template visual system, generate clean per-beat keyframes and multi-shot reference-to-video footage (recommended via `@votrix-ai/cli`), extract dual-device WebP frame sequences, implement a progressive-enhancement sticky `<canvas>` scroll player with Lenis + GSAP ScrollTrigger, and verify with Playwright."
+description: "Build a scroll-driven video website where scrolling scrubs a pinned full-screen film beat-by-beat with overlaid section titles and descriptions: gather product assets, draft a 4–6 beat (15–30s) script for user approval, generate clean per-beat keyframes with Votrix CLI (`seedream` or live image model) for user approval, render multi-shot reference-to-video footage for user approval, extract dual-device WebP frame sequences, publish frames with `votrix tools files publish-dir`, wire up a sticky `<canvas>` scroll player with overlaid beat copy and optional below-the-fold sections, verify in Playwright, and deploy via `votrix tools site deploy`."
 metadata:
-  version: "0.1.0"
-  updated: "2026-12-01"
+  version: "0.2.0"
+  updated: "2026-12-02"
 ---
 
 # Scroll-Story Website
 
-Build a brand homepage or flagship product page where the opening film is **bound directly to vertical scroll**: scrolling down plays the film forward, scrolling back rewinds it, stopping pauses it on the exact frame, and key story beats pause briefly while concise headlines appear over clean negative space. Below the scroll story, the page transitions smoothly into standard editorial sections for specs, pricing, lifestyle use, and conversion.
+Build a website whose centerpiece is a pinned full-screen video controlled directly by scroll: scrolling down plays forward, scrolling up rewinds, stopping holds the frame, and each beat pauses briefly to display its overlaid section title, description, and optional CTA.
 
-## Non-Negotiable Rules
+## Core Rules
 
-1. **Scroll-scrubbed film ≠ dark aesthetic**: a dark background or an autoplaying ambient hero video is *not* a scroll-story page. If the user's product cannot be shown physically or spatially on camera (e.g., pure B2B SaaS dashboards, dense SKU catalogs, directories), say so and build a standard editorial/media page instead.
-2. **Zero people inside the scroll film**: no faces, bodies, or hands in scroll-scrubbed footage (human movement looks unnatural when scrubbed backward and slows visual clarity). Put lifestyle scenes with people in the normal sections below the fold.
-3. **Never crop mockups for keyframes**: full-page UI design mockups carry overlaid headlines and chrome — use them only for art direction and composition. Generate clean, text-free keyframes separately from real product photos.
-4. **Keep the film tight (6–10 seconds, 2–4 beats)**: desktop extracts at 30 fps (≤ 300 frames, ≤ 20 MB) and mobile at 24 fps (≤ 240 frames, ≤ 6 MB). Never drop framerate to fit a budget — trim clip duration instead.
-5. **Progressive enhancement by default**: render stacked static keyframes + headlines in HTML first. Upgrade to the sticky `<canvas>` player only when JS loads, `prefers-reduced-motion` is off, and the connection is not `saveData`/2G.
-6. **Zero invisible-at-rest content**: never trap below-the-fold sections at `opacity: 0` waiting for scroll.
-7. **Always inspect generated media and pause for user review**: CLI exit code `0` does not mean a keyframe or video looks right. After your own self-QA, **stop and get explicit user approval twice** — once after generating all keyframes (before spending credits on video), and once after rendering the video (before extracting WebP frames and building the live scroll player) — unless the user explicitly asked for fully autonomous execution.
+1. **Follow the 3 User Approval Gates**: never rush blindly through paid generation steps (unless the user explicitly asks for fully autonomous execution):
+   - **Gate 1 — Script**: approve the 4–6 beat script (15–30 s total), section titles/descriptions, and optional below-the-fold plan before generating keyframes.
+   - **Gate 2 — Keyframes**: approve all generated keyframes before rendering video.
+   - **Gate 3 — Video**: approve the rendered MP4 (+ contact sheet + beat stop timestamps) before extracting WebP frames and building the live player.
+2. **Clean keyframes, real product fidelity**: keyframes must have zero watermarks or overlaid website text/UI (titles and descriptions are overlaid in HTML/CSS, never baked into the image/video), while preserving real logos and details on the product itself.
+3. **Progressive enhancement**: render static stacked beat keyframes + section titles/descriptions in HTML by default; upgrade to the sticky `<canvas>` scroll player only when JS loads, `prefers-reduced-motion` is off, and the network is not `saveData`/2G.
+4. **Keep frame sequences outside `site/`**: publish frame folders via `votrix tools files publish-dir` so the deployed site bundle stays under 10 MB.
 
 ## Recommended Tooling (`@votrix-ai/cli`)
 
-This workflow recommends **`@votrix-ai/cli`** (see the companion `votrix-cli` skill) so one CLI handles UI design, consistent product keyframe editing, multi-shot reference-to-video generation, public asset publishing, and static site deployment:
+Pair this skill with the companion `votrix-cli` skill:
 
 ```bash
-npm install -g @votrix-ai/cli   # or prefix commands with: npx -y @votrix-ai/cli
+npm install -g @votrix-ai/cli   # v0.2.10+ (needed for `files publish-dir`)
 votrix whoami                    # if not signed in, run: votrix login
 ```
 
-Local dependencies: `ffmpeg` & `ffprobe` (video QA and WebP extraction), GSAP + ScrollTrigger + Lenis (bundled locally or via npm), and Playwright + Python/Node HTTP server for browser QA.
+Local tools: `ffmpeg` & `ffprobe`, GSAP + ScrollTrigger + Lenis (bundled locally), and Playwright for browser checks.
 
-> Already using your own image/video models, CDN, or hosting? Swap the generation and hosting commands in Steps 3, 4, and 6 while keeping every spec, prompt structure, script, and player template intact.
+> Using your own image, video, or CDN stack? Swap the CLI calls in Steps 2–4 and 6 while keeping the script, scripts, and player templates intact.
 
-## End-to-End 6-Step Workflow
+## 6-Step Execution Workflow
 
-Work through these six stages in order. Keep project artifacts organized in `work/`, `design/`, `prompts/`, `preview/`, `review/`, and `site/`.
+Organize artifacts in `work/`, `prompts/`, `preview/`, `review/`, and `site/`.
 
-### Step 1 — Qualify, Plan Style, and Build the Beat Sheet
-Read [references/01-planning-and-beats.md](references/01-planning-and-beats.md) and start from [templates/beat-sheet.md](templates/beat-sheet.md).
-- Verify the **3 qualification criteria** (flagship/hero page + brand/physical/spatial offering + camera-visible value).
-- Define an anti-template visual direction (Material World, Concept Spine, Accent Discipline).
-- Split page content: **Scroll Story** (2–4 visual beats, zero people, no UI/numbers) + **Below-the-Fold** (2–4 readable sections, ≤ 6 sections total).
-- Choose 1 of 3 filming styles: **Camera Push**, **Product Orbit**, or **Chaptered Cuts**.
-- Optionally generate one full-page visual reference with `votrix tools ui run design --mode page` (see `votrix-cli` → `references/ui.md`).
+### Step 1 — Collect Assets & Draft the Script (→ User Approval Gate 1)
+Copy [templates/script.md](templates/script.md) to `work/script.md`.
+- Gather the user's product/brand info, key highlights, target audience/CTA, and reference assets (product photos, logos, lifestyle photos, copy).
+- Draft a **4–6 beat scroll script (~15–30 seconds total)** tailored to what the user wants to highlight:
+  - For each beat: visual action, transition to the next beat, **section eyebrow (optional), title, description, optional CTA**, text placement zone, and estimated timestamp.
+  - Decide with the user whether any extra content that does not fit inside the scroll film (e.g., full specs table, pricing, FAQ, RFQ/contact form) should live in optional below-the-fold sections after the film.
+- **Gate 1**: present `work/script.md` to the user and iterate until approved.
 
-### Step 2 — Generate and Approve Clean Keyframes
-Read [references/02-keyframes-and-video.md](references/02-keyframes-and-video.md) (Part 1).
-- Generate 1 clean 16:9 keyframe per beat (`preview/keyframes/01.png`, `02.png`, ...):
-  - Beat 1: image-edit from the real product photo via `votrix tools media run <image-model> --mode edit`.
-  - Beats 2..N: image-edit referencing **both** Beat 1 and the real product photo to lock product geometry, lighting, and grade.
-- Inspect every keyframe: no watermarks, no overlaid text/UI, real product logo/label intact, zero people, clean negative space where the beat's headline sits.
-- **User Approval Gate 1**: present all approved keyframes to the user (in beat order) and wait for their explicit sign-off before generating video. Regenerate any individual keyframe the user rejects.
+### Step 2 — Generate Per-Beat Keyframes (→ User Approval Gate 2)
+Read [references/01-keyframes-and-video.md](references/01-keyframes-and-video.md) (Part 1).
+- Generate 1 clean 16:9 keyframe per beat (`preview/keyframes/01.png`, `02.png`, ...) via `votrix tools media run seedream` (or the active image-edit model from `votrix tools media list`), passing the user's product reference photos — and Beat 1's keyframe for Beats 2..N so lighting, product appearance, and color stay consistent.
+- Leave clean negative space in each keyframe where that beat's overlaid title and description will sit.
+- **Gate 2**: inspect every keyframe yourself, then show all keyframes in beat order to the user for visual approval. Regenerate any rejected keyframe before generating video.
 
-### Step 3 — Write the Multi-Shot Prompt and Render the Video
-Read [references/02-keyframes-and-video.md](references/02-keyframes-and-video.md) (Part 2) and copy [templates/video-request.json](templates/video-request.json).
-- Write one structured English reference-to-video prompt (`prompts/scroll-film.txt`, ≤ 4,000 chars): ordered `@Image1..@ImageN` preamble → timed shot blocks with physical causality and numeric camera speeds → Camera Law + single Grade Family → counter-based Constraints (`Count of people...: zero`, keep real product logos) → muted (`generate_audio: false`).
-- Check the live model schema first and submit once:
-  ```bash
-  votrix tools media list
-  votrix tools media explore seedance-2.5 --mode reference_to_video
-  votrix tools media run seedance-2.5 --mode reference_to_video \
-    --input @work/video-request.json --out ./preview/render
-  ```
-- If disconnected, recover with `votrix tools runs get <RUN_ID> --out ./preview/render`. If a model fails twice, follow the fallback ladder in `02-keyframes-and-video.md` (or ship the clean static keyframe fallback).
+### Step 3 — Generate Multi-Shot Video (→ User Approval Gate 3)
+Read [references/01-keyframes-and-video.md](references/01-keyframes-and-video.md) (Part 2) and use [templates/video-request.json](templates/video-request.json).
+- Turn the approved script and ordered keyframes (`@Image1..@ImageN`) into one clean English reference-to-video prompt (`prompts/scroll-film.txt`, muted `generate_audio: false`).
+- Check the live schema (`votrix tools media explore`) and submit via `votrix tools media run <video-model> --mode reference_to_video --input @work/video-request.json --out ./preview/render`. If disconnected, recover with `votrix tools runs get <RUN_ID> --out ./preview/render`.
+- Run [scripts/qa-video.sh](scripts/qa-video.sh) on the rendered MP4 to produce `ffprobe` metadata, a 4×2 contact sheet, first/last frames, and cut timestamps.
+- **Gate 3**: share the rendered MP4, contact sheet, and proposed beat stop timestamps with the user. Wait for explicit approval before extracting frames; if a specific shot fails, patch only that shot and regenerate.
 
-### Step 4 — QA the Video, Calibrate Stops, and Extract Dual-Device WebP Frames
-Read [references/03-qa-and-frames.md](references/03-qa-and-frames.md).
-- Run [scripts/qa-video.sh](scripts/qa-video.sh) on the rendered MP4 to inspect duration/resolution, generate a 4×2 contact sheet, detect unexpected scene cuts, and grab beat frames.
-- Verify product accuracy, continuity, zero people, clean text zones, and reverse-scrub stability.
-- **User Approval Gate 2**: share the rendered MP4 (along with `review/hero-sheet.png` and proposed stop timestamps) with the user and wait for explicit approval of video quality before extracting frames or wiring the scroll player. If the user flags a shot, patch only that shot in `prompts/scroll-film.txt` and regenerate.
-- Record each beat's **actual stop timestamp (seconds)** from the approved video back into your beat sheet (`data-stops`).
-- Run [scripts/extract-frames.sh](scripts/extract-frames.sh) to build desktop (`1920w`, `30fps`, ≤ 300 frames, ≤ 20 MB) and mobile (`9:16`, `828w`, `24fps`, ≤ 240 frames, ≤ 6 MB) WebP sequences.
-- Publish both frame folders via `votrix tools files publish-dir` (outside the 10 MB deploy ZIP) and publish the static fallback keyframes via `votrix tools files publish`:
+### Step 4 — Extract Dual-Device WebP Frames & Publish
+Read [references/02-frames-and-publish.md](references/02-frames-and-publish.md).
+- Record each beat's **actual stop timestamp (seconds)** from the approved video in `work/script.md` (`data-stops`).
+- Run [scripts/extract-frames.sh](scripts/extract-frames.sh) to extract desktop and mobile (9:16) WebP sequences tuned for your clip length (15–30 s).
+- Publish both folders in two commands (and publish static fallback beat keyframes with `votrix tools files publish`):
   ```bash
   votrix tools files publish-dir preview/frames/desktop --name <site>-hero-d
   votrix tools files publish-dir preview/frames/mobile  --name <site>-hero-m
   ```
+- Verify returned `count` matches local frame counts and save `base_url` + `count` in `work/assets.md`.
 
-### Step 5 — Implement the Progressive Scroll Player and Below-the-Fold Page
-Read [references/04-scroll-player-and-qa.md](references/04-scroll-player-and-qa.md) and adapt [templates/scroll-film.html](templates/scroll-film.html) + [templates/scroll-film.js](templates/scroll-film.js).
-- Build the complete static version first (stacked keyframes + readable below-the-fold sections whose top tone matches the film's final frame).
-- Wire `scrollFilm()` on a `position: sticky` full-viewport `<canvas>` driven by a single Lenis + GSAP ScrollTrigger clock (`autoRaf: false`, `gsap.ticker`, `lagSmoothing(0)`).
-- Add restrained below-the-fold reveals (`rise`, `scale`, `unmask`), micro-interactions, and `prefers-reduced-motion` support.
+### Step 5 — Build the Scroll Player, Section Overlays & Optional Below-the-Fold
+Read [references/03-player-and-deploy.md](references/03-player-and-deploy.md) and adapt [templates/scroll-film.html](templates/scroll-film.html) + [templates/scroll-film.js](templates/scroll-film.js).
+- Populate `.film-static` (static fallback beat images + titles + descriptions) and `.film-live` (`data-frames`, `data-stops`, and `.film-section` overlays containing eyebrow, headline, description, and optional CTA positioned per beat).
+- Wire `scrollFilm()` on a `position: sticky` full-viewport `<canvas>` driven by a single Lenis + GSAP ScrollTrigger clock.
+- Add optional below-the-fold sections only if planned in Step 1, matching the surface tone to the film's final frame.
 
-### Step 6 — Browser QA and Deployment
-Follow the Playwright verification checklist in [references/04-scroll-player-and-qa.md](references/04-scroll-player-and-qa.md).
-- Serve `site/` over local HTTP (never `file://`), capture viewport screenshots at `0%`, `25%`, `50%`, `75%`, and `100%` scroll progress, verify wheel-scrub frame deltas (≤ 3 desktop / ≤ 2 mobile), check `390×844` mobile frame set, confirm `reduced_motion='reduce'` shows the static layout, and verify zero console errors.
-- Confirm `site/` stays under **10 MB** (frame sequences loaded via public URLs) and deploy:
+### Step 6 — Browser Check & Deploy
+Follow the Playwright checklist in [references/03-player-and-deploy.md](references/03-player-and-deploy.md).
+- Serve `site/` over local HTTP, check viewport captures at `0%`, `25%`, `50%`, `75%`, `100%`, verify every beat's overlaid title and description are legible at its stop, test mobile (`390×844`) and `prefers-reduced-motion: reduce`, and confirm zero console errors.
+- Verify `site/` is under **10 MB** and deploy:
   ```bash
   votrix tools site deploy ./site --name <site-slug>
   ```

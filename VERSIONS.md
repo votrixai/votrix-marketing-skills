@@ -4,8 +4,8 @@ Current versions of all skills in `votrix-marketing-skills`. Agents can compare 
 
 | Skill | Version | Updated | Latest Change |
 |---|---|---|---|
-| [`votrix-cli`](skills/votrix-cli/) | `0.1.0` | 2026-12-01 | Initial release covering `media`, `ui`, `files`, `site`, `seo`, `scraper`, `social`, and `integrations` |
-| [`scroll-story-website`](skills/scroll-story-website/) | `0.1.0` | 2026-12-01 | Initial release: 6-step scroll-scrubbed launch website workflow, templates, and `ffmpeg` scripts |
+| [`votrix-cli`](skills/votrix-cli/) | `0.1.0` | 2026-12-01 | Covers `media`, `ui`, `files` (incl. `publish-dir`), `site`, `seo`, `scraper`, `social` (incl. `connect`), and `integrations` |
+| [`scroll-story-website`](skills/scroll-story-website/) | `0.2.0` | 2026-12-02 | Streamlined to a lean 6-step pipeline (4–6 beats, 15–30 s, overlaid section titles/descriptions, 3 user approval gates, `seedream` keyframes, `files publish-dir`) |
 
 ## How to Update
 

@@ -23,7 +23,7 @@ export function scrollFilm(root) {
   const canvas = live.querySelector('canvas');
   const ctx = canvas.getContext('2d');
   const poster = live.querySelector('.film-poster');
-  const beats = [...live.querySelectorAll('[data-stop]')];
+  const sections = [...live.querySelectorAll('[data-stop]')];
 
   const base = set.base.endsWith('/') ? set.base : `${set.base}/`;
   const url = (i) => `${base}${String(i + 1).padStart(4, '0')}.webp`;
@@ -32,10 +32,11 @@ export function scrollFilm(root) {
 
   if (poster) poster.src = url(0);
 
-  // Build normalized scroll timeline:
-  // Each beat gets a hold zone (0.6 screens), followed by a play zone proportional to clip duration.
+  // Build normalized scroll timeline tuned for 4-6 beats / 15-30s videos:
+  // Each beat gets a hold zone (0.6 screens) for its overlaid title & description,
+  // followed by a play zone proportional to clip duration between stops.
   const HOLD = 0.6;
-  const PER_SEC = 0.7;
+  const PER_SEC = 0.55;
   const pieces = [];
   let len = 0;
 
@@ -44,7 +45,7 @@ export function scrollFilm(root) {
     pieces.push({ a: len, b: len + HOLD, f0: f, f1: f, stop: i });
     len += HOLD;
     if (i < stops.length - 1) {
-      const play = Math.max(1, (stops[i + 1] - t) * PER_SEC);
+      const play = Math.max(0.85, (stops[i + 1] - t) * PER_SEC);
       pieces.push({ a: len, b: len + play, f0: f, f1: frameOf(stops[i + 1]), stop: -1 });
       len += play;
     }
@@ -55,7 +56,7 @@ export function scrollFilm(root) {
     p.b /= len;
   });
 
-  live.style.height = `${len * (mobile ? 70 : 100) + 100}vh`;
+  live.style.height = `${len * (mobile ? 68 : 95) + 100}vh`;
 
   const imgs = new Array(set.count);
   let target = 0;
@@ -144,7 +145,6 @@ export function scrollFilm(root) {
     }
   }
 
-  // Load opening frame immediately; start full sequence preload after window load.
   imgs[0] = new Image();
   imgs[0].onload = size;
   imgs[0].src = url(0);
@@ -165,7 +165,7 @@ export function scrollFilm(root) {
       const piece = pieces.find((x) => p <= x.b) || pieces[pieces.length - 1];
       const r = (p - piece.a) / Math.max(1e-6, piece.b - piece.a);
       target = Math.round(piece.f0 + (piece.f1 - piece.f0) * Math.min(1, Math.max(0, r)));
-      beats.forEach((el) => el.classList.toggle('is-on', Number(el.dataset.stop) === piece.stop));
+      sections.forEach((el) => el.classList.toggle('is-on', Number(el.dataset.stop) === piece.stop));
       render();
       next();
     },
