@@ -26,18 +26,18 @@ votrix whoami
 
 ### Website Building
 
-#### [`scroll-story-website`](skills/scroll-story-website/README.md) — Scroll-Driven Video Website
+#### [`website-scroll-story`](skills/website-scroll-story/README.md) — Scroll-Driven Video Website
 Build a website where vertical scroll scrubs a pinned full-screen video (4–6 beats, 15–30 s) forward and backward, pausing at each beat to reveal overlaid section titles, descriptions, and CTAs — with 3 user approval gates (script → keyframes → video) and one-command frame publishing via `votrix tools files publish-dir`.
 
 > **Preview / Live Demo**: *(Add a 10-second scroll-capture GIF and live demo URL here)*
 
 - **Try this prompt**:
-  > `"Use scroll-story-website to build a 5-beat (20s) scroll-story website for my product using ./assets/product.jpg"`
+  > `"Use website-scroll-story to build a 5-beat (20s) scroll-story website for my product using ./assets/product.jpg"`
 - **Install only this skill**:
   ```bash
-  npx skills add votrixai/votrix-marketing-skills --skill scroll-story-website
+  npx skills add votrixai/votrix-marketing-skills --skill website-scroll-story
   ```
-- **Details & pipeline**: [Read the full skill guide →](skills/scroll-story-website/README.md)
+- **Details & pipeline**: [Read the full skill guide →](skills/website-scroll-story/README.md)
 
 ---
 
@@ -89,7 +89,7 @@ votrix-marketing-skills/
     │   ├── README.md                  # Human guide & capability examples
     │   ├── SKILL.md                   # Agent instructions
     │   └── references/                # Per-command-group guides
-    └── scroll-story-website/
+    └── website-scroll-story/
         ├── README.md                  # Human guide & prompt example
         ├── SKILL.md                   # Lean 6-step workflow with 3 user approval gates
         ├── references/                # Keyframes/video, frames/publish-dir, player/deploy

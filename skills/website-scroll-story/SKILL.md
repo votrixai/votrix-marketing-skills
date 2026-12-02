@@ -1,5 +1,5 @@
 ---
-name: scroll-story-website
+name: website-scroll-story
 description: "Build a scroll-driven video website where scrolling scrubs a pinned full-screen film beat-by-beat with overlaid section titles and descriptions: gather product assets, draft a 4–6 beat (15–30s) script for user approval, generate clean per-beat keyframes with Votrix CLI (`seedream` or live image model) for user approval, render multi-shot reference-to-video footage for user approval, extract dual-device WebP frame sequences, publish frames with `votrix tools files publish-dir`, wire up a sticky `<canvas>` scroll player with overlaid beat copy and optional below-the-fold sections, verify in Playwright, and deploy via `votrix tools site deploy`."
 metadata:
   version: "0.2.0"

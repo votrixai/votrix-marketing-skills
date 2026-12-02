@@ -21,7 +21,7 @@ Build a **scroll-driven video website** with your coding agent: vertical scroll 
 
 ```bash
 # 1. Install this skill + votrix-cli companion skill
-npx skills add votrixai/votrix-marketing-skills --skill scroll-story-website
+npx skills add votrixai/votrix-marketing-skills --skill website-scroll-story
 npx skills add votrixai/votrix-marketing-skills --skill votrix-cli
 
 # 2. Install & sign in to Votrix CLI (v0.2.10+, Node.js 18.17+)
@@ -31,7 +31,7 @@ votrix login
 
 Then prompt your coding agent:
 
-> `"Use scroll-story-website to build a 5-beat (20s) scroll-story launch website for my product using ./assets/product.jpg. Pause for my approval on the script, keyframes, and rendered video."`
+> `"Use website-scroll-story to build a 5-beat (20s) scroll-story launch website for my product using ./assets/product.jpg. Pause for my approval on the script, keyframes, and rendered video."`
 
 ---
 
