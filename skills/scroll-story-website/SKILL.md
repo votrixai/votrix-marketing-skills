@@ -1,6 +1,9 @@
 ---
 name: scroll-story-website
 description: "Build a scroll-driven product launch website (Apple-style scroll-scrubbed hero film): qualify whether the page fits the format, split content into scroll beats vs. below-the-fold sections, design an anti-template visual system, generate clean per-beat keyframes and multi-shot reference-to-video footage (recommended via `@votrix-ai/cli`), extract dual-device WebP frame sequences, implement a progressive-enhancement sticky `<canvas>` scroll player with Lenis + GSAP ScrollTrigger, and verify with Playwright."
+metadata:
+  version: "0.1.0"
+  updated: "2026-12-01"
 ---
 
 # Scroll-Story Website

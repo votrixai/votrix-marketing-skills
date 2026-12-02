@@ -1,6 +1,9 @@
 ---
 name: votrix-cli
 description: "Use the Votrix CLI (`@votrix-ai/cli`) to run marketing and creative tools from the terminal: generate or edit images, multi-shot videos, and audio; design full-page or section UIs; upload and publish workspace files; deploy static websites with visitor/funnel analytics; query SEO datasets; scrape Reddit, X, and web sources; schedule or publish social posts; and execute connected-app actions. Use whenever a workflow calls `votrix` or needs one of these tools; pure local source-code editing alone does not require this skill."
+metadata:
+  version: "0.1.0"
+  updated: "2026-12-01"
 ---
 
 # Votrix CLI

@@ -1,61 +1,81 @@
 # Votrix Marketing Skills
 
-Open-source Agent Skills for building high-craft marketing websites, creative assets, and growth workflows — designed for Claude Code, OpenAI Codex, Cursor, Windsurf, Antigravity, and any agent supporting the [Agent Skills spec](https://agentskills.io).
+Open-source Agent Skills for building high-craft marketing websites, creative assets, and SEO/growth workflows — built for Claude Code, OpenAI Codex, Cursor, Windsurf, Antigravity, and any agent supporting the [Agent Skills spec](https://agentskills.io).
 
-Each skill encodes a complete, battle-tested craft workflow (design direction, asset specs, prompt patterns, production code templates, and browser QA checklists) and pairs cleanly with **`@votrix-ai/cli`** so your coding agent can run UI design, image editing, multi-shot video generation, asset publishing, SEO research, web scraping, and site deployment from one unified CLI instead of wiring up half a dozen separate APIs.
+Every workflow pairs cleanly with **`@votrix-ai/cli`** so your coding agent can design pages, edit keyframes, generate multi-shot videos, research SEO data, scrape web sources, and deploy static sites from one unified CLI instead of juggling five separate APIs.
 
 ---
 
 ## Quick Start
 
-### 1. Install the skills
-
 ```bash
+# 1. Install all skills
 npx skills add votrixai/votrix-marketing-skills
-```
 
-Or install a single skill:
-
-```bash
-npx skills add votrixai/votrix-marketing-skills --skill scroll-story-website
-npx skills add votrixai/votrix-marketing-skills --skill votrix-cli
-```
-
-### 2. Install & sign in to the Votrix CLI (Recommended)
-
-Most creative, design, SEO, scraping, and deployment steps work out of the box with [`@votrix-ai/cli`](https://www.npmjs.com/package/@votrix-ai/cli) (Node.js 18.17+):
-
-```bash
+# 2. Install & sign in to the Votrix CLI (recommended, Node.js 18.17+)
 npm install -g @votrix-ai/cli
 votrix login
 votrix whoami
 ```
 
-Running on a remote machine or CI? Create a workspace CLI key in the Votrix App and run `votrix login --key vtx_...` (or export `VOTRIX_API_KEY`).
-
-> Prefer your own image, video, CDN, or hosting stack? Every workflow skill is transparent about its inputs and outputs, so you can swap in your own providers at any step.
+> Running on a remote server or CI? Generate a workspace CLI key in the Votrix App and run `votrix login --key vtx_...` (or export `VOTRIX_API_KEY`). Prefer your own image, video, or hosting providers? Every workflow skill can be swapped to your own stack.
 
 ---
 
-## Available Skills
-
-### Core Tooling
-
-| Skill | Description |
-|---|---|
-| [`votrix-cli`](skills/votrix-cli/) | Unified CLI foundation for AI agents: media generation, UI design, workspace files, static site deploy & funnel analytics, SEO datasets, web/social scrapers, social publishing, and connected apps. |
+## Skills Showcase
 
 ### Website Building
 
-| Skill | Description |
-|---|---|
-| [`scroll-story-website`](skills/scroll-story-website/) | Build an Apple-style scroll-driven product launch website: beat sheet planning, clean per-beat keyframes, multi-shot reference-to-video generation, dual-device WebP frame extraction, progressive-enhancement sticky `<canvas>` scrub player, and Playwright QA. |
+#### [`scroll-story-website`](skills/scroll-story-website/README.md) — Scroll-Driven Product Launch Page
+Build an Apple-style launch page where vertical scroll drives a pinned hero film forward and backward beat-by-beat, pausing cleanly for concise headlines before transitioning into editorial product sections.
 
-### Coming Soon
+> **Preview / Live Demo**: *(Add a 10-second scroll-capture GIF and live demo URL here)*
 
-- **Website Styles** — additional editorial, dynamic media-rich, and B2B website craft skills
-- **SEO & GEO** — keyword research, technical/content audits, and AI search optimization powered by `votrix tools seo` and `votrix tools scraper`
-- **Creative & Social** — product reels, launch campaigns, and multi-channel publishing workflows
+- **Try this prompt**:
+  > `"Use scroll-story-website to build a product launch homepage for ./assets/product.jpg"`
+- **Install only this skill**:
+  ```bash
+  npx skills add votrixai/votrix-marketing-skills --skill scroll-story-website
+  ```
+- **Details & outputs**: [Read the full skill guide →](skills/scroll-story-website/README.md)
+
+---
+
+### SEO & GEO *(Coming Next)*
+
+Planned open-source skills built on `votrix tools seo`, `votrix tools scraper`, and `votrix tools site track`:
+- Keyword & competitor research workflows
+- Technical SEO & AI search (GEO/AEO) site audits
+- Conversion funnel analysis for deployed marketing sites
+
+---
+
+### Core Tooling
+
+#### [`votrix-cli`](skills/votrix-cli/README.md) — Unified Marketing & Creative CLI Foundation
+Gives your coding agent one reliable command-line interface for image/video/audio generation, full-page UI design, public file publishing, static site deploy + funnel tracking, SEO datasets, web/social scraping, social publishing, and connected apps.
+
+- **Try this prompt**:
+  > `"Use votrix-cli to check keyword metrics for 'home espresso machine' and generate a full-page homepage design."`
+- **Install only this skill**:
+  ```bash
+  npx skills add votrixai/votrix-marketing-skills --skill votrix-cli
+  ```
+- **Details & tool catalog**: [Read the full CLI guide →](skills/votrix-cli/README.md)
+
+---
+
+## Keep Updated
+
+Skills in this repository are actively refined as models, browsers, and `@votrix-ai/cli` evolve:
+
+```bash
+npx skills update
+# or re-run install to pull the latest version
+npx skills add votrixai/votrix-marketing-skills
+```
+
+Check [VERSIONS.md](VERSIONS.md) for current skill versions and latest changes.
 
 ---
 
@@ -63,38 +83,21 @@ Running on a remote machine or CI? Create a workspace CLI key in the Votrix App 
 
 ```text
 votrix-marketing-skills/
-├── README.md
-├── LICENSE
+├── README.md                          # Overview & visual showcase
+├── VERSIONS.md                        # Lightweight version table for humans & agents
+├── LICENSE                            # MIT
 └── skills/
     ├── votrix-cli/
-    │   ├── SKILL.md
-    │   └── references/
-    │       ├── media.md
-    │       ├── ui.md
-    │       ├── files.md
-    │       ├── site.md
-    │       ├── seo.md
-    │       ├── scraper.md
-    │       ├── social.md
-    │       └── integrations.md
+    │   ├── README.md                  # Human guide & capability examples
+    │   ├── SKILL.md                   # Agent instructions
+    │   └── references/                # Per-command-group guides
     └── scroll-story-website/
-        ├── SKILL.md
-        ├── references/
-        │   ├── 01-planning-and-beats.md
-        │   ├── 02-keyframes-and-video.md
-        │   ├── 03-qa-and-frames.md
-        │   └── 04-scroll-player-and-qa.md
-        ├── templates/
-        │   ├── beat-sheet.md
-        │   ├── scroll-film.html
-        │   ├── scroll-film.js
-        │   └── video-request.json
-        └── scripts/
-            ├── qa-video.sh
-            └── extract-frames.sh
+        ├── README.md                  # Human guide, preview & prompt example
+        ├── SKILL.md                   # Agent 6-step workflow
+        ├── references/                # Planning, prompting, QA & player specs
+        ├── templates/                 # Ready-to-use beat sheet, HTML/JS player & JSON
+        └── scripts/                   # ffmpeg QA & dual-device WebP extractors
 ```
-
----
 
 ## License
 
