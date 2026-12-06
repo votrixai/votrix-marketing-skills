@@ -1,0 +1,9 @@
+.env
+.env.*
+**/raw/
+**/assets/inbox/*.mp4
+**/creatives/**/*.mp4
+**/*.mov
+*.zip
+.DS_Store
+node_modules/

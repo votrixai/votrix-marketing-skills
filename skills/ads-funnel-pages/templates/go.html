@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer-when-downgrade">
+  <title>Taking you to the official page…</title>
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: #f6f7f9; color: #1d2330; }
+    .card { max-width: 420px; margin: 24px; padding: 32px 28px; background: #fff; border: 1px solid #e3e7ee; border-radius: 16px; text-align: center; }
+    .card img { max-width: 160px; height: auto; margin-bottom: 16px; }
+    .bar { height: 4px; background: #e9edf3; border-radius: 4px; overflow: hidden; margin: 20px 0; }
+    .bar span { display: block; height: 100%; width: 0; background: #1d2330; animation: fill var(--delay) linear forwards; }
+    @keyframes fill { to { width: 100%; } }
+    a { color: inherit; font-weight: 600; }
+    @media (prefers-reduced-motion: reduce) { .bar span { animation: none; width: 100%; } }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <!-- Optional: the product image the visitor already saw. Public URL from work/assets.md. -->
+    <!-- <img src="https://…/product.webp" alt="PRODUCT NAME"> -->
+    <p>Taking you to the official PRODUCT NAME page…</p>
+    <div class="bar"><span></span></div>
+    <p><a id="go" href="#" data-track="go_fallback_click">Continue if you are not redirected</a></p>
+    <noscript><p><a href="DESTINATION_URL">Continue to the official page</a></p></noscript>
+  </main>
+  <script>
+    // Same behaviour for every visitor. Change only these two values.
+    var DESTINATION = "DESTINATION_URL"; // offer URL, or the tracker's click URL
+    var DELAY_MS = 900;                  // long enough for the tracking call
+
+    document.documentElement.style.setProperty("--delay", DELAY_MS + "ms");
+    var url = new URL(DESTINATION, location.href);
+    new URLSearchParams(location.search).forEach(function (value, key) {
+      if (!url.searchParams.has(key)) url.searchParams.set(key, value); // keep UTM / clickid / subid
+    });
+    var target = url.toString();
+    document.getElementById("go").href = target;
+
+    var left = false;
+    function leave() { if (!left) { left = true; location.replace(target); } }
+    try { window.votrix && window.votrix.track && window.votrix.track("go_redirect"); } catch (e) {}
+    setTimeout(leave, DELAY_MS);
+  </script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+type,value,country,note
+page,https://www.facebook.com/<competitor-page>,US,example: a competitor's Facebook page
+keyword,<what buyers search>,US,example: a category search
