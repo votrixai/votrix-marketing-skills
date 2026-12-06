@@ -1,0 +1,11 @@
+{
+  "_about": "How research scores an ad or reference video (scripts/meta_ads.py). Recalibrated from test verdicts; record each change in learnings.md.",
+  "updated": null,
+  "weights": {
+    "days_running": 0.6,
+    "versions": 0.4,
+    "days_cap": 90,
+    "versions_cap": 20,
+    "min_days": 7
+  }
+}

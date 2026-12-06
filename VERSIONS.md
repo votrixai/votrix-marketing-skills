@@ -4,7 +4,10 @@ Current versions of all skills in `votrix-marketing-skills`. Agents can compare 
 
 | Skill | Version | Updated | Latest Change |
 |---|---|---|---|
+| [`ads-orchestrator`](skills/ads-orchestrator/) | `0.1.1` | 2026-12-06 | New: end-to-end ads funnel (research via the facebook-ads scraper, creatives, launch, KPI with Meta Ads account rules, email) |
+| [`ads-funnel-pages`](skills/ads-funnel-pages/) | `0.1.1` | 2026-12-06 | New: presell, go-redirect, opt-in and landing pages, B2C vs B2B funnels, tracking |
 | [`votrix-cli`](skills/votrix-cli/) | `0.1.0` | 2026-12-01 | Covers `media`, `ui`, `files` (incl. `publish-dir`), `site`, `seo`, `scraper`, `social` (incl. `connect`), and `integrations` |
+| [`website-builder`](skills/website-builder/) | `0.1.1` | 2026-12-06 | New: website workflow with image-gen design references, content inventory, icon sheets, motion and SEO |
 | [`website-scroll-story`](skills/website-scroll-story/) | `0.2.0` | 2026-12-02 | Streamlined to a lean 6-step pipeline (4–6 beats, 15–30 s, overlaid section titles/descriptions, 3 user approval gates, `seedream` keyframes, `files publish-dir`) |
 
 ## How to Update
