@@ -25,15 +25,54 @@ my-ads/
   nitric-boost/     brief.md, state.json, assets/, research/, funnel/, sites/<host>/, creatives/, kpi/, email/
 ```
 
-## Install
+## Set Up an Ads Workspace
+
+Four skills work together; install all four. `ads-orchestrator` is the one you talk to, and it calls the others.
+
+| Skill | What it does here |
+|---|---|
+| `ads-orchestrator` | Asks which product and step, keeps the state, runs research, creatives, KPI and email |
+| `ads-funnel-pages` | Plans and builds the funnel pages (presell, redirect, landing, opt-in) |
+| `website-builder` | Designs and builds each page or site |
+| `votrix-cli` | How to call the Votrix tools (scraper, media, site deploy, integrations) |
+
+**1. Make the workspace folder and install the skills into it** (project-level, so they load whenever your agent opens this folder):
 
 ```bash
-npx skills add votrixai/votrix-marketing-skills --skill ads-orchestrator
-npx skills add votrixai/votrix-marketing-skills --skill ads-funnel-pages
-npx skills add votrixai/votrix-marketing-skills --skill website-builder
-npx skills add votrixai/votrix-marketing-skills --skill votrix-cli
+mkdir my-ads && cd my-ads
+npx skills add votrixai/votrix-marketing-skills \
+  --skill ads-orchestrator --skill ads-funnel-pages --skill website-builder --skill votrix-cli \
+  --agent codex --agent claude-code
+```
+
+Use only the `--agent` you run. Where they land:
+
+| Agent | Skills folder | Instructions file |
+|---|---|---|
+| OpenAI Codex | `my-ads/.agents/skills/` | `my-ads/AGENTS.md` |
+| Claude Code | `my-ads/.claude/skills/` | `my-ads/CLAUDE.md` (imports `AGENTS.md`) |
+
+Add `-g` instead to install for every folder on your machine (`~/.agents/skills/`, `~/.claude/skills/`).
+
+**2. Install the Votrix CLI and sign in:**
+
+```bash
 npm install -g @votrix-ai/cli && votrix login
 ```
+
+**3. Create the first product.** This also writes `AGENTS.md`, `CLAUDE.md`, `.gitignore` and `workspace/` if they are missing:
+
+```bash
+.agents/skills/ads-orchestrator/scripts/new-product.sh . my-product    # or .claude/skills/...
+```
+
+Put the product's photos, videos and documents in `my-product/assets/inbox/`.
+
+**4. Optional:**
+- Competitor funnel walks: `pip install playwright && python3 -m playwright install chromium`.
+- KPI from your Meta ad account: `votrix tools integrations link metaads`, then sign in to Facebook and pick the ad accounts.
+
+**5. Open the folder in your agent and say** "start", or name a step ("build the landing pages", "research competitor ads").
 
 ## Try
 

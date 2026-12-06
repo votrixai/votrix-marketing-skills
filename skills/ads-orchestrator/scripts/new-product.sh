@@ -23,6 +23,8 @@ fi
 put "$tpl/learnings.md" "$ws/learnings.md"
 put "$tpl/research-weights.json" "$ws/research-weights.json"
 put "$tpl/gitignore" "$ws/.gitignore"
+put "$tpl/AGENTS.md" "$ws/AGENTS.md"
+put "$tpl/CLAUDE.md" "$ws/CLAUDE.md"
 
 p="$ws/$slug"
 mkdir -p "$p"/assets/{inbox,product,brand} "$p"/research/raw "$p"/funnel/pages "$p"/sites "$p"/creatives "$p"/kpi/raw "$p"/email

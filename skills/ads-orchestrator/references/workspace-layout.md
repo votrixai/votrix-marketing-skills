@@ -4,6 +4,8 @@ One **ads workspace** per operator or brand. Inside it, one folder per product o
 
 ```text
 <ads-workspace>/
+  AGENTS.md, CLAUDE.md        session rules for the agent (from templates/; CLAUDE.md imports AGENTS.md)
+  .agents/skills/, .claude/skills/   the installed skills
   workspace/                  shared memory: business.md, log.md (rules in website-builder → Shared Memory)
   learnings.md                patterns that hold across products
   research-weights.json       how research scores angles; a product may override it

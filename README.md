@@ -61,7 +61,7 @@ Build a website where vertical scroll scrubs a pinned full-screen video (4–6 b
 #### [`ads-orchestrator`](skills/ads-orchestrator/README.md) — End-to-End Paid-Ads Funnel
 Runs one offer through funnel pages → competitor ad research → creatives (image ads, AI UGC) → launch → KPI analysis → email funnels, with one state file, approval gates before spend, and hand-offs to Votrix flows (`content-finder-flow`, `ugc-clone-flow`, `ui-film-flow`).
 
-- **Install**: `npx skills add votrixai/votrix-marketing-skills --skill ads-orchestrator`
+- **Install**: it works with `ads-funnel-pages`, `website-builder` and `votrix-cli`; install all four into your ads folder: [setup guide →](skills/ads-orchestrator/README.md#set-up-an-ads-workspace)
 - **Details**: [Read the skill guide →](skills/ads-orchestrator/README.md)
 
 #### [`ads-funnel-pages`](skills/ads-funnel-pages/README.md) — Presell, Go/Redirect, Opt-In & Landing Pages
