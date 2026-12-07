@@ -30,31 +30,15 @@ votrix workspace use <workspace-id>
 
 ### Website Building
 
-#### [`website-scroll-story`](skills/website-scroll-story/README.md) — Scroll-Driven Video Website
-Build a website where vertical scroll scrubs a pinned full-screen video (4–6 beats, 15–30 s) forward and backward, pausing at each beat to reveal overlaid section titles, descriptions, and CTAs — with 3 user approval gates (script → keyframes → video) and one-command frame publishing via `votrix tools files publish-dir`.
+#### [`website-scroll-story`](skills/website-scroll-story/README.md) — Scroll-Triggered Chapter Website
 
-> **Preview / Live Demo**: *(Add a 10-second scroll-capture GIF and live demo URL here)*
+Plan connected keyframes, generate short videos between neighboring views (3 seconds preferred, 4 when needed, subject to model limits), then build native-video chapter playback triggered by scroll thresholds. Review keyframes and videos before player implementation; retain original quality and reuse cloud assets.
 
-- **Try this prompt**:
-  > `"Use website-scroll-story to build a 5-beat (20s) scroll-story website for my product using ./assets/product.jpg"`
-- **Install only this skill**:
-  ```bash
-  npx skills add votrixai/votrix-marketing-skills --skill website-scroll-story
-  ```
-- **Details & pipeline**: [Read the full skill guide →](skills/website-scroll-story/README.md)
+```bash
+npx skills add votrixai/votrix-marketing-skills --skill website-scroll-story
+```
 
----
-
-### SEO & GEO *(Coming Next)*
-
-Planned open-source skills built on `votrix tools seo`, `votrix tools scraper`, and `votrix tools site track`:
-- Keyword & competitor research workflows
-- Technical SEO & AI search (GEO/AEO) site audits
-- Conversion funnel analysis for deployed marketing sites
-
----
-
-### Core Tooling
+[Read the workflow →](skills/website-scroll-story/README.md)
 
 #### [`votrix-cli`](skills/votrix-cli/README.md) — Unified Marketing & Creative CLI Foundation
 Gives your coding agent one reliable command-line interface for image/video/audio generation, UI design, file & directory publishing (`publish-dir`), static site deploy + funnel tracking, SEO datasets, web/social scraping, social publishing, and connected apps.

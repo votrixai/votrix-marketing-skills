@@ -26,7 +26,7 @@ mkdir -p "$(dirname "$PREFIX")"
 
 echo "==> Probing video metadata..."
 ffprobe -v error \
-  -show_entries format=duration:stream=width,height,r_frame_rate \
+  -show_entries format=duration,size,bit_rate:stream=codec_name,profile,width,height,pix_fmt,r_frame_rate,avg_frame_rate,nb_frames,color_range,color_space,color_transfer,color_primaries \
   -of json "$VIDEO" | tee "${PREFIX}-probe.json"
 
 DURATION=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$VIDEO")
@@ -42,7 +42,7 @@ ffmpeg -y -v error -sseof -0.1 -i "$VIDEO" -frames:v 1 "${PREFIX}-end.png"
 
 echo "==> Detecting scene cuts (threshold > 0.3)..."
 ffmpeg -i "$VIDEO" -vf "select='gt(scene,0.3)',showinfo" -f null - 2>&1 \
-  | grep "pts_time" > "${PREFIX}-cuts.txt" || true
+  | rg "pts_time" > "${PREFIX}-cuts.txt" || true
 
 CUT_COUNT=$(wc -l < "${PREFIX}-cuts.txt" | tr -d ' ')
 echo "Done."

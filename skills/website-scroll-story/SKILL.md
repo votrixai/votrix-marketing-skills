@@ -1,84 +1,51 @@
 ---
 name: website-scroll-story
-description: "Build a scroll-driven video website where scrolling scrubs a pinned full-screen film beat-by-beat with overlaid section titles and descriptions: gather product assets, draft a 4–6 beat (15–30s) script for user approval, generate clean per-beat keyframes with Votrix CLI (`seedream` or live image model) for user approval, render multi-shot reference-to-video footage for user approval, extract dual-device WebP frame sequences, publish frames with `votrix tools files publish-dir`, wire up a sticky `<canvas>` scroll player with overlaid beat copy and optional below-the-fold sections, verify in Playwright, and deploy via `votrix tools site deploy`."
+description: "Build scroll-triggered chapter websites: approve connected keyframes, generate short videos between adjacent views with Votrix CLI, then play one complete native-video transition per scroll threshold and hold each arrival."
 metadata:
-  version: "0.2.0"
-  updated: "2026-12-02"
+  version: "0.4.0"
+  updated: "2026-12-03"
 ---
 
-# Scroll-Story Website
+# Scroll Story Website
 
-Build a website whose centerpiece is a pinned full-screen video controlled directly by scroll: scrolling down plays forward, scrolling up rewinds, stopping holds the frame, and each beat pauses briefly to display its overlaid section title, description, and optional CTA.
+Create a sequence of deliberate chapter views connected by short video transitions. A chapter stays still until scroll input reaches a threshold; one complete video then carries the viewer to the next chapter. The viewer controls when to leave; the film controls the motion after departure.
 
-## Core Rules
+## Workflow
 
-1. **Follow the 3 User Approval Gates**: never rush blindly through paid generation steps (unless the user explicitly asks for fully autonomous execution):
-   - **Gate 1 — Script**: approve the 4–6 beat script (15–30 s total), section titles/descriptions, and optional below-the-fold plan before generating keyframes.
-   - **Gate 2 — Keyframes**: approve all generated keyframes before rendering video.
-   - **Gate 3 — Video**: approve the rendered MP4 (+ contact sheet + beat stop timestamps) before extracting WebP frames and building the live player.
-2. **Clean keyframes, real product fidelity**: keyframes must have zero watermarks or overlaid website text/UI (titles and descriptions are overlaid in HTML/CSS, never baked into the image/video), while preserving real logos and details on the product itself.
-3. **Progressive enhancement**: render static stacked beat keyframes + section titles/descriptions in HTML by default; upgrade to the sticky `<canvas>` scroll player only when JS loads, `prefers-reduced-motion` is off, and the network is not `saveData`/2G.
-4. **Keep frame sequences outside `site/`**: publish frame folders via `votrix tools files publish-dir` so the deployed site bundle stays under 10 MB.
+### 1. Plan connected keyframes
 
-## Recommended Tooling (`@votrix-ai/cli`)
+Use [templates/script.md](templates/script.md) to record the chapter order, each resting composition and HTML copy, and the physical or visual route between neighboring views. Choose the number of chapters from the story rather than a fixed total movie duration. Plan entrances, exits, foreground occlusion and text zones before generating pictures. Keep subject identity, geometry, lighting and style coherent.
 
-Pair this skill with the companion `votrix-cli` skill:
+Read [references/01-keyframes-and-video.md](references/01-keyframes-and-video.md). Use Votrix CLI to generate or edit one clean image per chapter, reusing the relevant approved references. Inspect and show the complete ordered set for approval before paid video generation. Existing approvals and an explicit request for autonomous execution remain valid; do not introduce another approval gate for already approved work.
 
-```bash
-npm install -g @votrix-ai/cli   # v0.2.10+ (needed for `files publish-dir`)
-votrix whoami                    # if not signed in, run: votrix login
-```
+### 2. Generate short transitions
 
-Local tools: `ffmpeg` & `ffprobe`, GSAP + ScrollTrigger + Lenis (bundled locally), and Playwright for browser checks.
+Each adjacent pair of approved keyframes defines one video: the first image is departure, the second is arrival. Give each leg a concrete camera/action path and a clean stationary end. Prefer **3 seconds**; use **4 seconds** when the route needs more time. Query the live model schema for minimum duration and allowed values before choosing: if the minimum is longer, disclose and use that supported duration or a user-approved alternative model. Do not assume 5 seconds or silently change playback speed or truncate the arrival to meet a target. A user-approved playback-rate change is a separate presentation choice and does not require regenerating or re-encoding the master.
 
-> Using your own image, video, or CDN stack? Swap the CLI calls in Steps 2–4 and 6 while keeping the script, scripts, and player templates intact.
+Use the user's chosen model; otherwise choose a live model supporting both endpoints. Save requests, run IDs, assets and actual durations. Recover interrupted jobs by ID instead of paying twice. If a chapter changes, rebuild only the affected adjacent legs and any corresponding return assets.
 
-## 6-Step Execution Workflow
+### 3. Review videos and resolve delivery
 
-Organize artifacts in `work/`, `prompts/`, `preview/`, `review/`, and `site/`.
+Read [references/02-video-review-and-delivery.md](references/02-video-review-and-delivery.md). Inspect temporal samples and the actual moving clips where motion is uncertain. Check rigid geometry, camera route, ghosting, flicker, and every departure/arrival join. Share **all individual videos** for review before player implementation; a complete joined preview is optional. Respect the user's already granted approval to proceed.
 
-### Step 1 — Collect Assets & Draft the Script (→ User Approval Gate 1)
-Copy [templates/script.md](templates/script.md) to `work/script.md`.
-- Gather the user's product/brand info, key highlights, target audience/CTA, and reference assets (product photos, logos, lifestyle photos, copy).
-- Draft a **4–6 beat scroll script (~15–30 seconds total)** tailored to what the user wants to highlight:
-  - For each beat: visual action, transition to the next beat, **section eyebrow (optional), title, description, optional CTA**, text placement zone, and estimated timestamp.
-  - Decide with the user whether any extra content that does not fit inside the scroll film (e.g., full specs table, pricing, FAQ, RFQ/contact form) should live in optional below-the-fold sections after the film.
-- **Gate 1**: present `work/script.md` to the user and iterate until approved.
+Retain original generated files and actual resolution, cadence, color and bit depth. Reuse working cloud URLs; if an asset needs a permanent public address, publish its asset ID without a local download/re-upload round trip. Do not lower resolution, bitrate or color depth to make delivery convenient. Validate a representative clip's actual encoding, target-browser decoding and cold-start cost before scaling the batch. Any necessary compatibility derivative stays separate from the master and needs fidelity checks; report a tradeoff rather than silently sacrificing quality.
 
-### Step 2 — Generate Per-Beat Keyframes (→ User Approval Gate 2)
-Read [references/01-keyframes-and-video.md](references/01-keyframes-and-video.md) (Part 1).
-- Generate 1 clean 16:9 keyframe per beat (`preview/keyframes/01.png`, `02.png`, ...) via `votrix tools media run seedream` (or the active image-edit model from `votrix tools media list`), passing the user's product reference photos — and Beat 1's keyframe for Beats 2..N so lighting, product appearance, and color stay consistent.
-- Leave clean negative space in each keyframe where that beat's overlaid title and description will sit.
-- **Gate 2**: inspect every keyframe yourself, then show all keyframes in beat order to the user for visual approval. Regenerate any rejected keyframe before generating video.
+### 4. Build threshold-triggered playback
 
-### Step 3 — Generate Multi-Shot Video (→ User Approval Gate 3)
-Read [references/01-keyframes-and-video.md](references/01-keyframes-and-video.md) (Part 2) and use [templates/video-request.json](templates/video-request.json).
-- Turn the approved script and ordered keyframes (`@Image1..@ImageN`) into one clean English reference-to-video prompt (`prompts/scroll-film.txt`, muted `generate_audio: false`).
-- Check the live schema (`votrix tools media explore`) and submit via `votrix tools media run <video-model> --mode reference_to_video --input @work/video-request.json --out ./preview/render`. If disconnected, recover with `votrix tools runs get <RUN_ID> --out ./preview/render`.
-- Run [scripts/qa-video.sh](scripts/qa-video.sh) on the rendered MP4 to produce `ffprobe` metadata, a 4×2 contact sheet, first/last frames, and cut timestamps.
-- **Gate 3**: share the rendered MP4, contact sheet, and proposed beat stop timestamps with the user. Wait for explicit approval before extracting frames; if a specific shot fails, patch only that shot and regenerate.
+Read [references/03-player-and-deploy.md](references/03-player-and-deploy.md). Adapt [templates/chapter-story.js](templates/chapter-story.js), [templates/chapter-story.html](templates/chapter-story.html) and [templates/story.json](templates/story.json).
 
-### Step 4 — Extract Dual-Device WebP Frames & Publish
-Read [references/02-frames-and-publish.md](references/02-frames-and-publish.md).
-- Record each beat's **actual stop timestamp (seconds)** from the approved video in `work/script.md` (`data-stops`).
-- Run [scripts/extract-frames.sh](scripts/extract-frames.sh) to extract desktop and mobile (9:16) WebP sequences tuned for your clip length (15–30 s).
-- Publish both folders in two commands (and publish static fallback beat keyframes with `votrix tools files publish`):
-  ```bash
-  votrix tools files publish-dir preview/frames/desktop --name <site>-hero-d
-  votrix tools files publish-dir preview/frames/mobile  --name <site>-hero-m
-  ```
-- Verify returned `count` matches local frame counts and save `base_url` + `count` in `work/assets.md`.
+The player accepts input only at rest. Reaching the configured threshold buffers and plays one full native video at its designed cadence. Discard input during loading/playback. Hold the actual final frame, update chapter copy, clear gesture accumulation and require a short quiet interval before accepting another gesture. Configure trigger sensitivity, source duration, playback rate and arrival cooldown separately. Default playback rate is 1; apply a different rate when the user requests or approves it, consistently to forward and return movies. Effective transition time is source duration divided by playback rate. Preserve original files and evaluate faster motion for geometry, legibility and dropped frames.
 
-### Step 5 — Build the Scroll Player, Section Overlays & Optional Below-the-Fold
-Read [references/03-player-and-deploy.md](references/03-player-and-deploy.md) and adapt [templates/scroll-film.html](templates/scroll-film.html) + [templates/scroll-film.js](templates/scroll-film.js).
-- Populate `.film-static` (static fallback beat images + titles + descriptions) and `.film-live` (`data-frames`, `data-stops`, and `.film-section` overlays containing eyebrow, headline, description, and optional CTA positioned per beat).
-- Wire `scrollFilm()` on a `position: sticky` full-viewport `<canvas>` driven by a single Lenis + GSAP ScrollTrigger clock.
-- Add optional below-the-fold sections only if planned in Step 1, matching the surface tone to the film's final frame.
+Start downloading every playable forward and return movie automatically on page initialization, without waiting for chapter visits. Prioritize the first forward movie and its return, then complete the remaining queue with bounded concurrent downloads. Download the browser-selected source for every direction, not all alternative encodings. Retain downloaded files throughout the tour; releasing offscreen video elements must not delete cached files or abort shared downloads. Keep downloading separate from decoding: only the shown and neighboring videos need live decoders. Expose actual completed/total download counts and failures. Reduced-motion still navigation may skip movie downloads. Never promise instant playback before downloads finish; do not silently lower quality or substitute still returns for a requested reverse movie.
 
-### Step 6 — Browser Check & Deploy
-Follow the Playwright checklist in [references/03-player-and-deploy.md](references/03-player-and-deploy.md).
-- Serve `site/` over local HTTP, check viewport captures at `0%`, `25%`, `50%`, `75%`, `100%`, verify every beat's overlaid title and description are legible at its stop, test mobile (`390×844`) and `prefers-reduced-motion: reduce`, and confirm zero console errors.
-- Verify `site/` is under **10 MB** and deploy:
-  ```bash
-  votrix tools site deploy ./site --name <site-slug>
-  ```
+Use fixed HTML copy that only fades at chapter changes. Support touch, keyboard and chapter navigation. Define the return route explicitly: use a verified reverse/return movie where available, or an explicit still-image return; never assume negative playback rates work. Reduced-motion and JavaScript-disabled users must be able to read and navigate the chapter images and copy.
+
+### 5. Verify and deploy
+
+Test actual decoding and advancing video frames, sub-threshold stillness, a complete transition after input stops, no queued skips from inertia, correct arrival/reset, return navigation, error recovery, touch, mobile layout and reduced motion. Keep heavy media remote and the deployment bundle within the CLI's current limit. Deploy with Votrix CLI and verify the public page, not only localhost. Describe what was tested and any remaining limits.
+
+## Tools and artifacts
+
+Use the companion `votrix-cli` skill when available. Check `votrix --version`, `votrix whoami`, `votrix tools media list` and the selected model's `explore` output; do not hardcode evolving model schemas. Local tools: FFmpeg/FFprobe for media inspection and Playwright for browser checks. Keep `work/`, `prompts/`, `preview/`, `review/` and `site/` separate. Only `site/` is deployed.
+
+Use native video playback throughout. Do not extract playback image sequences or drive the camera by repeatedly seeking video time from wheel deltas. Small QA contact sheets and endpoint images are inspection artifacts, not a playback system. Do not bake website text or UI into generated media; preserve real product marks.

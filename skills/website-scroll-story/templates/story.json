@@ -1,0 +1,37 @@
+{
+  "threshold": 170,
+  "cooldown": 420,
+  "quiet": 220,
+  "returnMode": "movie",
+  "scenes": [
+    {
+      "id": "opening",
+      "title": "Opening chapter",
+      "description": "Describe the first resting view.",
+      "image": "https://example.com/opening.png"
+    },
+    {
+      "id": "arrival",
+      "title": "Arrival chapter",
+      "description": "Describe the destination.",
+      "image": "https://example.com/arrival.png"
+    }
+  ],
+  "transitions": [
+    {
+      "forward": [
+        {
+          "src": "https://example.com/transition.mp4",
+          "type": "video/mp4"
+        }
+      ],
+      "reverse": [
+        {
+          "src": "https://example.com/transition-reverse.mp4",
+          "type": "video/mp4"
+        }
+      ]
+    }
+  ],
+  "playbackRate": 1
+}

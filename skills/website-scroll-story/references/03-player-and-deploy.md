@@ -1,67 +1,46 @@
-# Step 5 & 6 — Scroll Player, Beat Copy Overlays, Browser QA & Deploy
+# Threshold player, browser verification and deployment
 
-## 1. Scroll Player & Overlaid Section Copy
+## Player contract
 
-Start from [templates/scroll-film.html](../templates/scroll-film.html) and [templates/scroll-film.js](../templates/scroll-film.js).
+Use [templates/chapter-story.js](../templates/chapter-story.js) with ordered scenes and forward and declared return sources in [templates/story.json](../templates/story.json). The template owns video state/input; the page owns copy, layout and fallback content.
 
-### How the Sticky `<canvas>` Stage Works
-- **`position: sticky; top: 0; height: 100svh;`** keeps the canvas pinned inside a tall scroll track without injecting GSAP pin spacers (no blank bands before or after the film).
-- **Default static fallback**: `.film-static` renders stacked beat images with their section titles, descriptions, and CTAs first; `.film-live` starts `hidden`. JS switches to `.film-live` only when `prefers-reduced-motion` is off and the connection is not `saveData`/2G.
-- **Hold zone + Play zone per beat**:
-  - Every timestamp in `data-stops` gets a **hold zone (`HOLD = 0.6` screens)** where the video pauses on that beat's frame and its overlaid `.film-section[data-stop="i"]` fades/rises into view.
-  - Between beats, a **play zone (`max(0.85, (nextStop - stop) * 0.55)` screens)** scrubs smoothly to the next beat's stop frame (scaled gently on 15–30 s clips so total scroll distance stays comfortable instead of exhausting).
-- **Frame-chasing RAF + smart preloader**:
-  - `tick()` chases `target` smoothly on fast trackpad flicks instead of jumping abruptly.
-  - Preloader loads Beat 1 → Beat 2 sequentially first, then expands radially around the user's current frame (`target ± d`, 8 concurrent requests), painting the nearest loaded frame if the user jumps ahead.
-- **Single-clock Lenis + GSAP ScrollTrigger**:
-  - Bundle `gsap.min.js`, `ScrollTrigger.min.js`, and `lenis.min.js` locally in `site/vendor/` (never rely on unstable CDNs).
-  - Always drive Lenis from `gsap.ticker` with `autoRaf: false` and `gsap.ticker.lagSmoothing(0)`; read scroll progress **only** inside `ScrollTrigger.onUpdate`.
+States: idle → buffering → playing → idle, with an arrival cooldown. Camera/poster stays still below threshold. Normalize wheel units; accumulate the current direction only, resetting on direction change. Configure wheel threshold separately from touch distance, source duration, `playbackRate` and arrival cooldown. If the user says the tour feels slow, distinguish waiting for input, loading, camera travel and the arrival hold before choosing what to adjust. A requested playback-rate change changes camera travel time without lowering source quality or requiring a new upload; it does not fix network waiting. Use the same rate for forward and return movies, and check actual wall-clock playback and dropped frames at that rate. Keep the generic template default at 1; do not turn a project-specific 1.5× preference into a universal default. Discard busy input instead of queuing it. After arrival, reset input and suppress same-direction momentum until cooldown/quiet. A deliberate direction reversal must be accepted as a new gesture without requiring silence between every event; otherwise continuous trackpad input can be rejected indefinitely. Test reversal immediately after arrival as well as a slow gesture after a pause.
 
-### Overlaid Section Titles & Descriptions (`.film-section`)
-Every beat overlay supports four clean layers:
-- `.film-eyebrow` (optional short beat index or label, e.g. `01 / SILENT ENGINEERING`)
-- `<h2>` (crisp headline)
-- `<p>` (1–2 sentence section description)
-- `.film-cta` (optional action button/link on key beats or final reveal; add `data-track="..."` for funnel tracking)
+Keep the current view visible during loading. Prepare the next clip before leaving; show the new video only after its first decoded frame is presented. Let normal video playback run to `ended`, then hold its last frame. Avoid opacity crossfades between mismatched scene geometries. Buffering readiness is not determined by a fixed sleep: verify a continuous buffered range. Limit live video elements/decoders to the current view and neighboring legs. Downloading all files does not require decoding all movies at once.
 
-**Legibility rules**:
-- Position each `.film-section` in the clean zone reserved in its keyframe (`.zone-bottom-left`, `.zone-bottom-right`, `.zone-left`, `.zone-right`, `.zone-center-bottom`).
-- Add a subtle edge-only gradient scrim (`pointer-events: none`) behind text zones so titles and descriptions maintain ≥ 4.5:1 contrast across both desktop and mobile crops without darkening the hero subject.
-- Keep `pointer-events: none` on inactive beats and `pointer-events: auto` on `.film-section.is-on` so CTA links are clickable only when that beat is active.
+Native `preload=auto` may suspend downloads after a byte budget before the entire duration is buffered. The supplied `prepareStoryCache()` helper uses a complete Blob for same-origin media, or an opaque full-response cache served by `templates/story-cache.js` for cross-origin movies without CDN CORS. Include that worker alongside the module. This permits normal video decoding from a completely downloaded asset without loading image sequences. Verify service-worker control and cache completion on the public origin. Without worker support, the template falls back to native streaming and a ready-state check; report slow-network limitations and retain the still-view option. Automatically enqueue every playable forward and reverse file on initialization, even if the viewer never leaves the opening chapter. Select one supported encoding per direction; compatibility alternatives are only downloaded when needed. Start with the first forward file and its return, then finish the remaining queue with two concurrent downloads. Promote requested/adjacent files ahead of queued distant files. Keep completed files cached for the entire tour; decoder release must neither delete a cached file nor cancel a shared download. Blob URLs remain valid until the tour is destroyed. Show completed/total file counts, active downloading and failures, without inventing byte percentages for opaque responses. Test cache/storage/CORS failures and expose a usable retry or declared native-streaming fallback; distinguish storage quota exhaustion (suggest a regular window or still gallery) from retryable network failures; never label an uncached stream as downloaded. Reduced-motion navigation may omit movie downloads.
 
-### Optional Below-the-Fold Sections
-Only add sections below `<section class="film">` when the user wants details that do not fit inside the scroll film (spec tables, pricing, reviews, FAQ, contact/RFQ form):
-- Match the first below-the-fold section's background tone to the video's final frame for a seamless release.
-- Keep any scroll reveals non-destructive (animate `transform` / partial `clip-path`, never trap content at `opacity: 0` waiting for scroll).
-- Call `ScrollTrigger.refresh()` after web fonts and images finish loading.
+Prepare the return leg during forward playback, and retain both adjacent directions while at rest. Use a separately encoded reverse/return movie (`returnMode: movie`, as in the sample manifest), or explicitly choose `returnMode: still`. For navigation that prioritizes immediate return, `returnMode: responsive` plays a ready reverse movie, otherwise switches to the previous approved still without blocking on a cold download. Declare this choice explicitly; forward transitions still play complete videos. A still return switches deliberately to an approved scene image; do not present it as a reverse camera movie. Reduced-motion uses still navigation. Explicit chapter buttons may choose a destination; wheel/touch always advances only one adjacent chapter. Disable navigation that would overlap an active transition.
 
----
+Copy remains fixed in HTML and fades only at departure/arrival. No mouse-follow transform or delayed positional chasing. Keep a clear chapter counter, next/back controls, focus outlines, and keyboard navigation. Leave links/forms/dialog content usable; do not hijack their scroll or keystrokes. Reduced-motion and JS-disabled fallback should include chapter images and copy, not an empty video stage.
 
-## 2. Browser QA Checklist (Playwright over Local HTTP)
+On network/decode/play failure, preserve the current chapter, remove the failed video, clear busy state and offer an actionable retry. Restore the prior view even if some new frames already displayed. Remove temporary media listeners/timers. If autoplay needs a user gesture, expose a play button. Time out stalled playback and recover; do not leave the site locked forever. Pause/resume safely across page visibility changes.
 
-Start a local HTTP server from `site/` (ES modules do not run over `file://`):
+## Verification
+
+Serve over local HTTP and use Playwright with the actual media sources. Do not equate mocked state tests with successful movie decoding.
+
+- Below threshold: video time and camera view stay still while the feedback meter changes.
+- At threshold: video presents advancing frames and reaches arrival without further input.
+- One large wheel event, continuing momentum and busy touch events never skip an extra chapter. Fresh input after quiet time works.
+- Each arrival matches the next departure. Copy changes once and never follows the pointer.
+- Forward, declared backward behavior, chapter buttons, keyboard and mobile touch work.
+- Without visiting other chapters, all browser-selected forward and reverse files finish downloading. Assert bounded concurrent downloads and first-pair priority.
+- After all files are ready, traverse the entire tour in both directions and revisit distant chapters: no file is downloaded again, actual return-video frames advance, and the live decoder count remains bounded. Verify Cache API/service-worker behavior on the public origin as well as Blob downloads locally.
+- Slow downloads keep truthful progress visible; failed downloads are reported and can be retried. Releasing a video must not cancel its shared download or evict its file.
+- Cold-cache loading keeps the previous scene visible; no blank frame at handoff. Failed media/autoplay has a usable retry and no stuck state.
+- Desktop, narrow mobile and reduced-motion layouts: readable copy, working controls, subject visible and no horizontal overflow.
+- JS disabled: ordered images/copy remain readable. Console, assets, links and fonts load correctly.
+
+Inspect dropped/presented video frames and loading timings when diagnosing stutter. Fix decoder pressure, source compatibility and buffering before changing visual quality. Distinguish a deliberate chapter hold from a stalled movie.
+
+## Deploy
+
+Check the current Votrix site limits, keep heavy media remote, and run:
 
 ```bash
-python3 -m http.server 8080 --directory site
+votrix tools site deploy ./site --name <site-slug> --no-track
+votrix tools site status <site-slug>
 ```
 
-Verify with Playwright (`args=['--no-sandbox', '--disable-gpu']`):
-1. **Scroll checkpoints**: capture viewport screenshots at `0%`, `25%`, `50%`, `75%`, and `100%` of `.film-live` — every capture shows a crisp full-bleed frame with zero blank flashes.
-2. **Every beat's overlaid copy**: scroll to each beat's hold midpoint and verify its eyebrow, title, description, and optional CTA appear in the right zone, stay legible (no clash with bright highlights), and never overlap another beat's copy.
-3. **No seam gaps**: zero blank bands above `.film-live` or between `.film-live` and optional below-the-fold sections.
-4. **Smooth scrub**: wheel-scroll through the track and confirm frames advance/rewind smoothly without stalling or skipping wildly.
-5. **Mobile viewport (`390 × 844`)**: confirm `mobile.base` portrait frames load, overlaid section titles/descriptions fit cleanly without clipping or horizontal overflow.
-6. **Reduced motion (`reduced_motion='reduce'`)**: confirm `.film-static` stays visible, `.film-live` stays hidden, and every beat's image + title + description reads cleanly.
-7. **Fonts, console & links**: confirm loaded fonts (`document.fonts.check(...)`), zero console/network 404 errors, and working CTA/navigation links.
-
----
-
-## 3. Deploy via Votrix CLI (≤ 10 MB Bundle)
-
-```bash
-du -sh site
-votrix tools site deploy ./site --name <site-slug>
-```
-
-- Confirm `site/` is well under **10 MB** (no raw MP4s or local `frames/` folders inside `site/`).
-- Confirm deploy returns `live`, open the public URL to spot-check desktop + mobile, and use `votrix tools site track events <site-slug>` later if you added `data-track` labels.
+The current deployment archive limit is 10 MB. Preserve existing tracking choices. Verify public desktop/mobile playback after deployment and share the live URL with validation results and material limitations. Never claim only-local or mock-media tests verify the deployed movie.
