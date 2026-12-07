@@ -64,7 +64,7 @@ Rule: work that needs your judgement or the user's back-and-forth stays local; a
 |---|---|---|---|---|
 | 0 | Offer and brief | Local, `scripts/new-product.sh` | Product folder; `<product>/brief.md` (offer, payout/price, traffic sources, target CPA, budget); `business.md` updated | — |
 | 1 | Funnel pages + SEO site | `ads-funnel-pages` (builds through `website-builder`) | Live pages with tracking; `<product>/funnel/funnel.md` | 0 |
-| 2 | Ad research | [references/research.md](references/research.md) → `votrix tools scraper` (Meta Ad Library), `scripts/meta_ads.py`, `scripts/funnel_walk.py`, `content-finder-flow` | `<product>/research/ads.csv`, `angle-map.md`, `funnels.md`, `angles.md` | 0 (runs in parallel with 1) |
+| 2 | Competitor research | `ads-affiliate-competitor-analysis`: affiliates running Meta ads to their own bridge pages for this offer or its rivals | `<product>/research/affiliate/funnels.md`: confirmed funnels, their angles and bridge pages; the angles to test | 0 (runs in parallel with 1) |
 | 3 | Creatives | [references/creatives.md](references/creatives.md) → `votrix tools media`, `ugc-clone-flow` | `<product>/creatives/<angle>/…`, `<product>/creatives/index.md` | 2; landing URLs from 1 |
 | 4 | Launch | The user, in their ad account (or `votrix tools integrations` where connected and approved) | Campaign IDs and final URLs in state | 1 tested, 3 approved |
 | 5 | KPI analysis | [references/kpi.md](references/kpi.md) | `<product>/kpi/<date>.md` with decisions | Traffic from 4 |
@@ -88,8 +88,8 @@ If the user says "do it all", skip the waiting but not the checks, and still sta
 ## Hand-offs Between Steps
 
 Each step's output is the next step's input, so write it to be read by someone with no context:
-- research → pages: `funnels.md` (how competitor funnels are built);
-- research → creatives: `angles.md` (audience pocket, hook type, the reference video id/URL per angle);
+- research → pages: the confirmed competitor bridge pages in `research/affiliate/funnels.md`;
+- research → creatives: the angles and hooks those funnels run, with their Ad Library links;
 - pages → creatives: the final URL per angle (presell or landing page), with UTM pattern;
 - creatives → launch: `<product>/creatives/index.md` (file, angle, hook, headline, primary text, final URL with UTM);
 - launch → KPI: campaign, ad set and ad IDs mapped to angle and creative in state;

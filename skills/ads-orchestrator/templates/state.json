@@ -16,7 +16,7 @@
   "steps": {
     "0_offer": { "status": "todo", "outputs": [] },
     "1_pages": { "status": "todo", "outputs": [], "sites": [], "funnel_plan": "funnel/funnel.md" },
-    "2_research": { "status": "todo", "outputs": [], "angles": "research/angles.md" },
+    "2_research": { "status": "todo", "outputs": [] },
     "3_creatives": { "status": "todo", "outputs": [], "index": "creatives/index.md" },
     "4_launch": { "status": "todo", "campaigns": [] },
     "5_kpi": { "status": "todo", "reports": [] },

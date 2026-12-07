@@ -5,7 +5,7 @@ Runs a paid-ads funnel end to end for one offer from your coding agent (Claude C
 | Step | Runs with |
 |---|---|
 | Funnel pages + SEO site | [`ads-funnel-pages`](../ads-funnel-pages/) → [`website-builder`](../website-builder/) |
-| Ad research | Meta Ad Library via `votrix tools scraper` + `scripts/meta_ads.py`, competitor funnel walks (`scripts/funnel_walk.py`), `content-finder-flow` for organic video, local angle analysis |
+| Competitor research | [`ads-affiliate-competitor-analysis`](../ads-affiliate-competitor-analysis/): affiliates' Meta ads → bridge pages → offer, verified and ranked by how long they run |
 | Creatives | `votrix tools media`, `ugc-clone-flow`, `ui-film-flow` |
 | Launch | You, in your ad account |
 | KPI analysis | Local scripts over ad exports + `votrix tools site track` |

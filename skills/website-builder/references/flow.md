@@ -24,6 +24,13 @@ Write `work/brief.md` (business, buyer, goal, language, style direction) and `wo
 - Plan from this business, its buyers and the user's references. Do not force an industry template.
 - Everything the user provided is in the plan. Add what's missing; remove nothing without their OK.
 - **Content inventory, before any design.** Read every file the user gave you, in full (every text file, every image, every video). Write `work/content.md`: each section, text block, form (with all its fields), flow, image and video, and the page and section it goes to. The designs and the build both follow this list.
+- **Message, before any design** (pages that sell or collect leads). Write `work/message.md`:
+  - **Pain points**: 3–6 problems the buyer has today, ranked by how much they cost them (money, time, risk, status). Each in the buyer's own words, taken from the user's material, reviews, sales notes, and in an ads workspace from `research/affiliate/funnels.md` (competitor ads and their bridge pages). No generic pains ("save time") unless the material says exactly that.
+  - **Solution per pain**: what this product does about it, specifically (the feature, the mechanism, the number), and the proof the user can back. A pain with no answer is dropped or flagged to the user.
+  - **Benefits**: each feature turned into what it changes for the buyer; for B2B, also what it changes for the buyer's business (revenue, retention, cost).
+  - **Icon idea** per pain, solution and benefit: one clear metaphor each. These go on the icon sheet.
+  - **Objections** and their answers (price, setup, fit, risk): they become the FAQ and the copy next to the form.
+  The headline promises the outcome of solving the top pain. Keep every line short (rule 9).
 - Every page has a nav and a footer. The main nav has 4–8 items. Put the rest in dropdowns or the footer.
 - The home page says what they do, what they sell, why choose them, and how to buy or get in touch.
 - Each product has its own page: description, photos, selling points, specs, a buy or inquiry button. Variants of one product (colour, size) share a page. Add category pages when there are many products.
@@ -39,8 +46,19 @@ Write `work/brief.md` (business, buyer, goal, language, style direction) and `wo
 
 Every new page type, and every big redesign, starts from a visual reference. Write no code before you have it. Simple supporting pages (thank-you, privacy, terms, 404) need no reference of their own: build them in the approved style together with the main page.
 
+### Benchmark Live Pages First
+
+Before any design, study 3–5 professional sites that convert, so the design starts from proven structure and polish, not from a blank page:
+- **A design leader** whose product type is close: Apple for a premium physical product, Stripe or Linear for software, a leading DTC brand for consumer goods, a top equipment maker for B2B hardware.
+- **Category leaders**: the best-funded or best-known sellers in this market.
+- **Competitors' landing pages** from competitor research (`<product>/research/affiliate/funnels.md`), when there are any.
+
+Open each in a real browser: Claude in Chrome when you have it (navigate, scroll the whole page, take screenshots), otherwise `scripts/screenshot.py <url> --out design/benchmarks/ --widths 1440,390`. Capture the full page at desktop and mobile width, and close popups first. Save them in `design/benchmarks/` and write `design/benchmarks/notes.md`, one short block per site: what to borrow (section order, how the hero is framed, how pains and features are shown, icon style, CTA placement, how much text per section) and what not to.
+
+Then make the designs below with the best 1–2 benchmark screenshots attached as layout references next to the product photos, and say in the prompt what to take from each. Benchmarks give structure, rhythm and finish; the content comes from `work/content.md` and `work/message.md`. Never copy a benchmark's text, images or logo.
+
 - **The user named a site they like:** take full-page screenshots at desktop (1440) and mobile (390) width with `scripts/screenshot.py <url> --out design/<page-type>/ --widths 1440,390`. It waits for the network to go idle and scrolls slowly to the bottom and back so lazy images and scroll animations load. Close cookie banners and popups (`--click-selector`) if they cover the page. Open every screenshot and check it: blank blocks, half-loaded images or a covering popup mean you fix it and shoot again. Take layout and style from it, never its copy or images.
-- **Competitor or market pages:** in an ads workspace, `<product>/research/funnels.md` and its screenshots show what pages in this market look like. Use them as references for structure and for what the buyer expects to see; take neither copy nor images.
+- **Competitor or market pages:** in an ads workspace, the bridge pages in `<product>/research/affiliate/funnels.md` show what pages in this market look like. Use them as references for structure and for what the buyer expects to see; take neither copy nor images.
 - **No reference site:** make 2–3 full-page designs in clearly different directions. Attach the original photo of each product that appears, with a one-line appearance note (colour, material, shape, size), and say that the product looks like the attached photo. Open each result and compare the products against the originals.
   - Generate with the Votrix CLI, `votrix tools media run gpt-image-2.6` in edit mode with the product photos attached; don't use the agent's built-in image tool. Check the price with `votrix tools media explore gpt-image-2.6` and quote the whole batch once (for example 3 directions) before running.
   - Run the directions in parallel: start each with `--no-wait` (one prompt per direction), then collect them with `votrix tools runs get <run-id> --out design/<page-type>/`. Variations of one prompt go in a single run with `num_images`.
@@ -50,6 +68,46 @@ Every new page type, and every big redesign, starts from a visual reference. Wri
 **A design covers the whole page:** every section in `work/content.md` for that page, top to bottom, not just the first screen. When you show the previews, add one line: "Covers all N items in content.md" (or name what isn't shown and why).
 
 **Earlier designs or builds that don't cover the inventory are redone, not reused.**
+
+### Conversion Page Pattern
+
+A proven order for a page that sells or collects leads. Adapt it to the business and its benchmarks; drop what the material can't fill.
+
+| Section | What it shows |
+|---|---|
+| Hero | Small eyebrow label, a big outcome headline (≤ 8 words, the top pain solved), one line, the primary CTA and a second softer one; the product large |
+| Pain points | Straight after the hero, the most visible block on the page: 3–6 large cards, each a big icon or an image of the problem, the pain in 2–4 bold words and one line of what it costs. Muted or dark, so the solution after it feels like relief |
+| Solution | The same pains, now solved: each pain card turns into its fix (before → after, crossed-out pain → answer, or a scroll transition), with the product in the picture |
+| Features | Each feature shown: a product close-up, a short looping clip, an annotated product photo or a large icon, with a 2–4 word label and one line of what it changes for the buyer. For B2B, a second row for the business (revenue, retention, cost) |
+| Contrast band | A dark or colour-filled block with one claim and the CTA, to break the rhythm |
+| Proof you can touch | An interactive calculator, a comparison, before/after, or numbers the user gave |
+| Specs | A short list beside a large product visual or video, only if the buyer needs them |
+| Social proof | Testimonials, logos, reviews: only real ones the user provided |
+| Final CTA | A bold band with the offer and the action |
+| Form | The form next to an icon list of what happens after they submit, plus the answers to the main objections |
+
+Every section follows one anatomy: eyebrow, short headline, at most one line of text, then a visual (icon grid, image, video, calculator). Icons mark every pain, benefit, feature and next step (rule 12).
+
+**Make the pains and features land:**
+- Pain and feature icons are large (64 px and up), not bullet-sized; one family from the icon sheet. Where a photo or clip shows the problem or the feature better than an icon, use it.
+- Motion carries them: cards reveal in sequence as they scroll in, the pain → solution switch is animated, numbers count up, the product moves (parallax, rotation, a looping clip), cards lift on hover.
+- Contrast carries them: the pain block is visually heavier than the sections around it, and the solution block brighter.
+
+### Word Budget
+
+Your own copy (the user's material and legal text aside) stays within:
+
+| Element | Limit |
+|---|---|
+| Hero headline | 8 words |
+| Hero line | 15 words |
+| Section headline | 8 words |
+| Section line | 20 words, one only |
+| Card title (pain, feature, benefit) | 4 words |
+| Card line | 12 words |
+| A whole landing page | about 300 words before the FAQ and the form |
+
+For Chinese, count about 1.5 characters per English word. Cut words, not sections: if it doesn't fit, it becomes a visual, a label, or goes in the FAQ.
 
 Save references in `design/<page-type>/`. Treat the reference as a guide to style, structure and what each section says. Build the visuals from real material, not by tracing it.
 
@@ -80,7 +138,7 @@ Put the reference and your screenshot side by side and list the differences in c
 | Scenes and mood photos the user doesn't have | Generate them |
 | Video | Generate it when it serves the page: a keyframe image first, then image-to-video. For a full commercial-style film, consider `ui-film-flow` ([delegation.md](delegation.md)) |
 | Decoration | CSS or SVG, never generated images |
-| Icons | **Content icons** for bullet points, feature lists and anything that would otherwise get a number: where they help the page, generate them in the design's style with the Votrix CLI (`votrix tools media run gpt-image-2.6`, edit mode with the approved design attached), **all in one image** as a grid sheet, then crop each with Pillow and remove the background. Never one at a time: separate runs never match and cost more. Skip icons where a list reads fine without them. **UI glyphs** (arrows, check, menu, play, close): an SVG icon set (Lucide, Heroicons, Phosphor), coloured with CSS |
+| Icons | **Content icons** for every pain point, solution, benefit, feature and next step, and anything that would otherwise get a number: generate them in the design's style with the Votrix CLI (`votrix tools media run gpt-image-2.6`, edit mode with the approved design attached), **all in one image** as a grid sheet, then crop each with Pillow and remove the background. Never one at a time: separate runs never match and cost more. Plain lists without icons only for specs, legal text and long reference lists. **UI glyphs** (arrows, check, menu, play, close): an SVG icon set (Lucide, Heroicons, Phosphor), coloured with CSS |
 | Logo | Only the user's. Never generate one |
 
 ### Icon Sheet
@@ -118,6 +176,7 @@ Write plain HTML, CSS and JS in `site/`, unless the user wants something else.
 
 - Serve `site/` locally (`scripts/serve.sh site`, then `http://localhost:8080`, not `file://`) and take full-page screenshots at 1280, 1440 and 390 with `scripts/screenshot.py`. Open them and look for: blank areas, overflow, overlap, wrapped nav, a title over two or three lines, unloaded images or videos.
 - Pages with video or scroll effects: also shoot several scroll positions (`--scroll-shots`).
+- Pages that sell: count the words against the Word Budget and cut what is over. Look at the screenshots as a visitor: are the pain points the most visible block after the hero, does every feature have a picture, is any section text only? Fix before showing.
 - Click every nav item, button and link: `scripts/check-links.py http://localhost:8080`. Fix every 404.
 - Keep `work/sitemap.md` matching the real pages, and update `site/sitemap.xml`.
 
@@ -132,7 +191,7 @@ Write plain HTML, CSS and JS in `site/`, unless the user wants something else.
 
 ## Default Rhythm
 
-1. Intake, structure, home page reference → confirm.
+1. Intake, structure, content inventory and message (pains → solutions), benchmark live pages, home page reference → confirm.
 2. Home page → confirm. Then one page of each other type → confirm each.
 3. Fill the remaining pages, check, deploy live.
 

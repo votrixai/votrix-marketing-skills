@@ -45,7 +45,9 @@ Trades a free resource (guide, checklist, quiz result, discount) for an email, t
 
 One offer, one action, for one campaign: book a tour, start a trial, request pricing, buy.
 
-- Above the fold: who it's for, the outcome, the action. Then reasons, proof, details (options or plans, hours, location), objections and FAQ, the action again.
+- Above the fold: who it's for, the outcome of solving their top pain, the action, the product large.
+- Then the pain points as icon cards, the solution matched to each pain, benefits as icon cards (for B2B, what it does for the buyer's business too), proof (a calculator, comparison or real numbers), features beside a product visual, real testimonials, the action again, and the form with an icon list of what happens next. Full order: `website-builder` → Conversion Page Pattern.
+- Few words, big visuals: each section is an eyebrow, a short headline, one line and a visual, within `website-builder` → Word Budget. The pain block right after the hero is the most visible part of the page; every feature has a picture, clip or large icon.
 - Form or booking embed on the page; phone link for local businesses.
 - **Events:** `lead_cta_click` on CTAs, `lead_submitted` (or `booking_done`, `purchase_done`) on confirmed success.
 - A link back to the main site in the footer is fine; no full nav.
