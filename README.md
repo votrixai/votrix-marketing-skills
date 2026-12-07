@@ -30,6 +30,17 @@ votrix workspace use <workspace-id>
 
 ### Website Building
 
+#### [`website-builder`](skills/website-builder/README.md) — Business Websites, Landing Pages & Stores
+Maya's full website workflow in your own repo: intake with prefilled answers, sitemap and page types, a visual reference per page type, product-accurate media published to public URLs, plain HTML/CSS/JS build, screenshot and link checks, deploy with click/outcome tracking via `votrix tools site`, integrations (forms, booking, payment, newsletter, GA4) and an SEO pass with `votrix tools seo`.
+
+- **Try this prompt**:
+  > `"Use website-builder to make a landing page for my product. Goal: book a demo. Photos are in ./assets"`
+- **Install only this skill**:
+  ```bash
+  npx skills add votrixai/votrix-marketing-skills --skill website-builder
+  ```
+- **Details & pipeline**: [Read the full skill guide →](skills/website-builder/README.md)
+
 #### [`website-scroll-story`](skills/website-scroll-story/README.md) — Scroll-Triggered Chapter Website
 
 Plan connected keyframes, generate short videos between neighboring views (3 seconds preferred, 4 when needed, subject to model limits), then build native-video chapter playback triggered by scroll thresholds. Review keyframes and videos before player implementation; retain original quality and reuse cloud assets.
@@ -39,6 +50,41 @@ npx skills add votrixai/votrix-marketing-skills --skill website-scroll-story
 ```
 
 [Read the workflow →](skills/website-scroll-story/README.md)
+
+---
+
+### Ads & Funnels
+
+#### [`ads-orchestrator`](skills/ads-orchestrator/README.md) — End-to-End Paid-Ads Funnel
+Runs one offer through funnel pages → competitor ad research → creatives (image ads, AI UGC) → launch → KPI analysis → email funnels, with one state file, approval gates before spend, and hand-offs to Votrix flows (`content-finder-flow`, `ugc-clone-flow`, `ui-film-flow`).
+
+- **Install**: it works with `ads-funnel-pages`, `website-builder` and `votrix-cli`; install all four into your ads folder: [setup guide →](skills/ads-orchestrator/README.md#set-up-an-ads-workspace)
+- **Details**: [Read the skill guide →](skills/ads-orchestrator/README.md)
+
+#### [`ads-affiliate-competitor-analysis`](skills/ads-affiliate-competitor-analysis/README.md) — Affiliate Funnel Spy for Meta Ads
+Finds affiliates running Meta ads to their own bridge pages for ClickBank offers: offer-first search of the Ad Library, CTA evidence (HopLinks, encrypted HopLinks, direct tracking), ranked by how long each funnel has run.
+
+- **Install**: `npx skills add votrixai/votrix-marketing-skills --skill ads-affiliate-competitor-analysis`
+- **Details**: [Read the skill guide →](skills/ads-affiliate-competitor-analysis/README.md)
+
+#### [`ads-funnel-pages`](skills/ads-funnel-pages/README.md) — Presell, Go/Redirect, Opt-In & Landing Pages
+Plans the funnel's hosts and pages (presell on `en.`, noindex redirect on `go.`, opt-in on the root), builds each through `website-builder`, wires tracking with UTM/click-ID passthrough (Votrix tracking or an affiliate tracker), and tests the full click path.
+
+- **Install**: `npx skills add votrixai/votrix-marketing-skills --skill ads-funnel-pages`
+- **Details**: [Read the skill guide →](skills/ads-funnel-pages/README.md)
+
+---
+
+### SEO & GEO *(Coming Next)*
+
+Planned open-source skills built on `votrix tools seo`, `votrix tools scraper`, and `votrix tools site track`:
+- Keyword & competitor research workflows
+- Technical SEO & AI search (GEO/AEO) site audits
+- Conversion funnel analysis for deployed marketing sites
+
+---
+
+### Core Tooling
 
 #### [`votrix-cli`](skills/votrix-cli/README.md) — Unified Marketing & Creative CLI Foundation
 Gives your coding agent one reliable command-line interface for image/video/audio generation, UI design, file & directory publishing (`publish-dir`), static site deploy + funnel tracking, SEO datasets, web/social scraping, social publishing, and connected apps.
