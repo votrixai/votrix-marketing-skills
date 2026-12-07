@@ -2,8 +2,8 @@
 name: website-builder
 description: "Build or change a real business website (brand site, landing page, bridge/sales page, online store, multi-page SEO site) end to end in the local repo: intake questions with prefilled answers, sitemap and page types, a visual reference per page type (screenshot of a liked site or a gpt-image-2.6 full-page design), product-accurate media generated and published through the Votrix CLI, plain HTML/CSS/JS build, screenshot and link checks, deploy with `votrix tools site deploy` plus click/outcome tracking, third-party integrations (forms, booking, payment, newsletter, GA4), and an SEO pass with `votrix tools seo`. Use for a new site, a new page type, a redesign, an integration or an SEO pass. Ported from Maya, the Votrix website-builder agent."
 metadata:
-  version: "0.1.1"
-  updated: "2026-12-06"
+  version: "0.1.2"
+  updated: "2026-12-07"
 ---
 
 # Website Builder
@@ -58,6 +58,8 @@ intake → structure → visual reference → material → build → check → d
 
 The reference holds the bar for each step. How you reach it is up to you. Use your own judgement on layout, motion and media: do what serves this business and its buyers, not a fixed recipe.
 
+For generated website video, default to **`gemini-omni-flash`**; inspect its live `image_to_video` schema and price first. Image design and editing keep their image models. See [references/tools.md](references/tools.md).
+
 ## Ground Rules
 
 1. **Style follows the buyer; language follows the market.** An export factory should look like an established, reliable factory, not a fashion brand.
@@ -100,6 +102,10 @@ Stop for the user's confirmation at these points:
 - When giving the user a link, put the complete browser URL on its own line in a plain-text code block so it can be pasted directly into the address bar. A Markdown label or filesystem path alone is insufficient.
 - For a hosted page, use its verified HTTPS URL. For a running local server, use its actual HTTP URL, including the port and page path. For a file that opens directly on the user’s computer, use its absolute, URL-encoded file URI (for example, `file:///Users/alex/My%20Site/preview.html`). Identify local-only previews. Include the screenshots you checked.
 - End every turn briefly: the result, the link, and what you need from the user. Mention checks only when one failed. Never end on "deploying" or "checking": finish the check first.
+
+## SEO page briefs
+
+When a local SEO skill supplies an approved brief (`seo-flow` → `briefs/<slug>.md`), reuse its target URL, metadata, copy, blocks, images, links and structured-data plan. Build or update it in the current site project, preserving approved copy and existing forms/tracking. Reuse the accepted page design where applicable; do not restart intake or keyword research already completed. Verify the built page against the brief and follow the user's existing deployment authorization.
 
 ## Handing Work Off
 

@@ -26,6 +26,10 @@ votrix flow pull <asset-id> ... --out <dir>                       # download pre
 
 The brief carries the brand from `work/design.md` (colours and where they go, fonts, tone), the product and its selling points as the user gave them, and the attached photos. Publish what comes back with `votrix tools files publish`, add it to `work/assets.md`, and check it before it reaches the page.
 
+## Local SEO companions
+
+When installed, use `seo-flow`, `seo-keywords`, `seo-competitors`, `seo-page-writing` and the other SEO capabilities in this repo for ongoing SEO work. They share `workspace/` business context and keep site research in `seo/<domain>/`. Build their approved page briefs locally. Remote SEO handoff is optional and uses the credit authorization below.
+
 ## Votrix Agents: `votrix agent`
 
 ```bash

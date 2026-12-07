@@ -75,12 +75,30 @@ Plans the funnel's hosts and pages (presell on `en.`, noindex redirect on `go.`,
 
 ---
 
-### SEO & GEO *(Coming Next)*
+### SEO & GEO
 
-Planned open-source skills built on `votrix tools seo`, `votrix tools scraper`, and `votrix tools site track`:
-- Keyword & competitor research workflows
-- Technical SEO & AI search (GEO/AEO) site audits
-- Conversion funnel analysis for deployed marketing sites
+Votrix's current SEO workflow, adapted for your own repo: business context → keyword, buyer-question and competitor research → topic selection → outline and copy → local website implementation → measurement. Start with [`seo-flow`](skills/seo-flow/README.md); [`seo-tools`](skills/seo-tools/README.md) documents CLI datasets, integrations and reports.
+
+| Skill | What it does |
+|---|---|
+| [`seo-flow`](skills/seo-flow/README.md) | Business context, topic selection, approved outlines and copy, page briefs, implementation and measurement. |
+| [`seo-tools`](skills/seo-tools/README.md) | CLI datasets, Search Console and GA4 integrations, tracking, reports and cost controls. |
+| [`seo-keywords`](skills/seo-keywords/README.md) | Seed expansion, search intent, difficulty, trends, SERP grouping and a reusable keyword pool. |
+| [`seo-competitors`](skills/seo-competitors/README.md) | Competitor ranking pages joined to their keywords, filtered into page opportunities. |
+| [`seo-ai-visibility`](skills/seo-ai-visibility/README.md) | Real buyer questions, versioned benchmarks, four-platform answers, citations and recommendation trends. |
+| [`seo-page-writing`](skills/seo-page-writing/README.md) | SERP research, outlines, sourced copy, existing-page updates and implementation briefs. |
+| [`seo-technical`](skills/seo-technical/README.md) | Crawlability, indexability, raw HTML, page/site audits and versioned diagnostic scores. |
+| [`seo-analytics`](skills/seo-analytics/README.md) | Measured traffic and Search Console results, database estimates and dated performance trends. |
+| [`seo-offpage`](skills/seo-offpage/README.md) | Backlink comparisons, unlinked mentions, review lists, directories and community opportunities. |
+| [`seo-local`](skills/seo-local/README.md) | Google Business Profile, location-specific map samples, reviews and a versioned local score. |
+
+- **Try**: "Use seo-keywords to find search opportunities for our product in the US; use our existing business context."
+- **Full workflow**: "Use seo-flow to research topics and prepare a page brief for website-builder."
+- **Install the SEO suite**:
+  ```bash
+  npx skills add votrixai/votrix-marketing-skills --skill seo-flow seo-tools seo-keywords seo-competitors seo-ai-visibility seo-page-writing seo-technical seo-analytics seo-offpage seo-local votrix-cli
+  ```
+- Add `website-builder` for implementation in your local site. Shared context stays in `workspace/`; each site's pools, briefs, dated reports and history stay under `seo/<domain>/`.
 
 ---
 
@@ -119,16 +137,22 @@ votrix-marketing-skills/
 ├── VERSIONS.md                        # Lightweight version table for humans & agents
 ├── LICENSE                            # MIT
 └── skills/
-    ├── votrix-cli/
-    │   ├── README.md                  # Human guide & capability examples
-    │   ├── SKILL.md                   # Agent instructions
-    │   └── references/                # Per-command-group guides
-    └── website-scroll-story/
-        ├── README.md                  # Human guide & prompt example
-        ├── SKILL.md                   # Lean 6-step workflow with 3 user approval gates
-        ├── references/                # Keyframes/video, frames/publish-dir, player/deploy
-        ├── templates/                 # Script, video-request.json, sticky HTML/JS player
-        └── scripts/                   # ffmpeg QA & dual-device WebP extractors
+    ├── votrix-cli/                    # CLI foundation and per-command guides
+    ├── website-builder/               # Local website build, checks and deployment
+    ├── website-scroll-story/          # Scroll-triggered native-video chapters
+    ├── ads-orchestrator/              # Ads workflow and workspace templates
+    ├── ads-affiliate-competitor-analysis/
+    ├── ads-funnel-pages/
+    ├── seo-flow/                      # Context, topics, briefs and implementation
+    ├── seo-tools/                     # Datasets, integrations and reports
+    ├── seo-keywords/
+    ├── seo-competitors/
+    ├── seo-ai-visibility/
+    ├── seo-page-writing/
+    ├── seo-technical/
+    ├── seo-analytics/
+    ├── seo-offpage/
+    └── seo-local/
 ```
 
 ## License

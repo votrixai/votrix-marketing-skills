@@ -136,7 +136,7 @@ Put the reference and your screenshot side by side and list the differences in c
 | The user's photos are good | Use them: crop, resize, colour-correct, compress (Pillow) |
 | A product photo is poor (blurry, watermarked, wrong angle) | Regenerate it with the original as the reference (edit mode). Keep the shape, colour, logo and details exact |
 | Scenes and mood photos the user doesn't have | Generate them |
-| Video | Generate it when it serves the page: a keyframe image first, then image-to-video. For a full commercial-style film, consider `ui-film-flow` ([delegation.md](delegation.md)) |
+| Video | Generate it when it serves the page: a keyframe image first, then `gemini-omni-flash` image-to-video by default (see [tools.md](tools.md) for settings and an approved fallback). For a full commercial-style film, consider `ui-film-flow` ([delegation.md](delegation.md)) |
 | Decoration | CSS or SVG, never generated images |
 | Icons | **Content icons** for every pain point, solution, benefit, feature and next step, and anything that would otherwise get a number: generate them in the design's style with the Votrix CLI (`votrix tools media run gpt-image-2.6`, edit mode with the approved design attached), **all in one image** as a grid sheet, then crop each with Pillow and remove the background. Never one at a time: separate runs never match and cost more. Plain lists without icons only for specs, legal text and long reference lists. **UI glyphs** (arrows, check, menu, play, close): an SVG icon set (Lucide, Heroicons, Phosphor), coloured with CSS |
 | Logo | Only the user's. Never generate one |
@@ -210,7 +210,7 @@ When the site is built, run the SEO pass on every indexed page (keywords were pi
    - canonical and Open Graph tags;
    - structured data where it fits (Organization, Product, FAQPage, LocalBusiness).
 3. Update `site/sitemap.xml` and `robots.txt`, then redeploy.
-4. Longer content (articles, ongoing rank tracking, AI-search visibility) can go to the SEO specialist agent. See [delegation.md](delegation.md).
+4. For deeper research, content and measurement, use the local companion [seo-flow](../../seo-flow/SKILL.md) and its capability skills when installed. Implement approved page briefs here. A remote SEO specialist is optional when the user requests it; see [delegation.md](delegation.md).
 
 ## Where a Change Starts
 

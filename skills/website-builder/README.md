@@ -21,6 +21,8 @@ intake → structure → visual reference → material → build → check → d
 | Deploy | `votrix tools site deploy`, tracking confirmed with live events | Before going live |
 | SEO pass | Keyword data with `votrix tools seo`, titles, meta, headings, structured data | Keywords agreed |
 
+Generated video defaults to **`gemini-omni-flash`**; image references retain their image models. `seedance-2.5` is an optional fallback after the user agrees to its quoted cost. Approved local SEO page briefs can be implemented directly with this skill.
+
 Integrations (Resend forms, Cal.com, Stripe, Brevo/Mailchimp, GA4) keep secrets in site env vars and server functions only. A film or a motion component can be handed to the `ui-film-flow` / `ui-motion-flow` Votrix flows.
 
 ---

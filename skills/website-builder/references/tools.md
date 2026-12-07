@@ -25,7 +25,7 @@ votrix tools media run <model> --mode <mode> --input @req.json --out <dir> [--ma
 ```
 
 - Images: `gpt-image-2.6`, which also does full-page design images; `seedream-5.5`. Use `edit` mode with a reference photo to keep a product looking the same. Local file paths passed as image values are uploaded automatically.
-- Video: `seedance-2.5`; fall back to `kling-4` or `gemini-omni-flash` if a run fails. Make a clean keyframe image first (no text, no UI, no watermark), then go image-to-video. Explore the modes first.
+- Video: **`gemini-omni-flash` by default**. Make a clean keyframe image first (no text, no UI, no watermark), then use `image_to_video` at `1080p` with an explicit duration (usually 5–6 seconds for a hero loop, subject to the live schema). Explore the mode and price before running. If the user is unhappy with the result, offer `seedance-2.5`, quote its current higher cost, and switch only with their agreement. Honor an explicitly requested model.
 - Always `explore` before the first run of a model, and pass `--max-credits` on expensive runs.
 - Generate only what the site uses.
 - Runs wait by default or return at once with `--no-wait`. Check them with `votrix tools runs list|get|stop`. After a timeout, never resubmit blindly: `runs get <id> --out <dir>` first.
