@@ -21,18 +21,16 @@ else
   echo "website-builder skill not found next to this one: create workspace/business.md and log.md from it" >&2
 fi
 put "$tpl/learnings.md" "$ws/learnings.md"
-put "$tpl/research-weights.json" "$ws/research-weights.json"
 put "$tpl/gitignore" "$ws/.gitignore"
 put "$tpl/AGENTS.md" "$ws/AGENTS.md"
 put "$tpl/CLAUDE.md" "$ws/CLAUDE.md"
 
 p="$ws/$slug"
-mkdir -p "$p"/assets/{inbox,product,brand} "$p"/research/raw "$p"/funnel/pages "$p"/sites "$p"/creatives "$p"/kpi/raw "$p"/email
+mkdir -p "$p"/assets/{inbox,product,brand} "$p"/research/affiliate "$p"/funnel/pages "$p"/sites "$p"/creatives "$p"/kpi/raw "$p"/email
 put "$tpl/brief.md" "$p/brief.md"
 put "$tpl/state.json" "$p/state.json"
 put "$tpl/hypotheses.csv" "$p/hypotheses.csv"
 put "$tpl/learnings.md" "$p/learnings.md"
-put "$tpl/sources.csv" "$p/research/sources.csv"
 [ -e "$p/assets/assets.md" ] || { printf '# Assets\n\n| Name | Public URL | Source | Used on |\n|---|---|---|---|\n' > "$p/assets/assets.md"; echo "created $p/assets/assets.md"; }
 [ -e "$p/creatives/index.md" ] || { printf '# Creatives\n\n| File | Angle | Hook | Headline | Primary text | Final URL |\n|---|---|---|---|---|---|\n' > "$p/creatives/index.md"; echo "created $p/creatives/index.md"; }
 fp="$here/../ads-funnel-pages/templates/funnel.md"

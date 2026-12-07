@@ -64,6 +64,12 @@ Runs one offer through funnel pages → competitor ad research → creatives (im
 - **Install**: it works with `ads-funnel-pages`, `website-builder` and `votrix-cli`; install all four into your ads folder: [setup guide →](skills/ads-orchestrator/README.md#set-up-an-ads-workspace)
 - **Details**: [Read the skill guide →](skills/ads-orchestrator/README.md)
 
+#### [`ads-affiliate-competitor-analysis`](skills/ads-affiliate-competitor-analysis/README.md) — Affiliate Funnel Spy for Meta Ads
+Finds affiliates running Meta ads to their own bridge pages for ClickBank offers: offer-first search of the Ad Library, CTA evidence (HopLinks, encrypted HopLinks, direct tracking), ranked by how long each funnel has run.
+
+- **Install**: `npx skills add votrixai/votrix-marketing-skills --skill ads-affiliate-competitor-analysis`
+- **Details**: [Read the skill guide →](skills/ads-affiliate-competitor-analysis/README.md)
+
 #### [`ads-funnel-pages`](skills/ads-funnel-pages/README.md) — Presell, Go/Redirect, Opt-In & Landing Pages
 Plans the funnel's hosts and pages (presell on `en.`, noindex redirect on `go.`, opt-in on the root), builds each through `website-builder`, wires tracking with UTM/click-ID passthrough (Votrix tracking or an affiliate tracker), and tests the full click path.
 

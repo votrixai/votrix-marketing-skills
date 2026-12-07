@@ -20,7 +20,7 @@ npx skills add votrixai/votrix-marketing-skills --skill votrix-cli
 ## Start
 
 1. Read the shared `workspace/business.md` and `workspace/log.md` (see `website-builder` → Shared Memory). Work inside the product folder (`ads-orchestrator` → `references/workspace-layout.md`): read `<product>/brief.md`, and if `<product>/state.json` exists, `ads-orchestrator` is running the funnel: read it too, and record your progress there. No product folder yet? Create one with `ads-orchestrator`'s `scripts/new-product.sh`.
-2. If `<product>/research/funnels.md` exists, read how competitors' funnels are built before planning.
+2. If `<product>/research/affiliate/funnels.md` exists, read the competitors' confirmed bridge pages before planning.
 3. Know the **offer** from the brief: what is sold, where it is bought, the price or payout, the traffic source. Ask only if the brief can't say what is sold or where it is bought; everything else defaults (US, English, Meta) and is noted as an open item.
 
 ## 1. Choose the Architecture
@@ -84,9 +84,16 @@ After the pick, build all pages on that host together (the main page plus its th
 
 For each page, write `<product>/funnel/pages/<page>.md`: page type, goal, the one action, CTA destination, angle and hook if it comes from ad research, proof the user confirmed, required compliance elements, tracking events. Use the spec for its type in [references/page-types.md](references/page-types.md).
 
+**Pain points and solutions** come first in every brief that sells or collects leads (presell, landing, opt-in):
+- Take the pains from research: the hooks competitors keep running and what their bridge pages answer (`research/affiliate/funnels.md`), and the user's material (reviews, sales notes, FAQs). Rank them by how much they cost the buyer.
+- Match each pain to this product's specific answer and the proof the user can back. The ad's angle decides which pain leads: the page opens on the pain the ad called out.
+- Each pain, solution and benefit gets an icon idea; they become icon cards on the page (`website-builder` → rules 11–12).
+The brief's pain/solution block becomes the page's `work/message.md`.
+
 Then build it with the `website-builder` flow:
 - Skip the intake checkpoint: `business.md`, the brief and the user's materials (`materials/`, `assets/inbox/` or wherever they put them) answer it. Ask nothing before the previews unless something blocks the design itself.
-- Keep the visual-reference checkpoint for each new page type: never skip it to save a step. Good references here are the competitor pages in `<product>/research/funnels.md` and their screenshots; otherwise designs from image generation (`website-builder` → Design References). A presell looks like an editorial article, not like the brand's homepage.
+- Benchmark live pages before the previews (`website-builder` → Benchmark Live Pages First): a design leader close to the product (Apple for premium hardware, for example), category leaders, and the competitor bridge pages in `<product>/research/affiliate/funnels.md`. Screenshot them in a real browser and attach the best to the design prompts.
+- Keep the visual-reference checkpoint for each new page type: never skip it to save a step. A landing page follows `website-builder` → Conversion Page Pattern unless its benchmarks show a better order. A presell looks like an editorial article, not like the brand's homepage.
 - Use the user's material as `website-builder` → rule 8 says; the default page plan never overrides it.
 - Build each host in `<product>/sites/<host>/` (its `site/` is what deploys). Media comes from `<product>/assets/assets.md`. Go pages start from [templates/go.html](templates/go.html).
 

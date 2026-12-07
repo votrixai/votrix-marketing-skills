@@ -8,7 +8,6 @@ One **ads workspace** per operator or brand. Inside it, one folder per product o
   .agents/skills/, .claude/skills/   the installed skills
   workspace/                  shared memory: business.md, log.md (rules in website-builder → Shared Memory)
   learnings.md                patterns that hold across products
-  research-weights.json       how research scores angles; a product may override it
   .gitignore                  from templates/gitignore
   .env                        secrets for site env vars; never committed
 
@@ -23,12 +22,7 @@ One **ads workspace** per operator or brand. Inside it, one folder per product o
       brand/                  logo, fonts, brand files
       assets.md               every published file: name, public URL, source, used on
     research/
-      sources.csv             competitor pages and keywords to sweep
-      raw/<YYYY-MM-DD>/       scraper, flow and funnel-walk outputs as returned (meta/, organic/, funnels/, media/)
-      ads.csv                 one row per competitor ad, scored, status since the last sweep
-      angle-map.md            hook clusters across advertisers
-      funnels.md              how competitor funnels are built
-      angles.md               the angles to test
+      affiliate/              ads-affiliate-competitor-analysis: funnels.md (confirmed funnels), cb_check.json
     funnel/
       funnel.md               pages, hosts, indexing, CTA targets, events
       pages/<page>.md         one brief per page
