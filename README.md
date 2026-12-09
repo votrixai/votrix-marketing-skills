@@ -41,10 +41,10 @@ Maya's full website workflow in your own repo: intake with prefilled answers, si
   ```
 - **Details & pipeline**: [Read the full skill guide →](skills/website-builder/README.md)
 
-#### [`image-seedream`](skills/image-seedream/SKILL.md) — Finished Images for Posts, Ads and Pages
-Seedream 5.5 makes high-craft, product-accurate images (supporting multi-image references and crisp English/Chinese text), the agent checks each one (text, typography, product, people, compliance), and targeted edits fix only what failed. Ratios for social posts, ads and web pages. Or run the whole loop with `votrix flow ask image-seedream-flow`.
+#### [`image-refine-generate`](skills/image-refine-generate/SKILL.md) — Finished Images for Posts, Ads and Pages
+Seedream 5.5 makes high-craft, product-accurate images (supporting multi-image references and crisp English/Chinese text), the agent checks each one (text, typography, product, people, compliance), and targeted edits fix only what failed. Ratios for social posts, ads and web pages. Or run the whole loop with `votrix flow ask image-refine-generate-flow`.
 
-- **Install**: `npx skills add votrixai/votrix-marketing-skills --skill image-seedream`
+- **Install**: `npx skills add votrixai/votrix-marketing-skills --skill image-refine-generate`
 
 #### [`image-ecommerce-shot`](skills/image-ecommerce-shot/SKILL.md) — Commercial Product Photography
 Sets editorial visual direction directly from the product and brand (with optional web fetch only if you name a specific benchmark brand) and builds a brand-store/lookbook-quality set with Seedream 5.5 using the seller's real product photos (keeping the product exact and the same model across the set).

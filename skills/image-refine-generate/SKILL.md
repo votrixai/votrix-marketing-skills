@@ -1,14 +1,14 @@
 ---
-name: image-seedream
-description: "Create finished images with Seedream 5.5 for any destination (social posts, ads, posters, web pages, stores): the destination's own rules are looked up first, Seedream 5.5 makes high-craft, product-accurate images (supporting multi-image references and crisp English/Chinese text), every image is checked against those rules and the brief, and targeted edits repair only what failed. Use whenever an image is needed or the user requests a new one. Run the whole loop at once with `votrix flow ask image-seedream-flow`."
+name: image-refine-generate
+description: "Create finished images with Seedream 5.5 for any destination (social posts, ads, posters, web pages, stores): the destination's own rules are looked up first, Seedream 5.5 makes high-craft, product-accurate images (supporting multi-image references and crisp English/Chinese text), every image is checked against those rules and the brief, and targeted edits repair only what failed. Use whenever an image is needed or the user requests a new one. Run the whole loop at once with `votrix flow ask image-refine-generate-flow`."
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
   updated: "2026-12-09"
 ---
 
 # Create images
 
-**One command for the whole loop:** `votrix flow ask image-seedream-flow` with the brief, on-image text, ratio and product photos attached; it delivers the images that passed and `images.md`. Use the steps below to run it yourself or to see what the flow does.
+**One command for the whole loop:** `votrix flow ask image-refine-generate-flow` with the brief, on-image text, ratio and product photos attached; it delivers the images that passed and `images.md`. Use the steps below to run it yourself or to see what the flow does.
 
 Seedream 5.5 (`seedream-5.5`) combines strong photographic taste (directional light, composition, natural people, mood), high product fidelity via multi-image reference (`--mode edit`, up to 10 reference images), and crisp English and Chinese text; targeted edits repair any local flaw without restyling. So: **Seedream makes the image, you check every one, targeted edits repair only what is wrong.** The commands are the votrix CLI: `votrix tools media explore <model>` for parameters and price, `votrix tools media run <model> ... --out <dir>`.
 

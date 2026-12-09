@@ -6,7 +6,7 @@ One folder per approved angle: `<product>/creatives/<angle-id>/`. Start each wit
 
 | Format | How |
 |---|---|
-| Image ads (static, carousel) | The [`image-seedream`](../../image-seedream/SKILL.md) skill, or the whole loop at once with `votrix flow ask image-seedream-flow`: Seedream 5.5 generates the images (using product photos when present), each is checked, and targeted edits fix only what failed. Every Meta concept in 4:5 and 9:16; name each image like its ad so sales trace back (references/kpi.md) |
+| Image ads (static, carousel) | The [`image-refine-generate`](../../image-refine-generate/SKILL.md) skill, or the whole loop at once with `votrix flow ask image-refine-generate-flow`: Seedream 5.5 generates the images (using product photos when present), each is checked, and targeted edits fix only what failed. Every Meta concept in 4:5 and 9:16; name each image like its ad so sales trace back (references/kpi.md) |
 | AI UGC remake | `ugc-clone-flow`: the reference video from research, a real person's photo (with their consent), product photos and the brief (product, tone, lines to keep or change). Returns one 9:16 MP4 with voice. ≈ $0.37 per output second (30 s ≈ $12.5) |
 | Product / commercial film | `ui-film-flow`: product photos and the brief. Returns `final.mp4` and `poster.jpg` |
 | Edits from existing footage and images | Locally, with whatever tools you have (ffmpeg, Python, HTML rendered to video or images). Choose the method yourself; what matters is the result below |
