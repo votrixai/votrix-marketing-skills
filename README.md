@@ -46,6 +46,11 @@ Midjourney makes four images per run, the agent checks each one (text, typograph
 
 - **Install**: `npx skills add votrixai/votrix-marketing-skills --skill image-midjourney`
 
+#### [`image-ecommerce-shot`](skills/image-ecommerce-shot/SKILL.md) — Commercial Product Photography
+Sets visual direction from the product and brand, studies how the best brands in the category shoot via `google-images`, and builds a brand-store/lookbook-quality set with Midjourney using the seller's real product photos (with masked GPT Image edits for exact local details).
+
+- **Install**: `npx skills add votrixai/votrix-marketing-skills --skill image-ecommerce-shot`
+
 #### [`website-scroll-story`](skills/website-scroll-story/README.md) — Scroll-Triggered Chapter Website
 
 Plan connected keyframes, generate short videos between neighboring views (3 seconds preferred, 4 when needed, subject to model limits), then build native-video chapter playback triggered by scroll thresholds. Review keyframes and videos before player implementation; retain original quality and reuse cloud assets.
