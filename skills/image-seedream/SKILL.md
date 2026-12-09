@@ -1,16 +1,16 @@
 ---
-name: image-midjourney
-description: "Create finished images with Midjourney for any destination (social posts, ads, posters, web pages, stores): the destination's own rules are looked up first, Midjourney makes four images per run for taste, every image is checked against those rules and the brief, and GPT Image edits repair only what failed. Use whenever an image is needed or the user requests a new one. Run the whole loop at once with `votrix flow ask image-midjourney-flow`."
+name: image-seedream
+description: "Create finished images with Seedream 5.5 for any destination (social posts, ads, posters, web pages, stores): the destination's own rules are looked up first, Seedream 5.5 makes high-craft, product-accurate images (supporting multi-image references and crisp English/Chinese text), every image is checked against those rules and the brief, and targeted edits repair only what failed. Use whenever an image is needed or the user requests a new one. Run the whole loop at once with `votrix flow ask image-seedream-flow`."
 metadata:
-  version: "0.2.0"
-  updated: "2026-12-08"
+  version: "0.3.0"
+  updated: "2026-12-09"
 ---
 
 # Create images
 
-**One command for the whole loop:** `votrix flow ask image-midjourney-flow` with the brief, on-image text, ratio and product photos attached; it delivers the images that passed and `images.md`. Use the steps below to run it yourself or to see what the flow does.
+**One command for the whole loop:** `votrix flow ask image-seedream-flow` with the brief, on-image text, ratio and product photos attached; it delivers the images that passed and `images.md`. Use the steps below to run it yourself or to see what the flow does.
 
-Midjourney has the best taste (light, composition, people, mood) and writes short English text well enough; GPT Image follows instructions and fixes things precisely. So: **Midjourney makes the image, you check every one, GPT Image repairs only what is wrong.** The commands are the votrix CLI: `votrix tools media explore <model>` for parameters and price, `votrix tools media run <model> ... --out <dir>`.
+Seedream 5.5 (`seedream-5.5`) combines strong photographic taste (directional light, composition, natural people, mood), high product fidelity via multi-image reference (`--mode edit`, up to 10 reference images), and crisp English and Chinese text; targeted edits repair any local flaw without restyling. So: **Seedream makes the image, you check every one, targeted edits repair only what is wrong.** The commands are the votrix CLI: `votrix tools media explore <model>` for parameters and price, `votrix tools media run <model> ... --out <dir>`.
 
 ## Decide before generating
 
@@ -27,7 +27,7 @@ The tables below are common reference values, not the rules themselves; the dest
 | LinkedIn | 1:1 (1200x1200) or 4:5 |
 | YouTube thumbnail | **16:9** (1280x720) |
 
-For an image used on several platforms, use the main one's ratio and crop for the others. Always set the ratio explicitly.
+For an image used on several platforms, use the main one's ratio and crop for the others. Always set `image_size` explicitly (preset or `{width, height}`).
 
 **Ads:** one concept is made in every ratio its placements need, not one image left for the platform to crop:
 
@@ -45,20 +45,24 @@ At least 4:5 and 9:16 for every Meta ad concept. Check 9:16 images against the s
 
 **2. Available assets.** Check the user's brand files (logos, product photos, colours, fonts) and this request's materials.
 
-**3. Text or no text.** Decide per image, and follow the destination's rules (some forbid text entirely). Posters, covers, carousel slides and image ads usually carry a headline; photos, mood, scene and product-listing images usually carry none. When text is needed, keep it as short as the message allows: by default a headline of a few words, optionally a subhead, a badge and a price. Midjourney writes short Latin-script text well; long text, fine print, exact legal wording and other scripts go in the caption or the page, or are typeset afterwards (Pillow, or HTML/CSS rendered to an image).
+**3. Text or no text.** Decide per image, and follow the destination's rules (some forbid text entirely). Posters, covers, carousel slides and image ads usually carry a headline; photos, mood, scene and product-listing images usually carry none. When text is needed, keep it as short as the message allows: by default a headline of a few words, optionally a subhead, a badge and a price. Seedream 5.5 writes short English and Chinese text cleanly; long text, fine print and exact legal wording go in the caption or the page, or are typeset afterwards (Pillow, or HTML/CSS rendered to an image).
 
 **4. The logo is applied afterward.** Generated logos distort. Ask for "no logo, URL or account name", then place the original logo file unchanged afterwards (Pillow, or HTML/CSS rendered to an image).
 
 ## Preserve the actual product
 
 The product in the image must be the one the user sells.
-- Pass the real product photo as an image reference and describe the product in one line (shape, colours, cap, label). Midjourney sets the scene, the people and the mood; when its product is off, a GPT Image edit with the product photo as reference brings it back to the real one.
-- Models can drift on fine label text and logo details, so the check compares every readable word and the logo with the real photo. Still wrong after two fix rounds: reject the image.
+- Use `seedream-5.5 --mode edit` with the real product photo(s) in `image_urls`, and describe the product's defining details (shape, colours, material, closures, cap, label) plus anything it notably lacks so the model does not invent extras.
+- Models can still drift on tiny label text or logo marks, so the check compares every readable word and detail against the real photo. Still wrong after two fix rounds: reject the image.
 - Without a real photo, make a mood image or a text graphic without the product, or ask for a photo. Never invent the user's product.
 
-## 1. Midjourney: one run, four images
+## 1. Seedream 5.5: generate or reference-edit
 
-`votrix tools media run midjourney --prompt "..." --aspect_ratio 4:5 --out <dir>`. One run always returns four images; `explore` shows the price per run at each speed (`relax` is cheaper and queues). Keep all four: they are four variants, not three spares.
+Check current parameters and credit pricing with `votrix tools media explore seedream-5.5` before the first run:
+- **No reference images:** `votrix tools media run seedream-5.5 --mode generate --input @prompt.json --out <dir>`
+- **With product photos or set-continuity references (up to 10 in `image_urls`):** `votrix tools media run seedream-5.5 --mode edit --input @prompt.json --out <dir>`
+- Set `image_size` explicitly (e.g. `{"width": 1080, "height": 1350}` for 4:5, `{"width": 1080, "height": 1920}` for 9:16, `{"width": 1024, "height": 1440}` for 5:7, or a preset) and `"watermark": false`.
+- Set `num_images` to what the job needs: `1` for a tightly specified single shot or multi-shot set (high first-pass accuracy saves credits), or `2`–`4` when exploring creative variants for an ad or campaign concept. Keep every variant that passes.
 
 Write the prompt in this order: subject and setting, the people and what they do, style (kind of photography, light, lens, colour, mood), then the text, if any, with every string in double quotes and its position. Think the image through first; never paste the user's request in as the prompt.
 - Good: "A latte on a pale wooden table, morning side light, overhead view, blurred cafe window behind, warm palette, upper third left empty."
@@ -73,11 +77,11 @@ Write the prompt in this order: subject and setting, the people and what they do
 
 Write it as a short passage in your own words for this image; there is no fixed style to copy.
 
-For a set (carousel, campaign), write one shared style block (medium, background, palette, typography, light) and paste it into every prompt.
+For a set (carousel, campaign, consistent model/location), write one shared style block (medium, background, palette, typography, light) and paste it into every prompt; pass the first approved image alongside the product photo in `image_urls` when you need the same person or set across frames (and vary the pose, gaze and framing explicitly so shots do not echo each other).
 
 ## 2. Check every image
 
-Open each of the four at full size and write the result per image:
+Open each generated image at full size and write the result per image:
 
 | Check | Pass when |
 |---|---|
@@ -90,11 +94,11 @@ Open each of the four at full size and write the result per image:
 | Destination rules | Every item on this job's checklist from step 1 (background, fill, text allowed, safe zone, policies) |
 | Compliance | No medical claims, fake news branding, forbidden before/after, or a real person's likeness |
 
-Classify each: **pass**; **fix** (local problems only: a wrong letter, a hand, an extra object, a weak or misplaced headline); **reject** (composition, people or setting wrong as a whole). If all four are rejected, change the prompt to say what went wrong and run once more.
+Classify each: **pass**; **fix** (local problems only: a wrong letter, a hand, an extra object, a weak or misplaced headline); **reject** (composition, people or setting wrong as a whole). If all candidates are rejected, change the prompt to say what went wrong and run once more.
 
-## 3. Fix with GPT Image
+## 3. Fix only what failed
 
-`votrix tools media run gpt-image-2.6 --mode edit` with the image to fix as the first input. Keep this frame and fill the brackets from your check:
+Run `votrix tools media run seedream-5.5 --mode edit` with the image to fix as the first entry in `image_urls` (and the real product photo as the second if fixing a product detail). When a pixel-locked mask (`mask_url`) is required to restrict the edit to one tiny region, use `votrix tools media run gpt-image-2.6 --mode edit`. Keep this frame and fill the brackets from your check:
 
 ```text
 Edit this image.

@@ -41,13 +41,13 @@ Maya's full website workflow in your own repo: intake with prefilled answers, si
   ```
 - **Details & pipeline**: [Read the full skill guide →](skills/website-builder/README.md)
 
-#### [`image-midjourney`](skills/image-midjourney/SKILL.md) — Finished Images for Posts, Ads and Pages
-Midjourney makes four images per run, the agent checks each one (text, typography, product, people, compliance) and GPT Image edits fix only what failed. Ratios for social posts, ads and web pages. Or run the whole loop with `votrix flow ask image-midjourney-flow`.
+#### [`image-seedream`](skills/image-seedream/SKILL.md) — Finished Images for Posts, Ads and Pages
+Seedream 5.5 makes high-craft, product-accurate images (supporting multi-image references and crisp English/Chinese text), the agent checks each one (text, typography, product, people, compliance), and targeted edits fix only what failed. Ratios for social posts, ads and web pages. Or run the whole loop with `votrix flow ask image-seedream-flow`.
 
-- **Install**: `npx skills add votrixai/votrix-marketing-skills --skill image-midjourney`
+- **Install**: `npx skills add votrixai/votrix-marketing-skills --skill image-seedream`
 
 #### [`image-ecommerce-shot`](skills/image-ecommerce-shot/SKILL.md) — Commercial Product Photography
-Sets visual direction from the product and brand, studies how the best brands in the category shoot via `google-images`, and builds a brand-store/lookbook-quality set with Midjourney using the seller's real product photos (with masked GPT Image edits for exact local details).
+Sets visual direction from the product and brand, studies how the best brands in the category shoot via `google-images`, and builds a brand-store/lookbook-quality set with Seedream 5.5 using the seller's real product photos (keeping the product exact and the same model across the set).
 
 - **Install**: `npx skills add votrixai/votrix-marketing-skills --skill image-ecommerce-shot`
 

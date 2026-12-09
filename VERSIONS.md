@@ -7,8 +7,8 @@ Current versions of all skills in `votrix-marketing-skills`. Agents can compare 
 | [`ads-orchestrator`](skills/ads-orchestrator/) | `0.1.1` | 2026-12-06 | New: end-to-end ads funnel (competitor research via ads-affiliate-competitor-analysis, creatives, launch, KPI with Meta Ads account rules, email) |
 | [`ads-affiliate-competitor-analysis`](skills/ads-affiliate-competitor-analysis/) | `0.1.0` | 2026-12-06 | New: find and verify Meta ad → bridge page → ClickBank affiliate funnels, offer-first, with evidence rules and cb_check.py |
 | [`ads-funnel-pages`](skills/ads-funnel-pages/) | `0.1.1` | 2026-12-06 | New: presell, go-redirect, opt-in and landing pages, B2C vs B2B funnels, tracking |
-| [`image-ecommerce-shot`](skills/image-ecommerce-shot/) | `0.3.1` | 2026-12-08 | New: commercial product photography via Midjourney, google-images brand study, real product refs, and masked GPT Image fixes |
-| [`image-midjourney`](skills/image-midjourney/) | `0.2.0` | 2026-12-08 | Renamed from social-media-image-generate; generic: destination rules looked up and checked, ratio tables as reference, prices from explore |
+| [`image-ecommerce-shot`](skills/image-ecommerce-shot/) | `0.4.0` | 2026-12-09 | Switched generation engine from Midjourney to Seedream 5.5 (`--mode edit` multi-image refs for exact product fidelity and one-model consistency) |
+| [`image-seedream`](skills/image-seedream/) | `0.3.0` | 2026-12-09 | Renamed from `image-midjourney`; switched generation engine to Seedream 5.5 (`image-seedream-flow`) |
 | [`votrix-cli`](skills/votrix-cli/) | `0.1.0` | 2026-12-01 | Covers `media`, `ui`, `files` (incl. `publish-dir`), `site`, `seo`, `scraper`, `social` (incl. `connect`), and `integrations` |
 | [`website-builder`](skills/website-builder/) | `0.1.2` | 2026-12-07 | Default website video to Gemini Omni Flash; consume approved local SEO page briefs |
 | [`website-scroll-story`](skills/website-scroll-story/) | `0.4.0` | 2026-12-03 | Download every forward/return movie on initialization; retain files across chapters, bound live decoders, expose progress and retry |
