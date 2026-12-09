@@ -7,7 +7,7 @@ Current versions of all skills in `votrix-marketing-skills`. Agents can compare 
 | [`ads-orchestrator`](skills/ads-orchestrator/) | `0.1.1` | 2026-12-06 | New: end-to-end ads funnel (competitor research via ads-affiliate-competitor-analysis, creatives, launch, KPI with Meta Ads account rules, email) |
 | [`ads-affiliate-competitor-analysis`](skills/ads-affiliate-competitor-analysis/) | `0.1.0` | 2026-12-06 | New: find and verify Meta ad → bridge page → ClickBank affiliate funnels, offer-first, with evidence rules and cb_check.py |
 | [`ads-funnel-pages`](skills/ads-funnel-pages/) | `0.1.1` | 2026-12-06 | New: presell, go-redirect, opt-in and landing pages, B2C vs B2B funnels, tracking |
-| [`image-ecommerce-shot`](skills/image-ecommerce-shot/) | `0.4.0` | 2026-12-09 | Switched generation engine from Midjourney to Seedream 5.5 (`--mode edit` multi-image refs for exact product fidelity and one-model consistency) |
+| [`image-ecommerce-shot`](skills/image-ecommerce-shot/) | `0.5.0` | 2026-12-09 | Removed `google-images` scraper step; sets editorial direction directly from product/brand (optional web fetch only for user-named benchmark brands) with Seedream 5.5 |
 | [`image-seedream`](skills/image-seedream/) | `0.3.0` | 2026-12-09 | Renamed from `image-midjourney`; switched generation engine to Seedream 5.5 (`image-seedream-flow`) |
 | [`votrix-cli`](skills/votrix-cli/) | `0.1.0` | 2026-12-01 | Covers `media`, `ui`, `files` (incl. `publish-dir`), `site`, `seo`, `scraper`, `social` (incl. `connect`), and `integrations` |
 | [`website-builder`](skills/website-builder/) | `0.1.2` | 2026-12-07 | Default website video to Gemini Omni Flash; consume approved local SEO page briefs |

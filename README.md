@@ -47,7 +47,7 @@ Seedream 5.5 makes high-craft, product-accurate images (supporting multi-image r
 - **Install**: `npx skills add votrixai/votrix-marketing-skills --skill image-seedream`
 
 #### [`image-ecommerce-shot`](skills/image-ecommerce-shot/SKILL.md) — Commercial Product Photography
-Sets visual direction from the product and brand, studies how the best brands in the category shoot via `google-images`, and builds a brand-store/lookbook-quality set with Seedream 5.5 using the seller's real product photos (keeping the product exact and the same model across the set).
+Sets editorial visual direction directly from the product and brand (with optional web fetch only if you name a specific benchmark brand) and builds a brand-store/lookbook-quality set with Seedream 5.5 using the seller's real product photos (keeping the product exact and the same model across the set).
 
 - **Install**: `npx skills add votrixai/votrix-marketing-skills --skill image-ecommerce-shot`
 
