@@ -1,20 +1,22 @@
 ---
-name: social-media-image-generate
-description: "Create finished images for posts, carousels, covers, ads, posters and web pages with the Votrix CLI: Midjourney makes four images per run for taste, every image is checked (text, typography, product, people, composition, compliance), and GPT Image edits repair only what failed. Product photos go in as image references and are checked word for word. Covers aspect ratios for social posts, ads (9:16 safe zones) and web pages. Use whenever a post, ad, landing page or site needs an image, or to run the whole loop at once with `votrix flow ask social-media-image-generate-flow`."
+name: image-midjourney
+description: "Create finished images with Midjourney for any destination (social posts, ads, posters, web pages, stores): the destination's own rules are looked up first, Midjourney makes four images per run for taste, every image is checked against those rules and the brief, and GPT Image edits repair only what failed. Use whenever an image is needed or the user requests a new one. Run the whole loop at once with `votrix flow ask image-midjourney-flow`."
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   updated: "2026-12-08"
 ---
 
 # Create images
 
-**One command for the whole loop:** `votrix flow ask social-media-image-generate-flow` with the brief, on-image text, ratio and product photos attached; it delivers the images that passed and `images.md`. Use the steps below to run it yourself or to understand what the flow does.
+**One command for the whole loop:** `votrix flow ask image-midjourney-flow` with the brief, on-image text, ratio and product photos attached; it delivers the images that passed and `images.md`. Use the steps below to run it yourself or to see what the flow does.
 
 Midjourney has the best taste (light, composition, people, mood) and writes short English text well enough; GPT Image follows instructions and fixes things precisely. So: **Midjourney makes the image, you check every one, GPT Image repairs only what is wrong.** The commands are the votrix CLI: `votrix tools media explore <model>` for parameters and price, `votrix tools media run <model> ... --out <dir>`.
 
 ## Decide before generating
 
-**1. Destination and aspect ratio.** Changing the ratio afterward means remaking the image.
+**1. Destination and its rules.** Find out where each image will be used (a platform, a placement, a page slot, a marketplace listing) and what that destination requires: aspect ratio and size, background, how much of the frame the subject fills, text, logos and watermarks allowed or not, safe zones, content policies. Look up the destination's current rules when you are not sure; they change. Write them down as this job's checklist; step 2 below checks every image against it. Changing the ratio afterward means remaking the image.
+
+The tables below are common reference values, not the rules themselves; the destination's current rules win.
 
 | Destination | Aspect ratio |
 |---|---|
@@ -43,7 +45,7 @@ At least 4:5 and 9:16 for every Meta ad concept. Check 9:16 images against the s
 
 **2. Available assets.** Check the user's brand files (logos, product photos, colours, fonts) and this request's materials.
 
-**3. Text or no text.** Decide per image. Posters, covers, carousel slides and image ads usually carry a headline; photos, mood and scene images usually carry none. When text is needed, keep it short: a headline of 6 words or fewer, optionally a subhead, a badge ("NEW", "15% OFF") and a price, in English. Longer text, fine print, exact legal wording and non-Latin scripts go in the caption or the page, or are typeset afterwards (Pillow, or HTML/CSS rendered to an image).
+**3. Text or no text.** Decide per image, and follow the destination's rules (some forbid text entirely). Posters, covers, carousel slides and image ads usually carry a headline; photos, mood, scene and product-listing images usually carry none. When text is needed, keep it as short as the message allows: by default a headline of a few words, optionally a subhead, a badge and a price. Midjourney writes short Latin-script text well; long text, fine print, exact legal wording and other scripts go in the caption or the page, or are typeset afterwards (Pillow, or HTML/CSS rendered to an image).
 
 **4. The logo is applied afterward.** Generated logos distort. Ask for "no logo, URL or account name", then place the original logo file unchanged afterwards (Pillow, or HTML/CSS rendered to an image).
 
@@ -56,7 +58,7 @@ The product in the image must be the one the user sells.
 
 ## 1. Midjourney: one run, four images
 
-`votrix tools media run midjourney --prompt "..." --aspect_ratio 4:5 --out <dir>`. One run always returns four images (about $0.064 at `fast`; `relax` is about 20% cheaper and queues). Keep all four: they are four variants, not three spares.
+`votrix tools media run midjourney --prompt "..." --aspect_ratio 4:5 --out <dir>`. One run always returns four images; `explore` shows the price per run at each speed (`relax` is cheaper and queues). Keep all four: they are four variants, not three spares.
 
 Write the prompt in this order: subject and setting, the people and what they do, style (kind of photography, light, lens, colour, mood), then the text, if any, with every string in double quotes and its position. Think the image through first; never paste the user's request in as the prompt.
 - Good: "A latte on a pale wooden table, morning side light, overhead view, blurred cafe window behind, warm palette, upper third left empty."
@@ -85,6 +87,7 @@ Open each of the four at full size and write the result per image:
 | Product | Matches the real photo: shape, colour, readable label words and logo, letter for letter |
 | Objects | No stray or duplicated objects; no invented product, logo or brand |
 | Composition | The subject and the headline lead; text covers no face, hand or product; in 9:16 ads, text and product sit inside the safe zone |
+| Destination rules | Every item on this job's checklist from step 1 (background, fill, text allowed, safe zone, policies) |
 | Compliance | No medical claims, fake news branding, forbidden before/after, or a real person's likeness |
 
 Classify each: **pass**; **fix** (local problems only: a wrong letter, a hand, an extra object, a weak or misplaced headline); **reject** (composition, people or setting wrong as a whole). If all four are rejected, change the prompt to say what went wrong and run once more.
@@ -101,7 +104,7 @@ REMOVE: [stray objects].
 No other changes, no added text or logos.
 ```
 
-Fix only what the check found; don't restyle. Check the result again. At most two fix rounds per image; if it still fails, reject it. Never deliver an image with wrong text. About $0.01–0.05 per edit (`explore` for the price).
+Fix only what the check found; don't restyle. Check the result again. At most two fix rounds per image; if it still fails, reject it. Never deliver an image with wrong text. `explore` shows the price per edit.
 
 ## Carousels
 

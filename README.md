@@ -41,10 +41,10 @@ Maya's full website workflow in your own repo: intake with prefilled answers, si
   ```
 - **Details & pipeline**: [Read the full skill guide →](skills/website-builder/README.md)
 
-#### [`social-media-image-generate`](skills/social-media-image-generate/SKILL.md) — Finished Images for Posts, Ads and Pages
-Midjourney makes four images per run, the agent checks each one (text, typography, product, people, compliance) and GPT Image edits fix only what failed. Ratios for social posts, ads and web pages. Or run the whole loop with `votrix flow ask social-media-image-generate-flow`.
+#### [`image-midjourney`](skills/image-midjourney/SKILL.md) — Finished Images for Posts, Ads and Pages
+Midjourney makes four images per run, the agent checks each one (text, typography, product, people, compliance) and GPT Image edits fix only what failed. Ratios for social posts, ads and web pages. Or run the whole loop with `votrix flow ask image-midjourney-flow`.
 
-- **Install**: `npx skills add votrixai/votrix-marketing-skills --skill social-media-image-generate`
+- **Install**: `npx skills add votrixai/votrix-marketing-skills --skill image-midjourney`
 
 #### [`website-scroll-story`](skills/website-scroll-story/README.md) — Scroll-Triggered Chapter Website
 
