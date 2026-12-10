@@ -2,7 +2,7 @@
 name: ads-affiliate-funnel-pages
 description: "Build fast, compliant, direct-response affiliate bridge pages (presell, advertorial, buying guide) and noindex redirect hops for paid traffic (Meta, TikTok, Native) sending clicks to ClickBank, BuyGoods, Digistore24 or similar affiliate offers. Deliberately decoupled from `website-builder`: plain static HTML/CSS (<25 KB), mobile-first (390px), zero animation frameworks, zero AI full-page design drafts, V1 article-first (video reserved for V2 split tests), robots.txt + noindex blocked from search, modeled on proven long-running competitor bridges from `ads-affiliate-competitor-analysis`. Reuses `ads-funnel-pages` tracking/go-page primitives and `votrix-cli` deploy. Use when building or modeling an affiliate bridge page, advertorial, presell, or go/redirect hop for paid affiliate traffic. Do NOT use for brand websites, B2B lead forms, Shopify/DTC stores, or SEO content sites — use `ads-funnel-pages` + `website-builder` instead."
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
   updated: "2026-12-10"
 ---
 
@@ -27,7 +27,7 @@ npx skills add votrixai/votrix-marketing-skills --skill votrix-cli
 
 1. **You control only two things: the ad and the bridge/squeeze page.** The vendor's VSL / sales page closes the sale. Never turn the bridge into a full sales page or spoil the VSL's mechanism, price tiers, or reveal. Warm the visitor, answer immediate skepticism, and push the click.
 2. **V1 is always an article; video is for V2 split tests.** Ship a fast text + 1–2 image bridge first (editorial advertorial or disclosed buying guide). Do not add explainer videos in V1. Only build a video-teaser bridge when split-testing against a live V1 baseline.
-3. **Match the consensus layout AND art style of the longest-running winners (never copy exact words).** Read `<product>/research/affiliate/funnels.md` (or `affiliate-research/funnels-master.json`) and inspect the 2–3 longest-running competitor bridges for that offer. When multiple long-running campaigns converge on a similar bridge/squeeze layout, treat that as the proven low-friction pattern: closely match its **layout, section pacing, content flow, and visual/art style** (color palette, typography weight, highlight treatment, CTA contrast, imagery style) to minimize friction and maximize Bridge CTR — while writing **100% original wording** (never copy exact copy), using original/newly sourced visuals, and keeping a clean neutral domain.
+3. **Match the consensus layout, art style, AND core buyer pain points of the longest-running winners (never copy exact words).** Read `<product>/research/affiliate/funnels.md` (or `affiliate-research/funnels-master.json`) and inspect the 2–3 longest-running competitor ads and bridges for that offer (plus ad comments, reviews, or the vendor VSL for real buyer wording). When multiple long-running campaigns converge on a similar bridge/squeeze layout and pain angle, treat that as the proven low-friction pattern: closely match its **layout, pain-point-first opening, section pacing, and visual/art style** (color palette, typography weight, highlight treatment, CTA contrast, imagery style) to minimize friction and maximize Bridge CTR — while writing **100% original wording** (never copy exact copy), using original/newly sourced visuals, and keeping a clean neutral domain.
 4. **Zero SEO — double-block search engines.** Every bridge host and `go.` host ships both:
    - `<meta name="robots" content="noindex, nofollow">` in `<head>`, and
    - `robots.txt` (`User-agent: *\nDisallow: /`) from [templates/robots.txt](templates/robots.txt).
@@ -51,7 +51,7 @@ Skip `gpt-image-2.6` full-page design mockups. At most 1–2 lightweight WebP im
    - Presell host: neutral publication name (`en.<domain>`, `guide.<domain>`, never `offer.`, `deal.`, `promo.`, `buy.`, `aff.`).
    - Paths: one path per ad angle (`/a1`, `/a2`, …) sharing one CSS/layout skeleton.
    - Go host: `go.<domain>` using `ads-funnel-pages` → `templates/go.html` pointing to the tracker click URL or HopLink with `tid` passthrough.
-3. **Write `<product>/funnel/pages/<angle>.md`:** benchmark reference, ad hook matched, headline, 3–4 short body blocks, CTA text, disclosures, and exact outbound target.
+3. **Write `<product>/funnel/pages/<angle>.md`:** benchmark reference, top buyer pain points & objections (from competitor ads, bridges, comments, or reviews), exact ad hook matched, pain-first headline, 3–4 short body blocks, CTA text, disclosures, and exact outbound target.
 4. **Build in `<product>/sites/<host>/site/`:**
    - Copy the chosen HTML template + [templates/robots.txt](templates/robots.txt) + minimal legal pages (`privacy.html`, `terms.html`, `contact.html`).
    - Inline CSS (keep total HTML `< 25 KB`, zero external animation/UI frameworks, system font stack for instant mobile render).
