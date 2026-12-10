@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer-when-downgrade">
+  <title>{{HEADLINE}} | {{SITE_NAME}}</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f4f6f4;
+      --ink: #16221a;
+      --muted: #526057;
+      --accent: #b81d38;
+      --accent-hover: #97152c;
+      --pill-bg: #e6f0e9;
+      --pill-ink: #1f4d2e;
+      --border: #e5e9e6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 17px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .disclosure {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+      text-align: center;
+      padding: 8px 16px;
+    }
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 20px 48px;
+    }
+    .brand {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 4px 0 20px;
+      color: var(--ink);
+    }
+    .brand span { color: var(--pill-ink); }
+    .hero { text-align: center; }
+    .pill {
+      display: inline-block;
+      background: var(--pill-bg);
+      color: var(--pill-ink);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(32px, 8vw, 44px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin: 0 0 14px;
+      color: var(--ink);
+    }
+    .lead {
+      font-size: 18px;
+      line-height: 1.5;
+      color: #2b3930;
+      margin: 0 auto 20px;
+      max-width: 540px;
+    }
+    .cta-btn {
+      display: block;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 16px 22px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(184, 29, 56, 0.22);
+    }
+    .cta-btn:hover { background: var(--accent-hover); }
+    .cta-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 8px 0 22px;
+      text-align: center;
+    }
+    .hero-media {
+      display: block;
+      margin: 0 auto 28px;
+      text-decoration: none;
+    }
+    .hero-media img {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 12px;
+    }
+    h2 {
+      font-size: 22px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin: 32px 0 12px;
+    }
+    p { margin: 0 0 16px; }
+    ul { margin: 0 0 20px; padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    .check-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 24px 0;
+    }
+    .check-box h3 { margin: 0 0 10px; font-size: 17px; }
+    .optin {
+      margin: 36px 0 12px;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-align: center;
+    }
+    .optin p { font-size: 15px; margin-bottom: 12px; color: var(--muted); }
+    .optin form { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .optin input[type="email"] {
+      flex: 1 1 220px;
+      padding: 12px 14px;
+      border: 1px solid #cbd3cd;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    .optin button {
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--muted);
+      text-align: center;
+    }
+    .footer-links { margin-bottom: 12px; }
+    .footer-links a { color: var(--muted); margin: 0 10px; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="disclosure">
+    <strong>Advertisement.</strong> {{SITE_NAME}} is an independent affiliate, not the maker of {{PRODUCT_NAME}}. We may earn a commission if you purchase through a link on this page.
+  </div>
+
+  <main class="wrap">
+    <div class="brand">{{SITE_NAME_LEFT}} <span>{{SITE_NAME_RIGHT}}</span></div>
+
+    <section class="hero">
+      <div class="pill">{{CATEGORY}} · 3-MINUTE READ</div>
+      <h1>{{HEADLINE}}</h1>
+      <p class="lead">{{LEAD_COPY}}</p>
+      <a class="cta-btn js-go" href="{{GO_URL}}" data-track="presell_cta_click">{{CTA_PRIMARY}}</a>
+      <p class="cta-note">Opens the official {{PRODUCT_NAME}} page.</p>
+      <a class="hero-media js-go" href="{{GO_URL}}" data-track="presell_cta_click">
+        <img src="{{HERO_IMAGE_URL}}" alt="{{PRODUCT_NAME}}" width="420" height="320">
+      </a>
+    </section>
+
+    <article>
+      <h2>{{SECTION_1_HEADING}}</h2>
+      <p>{{SECTION_1_BODY}}</p>
+
+      <div class="check-box">
+        <h3>What to check before trying {{PRODUCT_NAME}}</h3>
+        <ul>
+          <li><strong>{{CHECK_1_LABEL}}:</strong> {{CHECK_1_TEXT}}</li>
+          <li><strong>{{CHECK_2_LABEL}}:</strong> {{CHECK_2_TEXT}}</li>
+          <li><strong>{{CHECK_3_LABEL}}:</strong> {{CHECK_3_TEXT}}</li>
+        </ul>
+      </div>
+
+      <a class="cta-btn js-go" href="{{GO_URL}}" data-track="presell_cta_click">{{CTA_SECONDARY}}</a>
+      <p class="cta-note">{{GUARANTEE_NOTE}}</p>
+
+      <h2>{{SECTION_2_HEADING}}</h2>
+      <p>{{SECTION_2_BODY}}</p>
+
+      <a class="cta-btn js-go" href="{{GO_URL}}" data-track="presell_cta_click">{{CTA_FINAL}}</a>
+      <p class="cta-note">Opens the official {{PRODUCT_NAME}} presentation &amp; pricing.</p>
+    </article>
+
+    <!-- Optional lightweight email opt-in: wire FORM_ACTION or remove block if unused -->
+    <!--
+    <section class="optin">
+      <strong>Get our free {{CATEGORY_LOWER}} checklist &amp; price updates</strong>
+      <p>One short email per week. Unsubscribe anytime.</p>
+      <form action="{{FORM_ACTION}}" method="post">
+        <input type="email" name="email" placeholder="Enter your email" required>
+        <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
+        <button type="submit">Send Checklist</button>
+      </form>
+    </section>
+    -->
+
+    <footer>
+      <div class="footer-links">
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms</a>
+        <a href="/contact.html">Contact</a>
+      </div>
+      <p>This page is an advertisement and independent review. Statements have not been evaluated by the FDA and this content is for informational purposes only, not medical or financial advice.</p>
+      <p>This site is not part of Facebook or Meta Platforms, Inc., nor is it endorsed by Meta or the maker of {{PRODUCT_NAME}}.</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      if (!location.search) return;
+      var incoming = new URLSearchParams(location.search);
+      document.querySelectorAll("a.js-go").forEach(function (a) {
+        try {
+          var u = new URL(a.href, location.href);
+          incoming.forEach(function (v, k) {
+            if (!u.searchParams.has(k)) u.searchParams.set(k, v);
+          });
+          a.href = u.toString();
+        } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

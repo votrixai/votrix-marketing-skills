@@ -6,7 +6,8 @@ Current versions of all skills in `votrix-marketing-skills`. Agents can compare 
 |---|---|---|---|
 | [`ads-orchestrator`](skills/ads-orchestrator/) | `0.1.1` | 2026-12-06 | New: end-to-end ads funnel (competitor research via ads-affiliate-competitor-analysis, creatives, launch, KPI with Meta Ads account rules, email) |
 | [`ads-affiliate-competitor-analysis`](skills/ads-affiliate-competitor-analysis/) | `0.1.0` | 2026-12-06 | New: find and verify Meta ad → bridge page → ClickBank affiliate funnels, offer-first, with evidence rules and cb_check.py |
-| [`ads-funnel-pages`](skills/ads-funnel-pages/) | `0.1.1` | 2026-12-06 | New: presell, go-redirect, opt-in and landing pages, B2C vs B2B funnels, tracking |
+| [`ads-affiliate-funnel-pages`](skills/ads-affiliate-funnel-pages/) | `0.1.1` | 2026-12-10 | New: standalone DR affiliate bridge page skill (Clean Guide & Classic Advertorial templates, V1 article-first, robots.txt + noindex, scripts/qa_bridge.py; decoupled from website-builder) |
+| [`ads-funnel-pages`](skills/ads-funnel-pages/) | `0.1.2` | 2026-12-10 | Clarified scope for B2C, B2B, own-product & SEO funnels; routed paid affiliate bridges to ads-affiliate-funnel-pages |
 | [`image-ecommerce-shot`](skills/image-ecommerce-shot/) | `0.5.1` | 2026-12-09 | Clarified count: supports 1 to any number of shots (defaults to 1 unless a multi-shot set is requested); removed `google-images` scraper step; powered by Seedream 5.5 |
 | [`image-refine-generate`](skills/image-refine-generate/) | `0.3.1` | 2026-12-09 | Renamed to model-agnostic `image-refine-generate` (`image-refine-generate-flow`), powered by Seedream 5.5 |
 | [`votrix-cli`](skills/votrix-cli/) | `0.1.0` | 2026-12-01 | Covers `media`, `ui`, `files` (incl. `publish-dir`), `site`, `seo`, `scraper`, `social` (incl. `connect`), and `integrations` |

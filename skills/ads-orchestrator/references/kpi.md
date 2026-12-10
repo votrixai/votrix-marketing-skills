@@ -18,7 +18,7 @@ Without it, creative volume and budget decisions are blind. Every sale must trac
 2. **Tracker** (RedTrack, Voluum, BeMob or similar; ask the user which): the ad link goes to the tracker, which creates a click ID and forwards to the bridge page; the bridge page's CTA passes the click ID on to the offer link (ClickBank: in the `tid` parameter of the HopLink).
 3. **Sales back to the tracker:** turn on the network's sale notifications (ClickBank Instant Notification / postback, or its reporting API) to the tracker. Front-end sales, upsells, rebills and refunds arrive as separate events, matched by `tid`. Check in the network's docs which fields reach an affiliate; customer contact details usually don't.
 4. **Sales back to Meta:** the tracker sends each purchase to the Meta pixel through the Conversions API, so Meta optimises for purchases, not clicks.
-5. **Own the customer side:** an email opt-in and our own pixel on every bridge page (`ads-funnel-pages`), because the network keeps the buyer's details.
+5. **Own the customer side:** an email opt-in and our own pixel on every bridge page (`ads-affiliate-funnel-pages`), because the network keeps the buyer's details.
 6. **Test the chain before spend:** click a real ad link with a test click ID and confirm the click, the bridge CTA click and the outgoing `tid` show up in the tracker; record the result in `<product>/state.json`.
 
 Per ad, the tracker then gives: spend, CPC, bridge CTR, sales, upsells, refunds, real EPC and ROAS. These are the numbers in the daily scoreboard below.

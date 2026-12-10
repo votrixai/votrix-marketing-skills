@@ -1,14 +1,16 @@
 ---
 name: ads-funnel-pages
-description: "Plan and build the pages of a paid-traffic funnel: presell/advertorial (bridge) pages, noindex go/redirect pages that hand clicks to a tracker or offer, lead-magnet opt-in pages, campaign landing pages, thank-you pages, and the SEO content site that feeds them. Decides the funnel architecture and domain/subdomain plan (which host serves what, what is indexed), writes a brief per page, builds each page through the `website-builder` skill, wires tracking end to end (Votrix `site track` by default, BeMob or another tracker optional), and tests the full click path ad → page → offer. Use for step 1–2 of an ads funnel or whenever a campaign needs a lander, bridge page or redirect."
+description: "Plan and build the pages of a paid-traffic funnel for own products, B2C/DTC ecommerce, B2B lead generation, and SEO content sites: campaign landing pages, lead-magnet opt-in pages, thank-you pages, noindex go/redirect hops, and SEO sites. Decides the funnel architecture and domain/subdomain plan, writes a brief per page, builds each page through `website-builder`, wires tracking end to end (`references/tracking.md` + `templates/go.html`), and tests the full click path. Use for B2C, B2B, own-product, or SEO funnels. For paid affiliate bridge pages (ClickBank, BuyGoods, Digistore24), use `ads-affiliate-funnel-pages` instead (which reuses this skill's `tracking.md` and `go.html` without `website-builder`)."
 metadata:
-  version: "0.1.1"
-  updated: "2026-12-06"
+  version: "0.1.2"
+  updated: "2026-12-10"
 ---
 
 # Ads Funnel Pages
 
 This skill decides **which pages a funnel needs, where each lives and how they connect**. Building each page (references, material, code, checks, deploy) follows the `website-builder` skill: read its `SKILL.md` before the first page. Commands are in the `votrix-cli` skill.
+
+> **Affiliate bridge pages (ClickBank, BuyGoods, Digistore24, etc.):** use the dedicated `ads-affiliate-funnel-pages` skill instead of routing through `website-builder`. It reuses this skill's `references/tracking.md` and `templates/go.html`, while applying fast, plain DR article templates, `robots.txt` + `noindex`, and affiliate QA.
 
 Requires both companion skills installed:
 

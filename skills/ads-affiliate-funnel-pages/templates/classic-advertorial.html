@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer-when-downgrade">
+  <title>{{HEADLINE}}</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: #1a1a1a;
+      font: 18px/1.62 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 16px 18px 48px;
+    }
+    .top-label {
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: #6b7280;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1 {
+      text-align: center;
+      font-size: clamp(26px, 7vw, 38px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+      color: #1f2937;
+    }
+    .subhead {
+      text-align: center;
+      font-size: clamp(19px, 5vw, 24px);
+      line-height: 1.38;
+      font-weight: 800;
+      margin: 0 0 22px;
+    }
+    .subhead mark {
+      background: #fff100;
+      color: #111111;
+      padding: 2px 6px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .teaser {
+      position: relative;
+      display: block;
+      margin: 0 auto 18px;
+      border-radius: 6px;
+      overflow: hidden;
+      text-decoration: none;
+    }
+    .teaser img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .play-badge {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+    }
+    .play-badge span {
+      width: 64px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(220, 38, 38, 0.9);
+      display: grid;
+      place-items: center;
+    }
+    .play-badge span::after {
+      content: "";
+      border-style: solid;
+      border-width: 9px 0 9px 16px;
+      border-color: transparent transparent transparent #ffffff;
+      margin-left: 3px;
+    }
+    .cta-btn {
+      display: block;
+      width: 100%;
+      padding: 16px 20px;
+      margin: 0 0 24px;
+      background: #0b74e5;
+      color: #ffffff;
+      text-decoration: none;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(11, 116, 229, 0.25);
+    }
+    .cta-btn:hover { background: #095fbd; }
+    article p { margin: 0 0 16px; }
+    article p.lead-bold { font-weight: 700; font-size: 19px; }
+    article ul { margin: 0 0 20px; padding-left: 22px; }
+    article li { margin-bottom: 10px; }
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #6b7280;
+      text-align: center;
+    }
+    .footer-links { margin-bottom: 12px; }
+    .footer-links a { color: #6b7280; margin: 0 10px; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top-label">ADVERTORIAL</div>
+
+    <h1>{{HEADLINE}}</h1>
+
+    <p class="subhead"><mark>{{SUBHEAD_HIGHLIGHT}}</mark></p>
+
+    <a class="teaser js-go" href="{{GO_URL}}" data-track="presell_cta_click" aria-label="{{CTA_PRIMARY}}">
+      <img src="{{HERO_IMAGE_URL}}" alt="{{HERO_IMAGE_ALT}}" width="660" height="370">
+      <!-- Remove .play-badge if linking to a text sales page instead of a VSL -->
+      <span class="play-badge"><span></span></span>
+    </a>
+
+    <a class="cta-btn js-go" href="{{GO_URL}}" data-track="presell_cta_click">{{CTA_PRIMARY}}</a>
+
+    <article>
+      <p class="lead-bold">{{OPENING_LINE}}</p>
+      <p>{{PARAGRAPH_1}}</p>
+      <p>{{PARAGRAPH_2}}</p>
+      <ul>
+        <li>{{BULLET_1}}</li>
+        <li>{{BULLET_2}}</li>
+        <li>{{BULLET_3}}</li>
+      </ul>
+      <p>{{CLOSING_TEASE}}</p>
+    </article>
+
+    <a class="cta-btn js-go" href="{{GO_URL}}" data-track="presell_cta_click">{{CTA_SECONDARY}}</a>
+
+    <footer>
+      <div class="footer-links">
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms</a>
+        <a href="/contact.html">Contact</a>
+      </div>
+      <p>Advertisement &amp; Affiliate Disclosure: We may earn a commission if you purchase through links on this page. Content is for informational purposes only and is not medical, legal, or financial advice.</p>
+      <p>This site is not part of Facebook or Meta Platforms, Inc., nor is it endorsed by Meta or the creator of {{PRODUCT_NAME}}.</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      if (!location.search) return;
+      var incoming = new URLSearchParams(location.search);
+      document.querySelectorAll("a.js-go").forEach(function (a) {
+        try {
+          var u = new URL(a.href, location.href);
+          incoming.forEach(function (v, k) {
+            if (!u.searchParams.has(k)) u.searchParams.set(k, v);
+          });
+          a.href = u.toString();
+        } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

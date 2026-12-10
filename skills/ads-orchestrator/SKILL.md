@@ -63,7 +63,7 @@ Rule: work that needs your judgement or the user's back-and-forth stays local; a
 | # | Step | Run with | Output | Needs |
 |---|---|---|---|---|
 | 0 | Offer and brief | Local, `scripts/new-product.sh` | Product folder; `<product>/brief.md` (offer, payout/price, traffic sources, target CPA, budget); `business.md` updated | — |
-| 1 | Funnel pages + SEO site | `ads-funnel-pages` (builds through `website-builder`) | Live pages with tracking; `<product>/funnel/funnel.md` | 0 |
+| 1 | Funnel pages + SEO site | Affiliate offers: `ads-affiliate-funnel-pages` (plain DR bridge + `go.`, no `website-builder`); own product / B2C / B2B / SEO: `ads-funnel-pages` (through `website-builder`) | Live pages with tracking; `<product>/funnel/funnel.md` | 0 |
 | 2 | Competitor research | `ads-affiliate-competitor-analysis`: affiliates running Meta ads to their own bridge pages for this offer or its rivals | `<product>/research/affiliate/funnels.md`: confirmed funnels, their angles and bridge pages; the angles to test | 0 (runs in parallel with 1) |
 | 3 | Creatives | [references/creatives.md](references/creatives.md) → `votrix tools media`, `ugc-clone-flow` | `<product>/creatives/<angle>/…`, `<product>/creatives/index.md` | 2; landing URLs from 1 |
 | 4 | Launch | The user, in their ad account (or `votrix tools integrations` where connected and approved) | Campaign IDs and final URLs in state | 1 tested, 3 approved |

@@ -77,7 +77,13 @@ Finds affiliates running Meta ads to their own bridge pages for ClickBank offers
 - **Install**: `npx skills add votrixai/votrix-marketing-skills --skill ads-affiliate-competitor-analysis`
 - **Details**: [Read the skill guide →](skills/ads-affiliate-competitor-analysis/README.md)
 
-#### [`ads-funnel-pages`](skills/ads-funnel-pages/README.md) — Presell, Go/Redirect, Opt-In & Landing Pages
+#### [`ads-affiliate-funnel-pages`](skills/ads-affiliate-funnel-pages/README.md) — Fast DR Affiliate Bridge Pages
+Builds plain, fast-loading (<25 KB), compliant affiliate bridge pages (Clean Guide or Classic Advertorial) and `go.` redirect hops without `website-builder` brand-site overhead: V1 article-first, `robots.txt` + `noindex`, `tid`/UTM passthrough, and automated 390px mobile QA (`scripts/qa_bridge.py`).
+
+- **Install**: `npx skills add votrixai/votrix-marketing-skills --skill ads-affiliate-funnel-pages ads-funnel-pages votrix-cli`
+- **Details**: [Read the skill guide →](skills/ads-affiliate-funnel-pages/README.md)
+
+#### [`ads-funnel-pages`](skills/ads-funnel-pages/README.md) — B2C, B2B, Own-Product & SEO Funnel Pages
 Plans the funnel's hosts and pages (presell on `en.`, noindex redirect on `go.`, opt-in on the root), builds each through `website-builder`, wires tracking with UTM/click-ID passthrough (Votrix tracking or an affiliate tracker), and tests the full click path.
 
 - **Install**: `npx skills add votrixai/votrix-marketing-skills --skill ads-funnel-pages`
@@ -152,6 +158,7 @@ votrix-marketing-skills/
     ├── website-scroll-story/          # Scroll-triggered native-video chapters
     ├── ads-orchestrator/              # Ads workflow and workspace templates
     ├── ads-affiliate-competitor-analysis/
+    ├── ads-affiliate-funnel-pages/
     ├── ads-funnel-pages/
     ├── seo-flow/                      # Context, topics, briefs and implementation
     ├── seo-tools/                     # Datasets, integrations and reports
