@@ -88,14 +88,27 @@ The top outbound link is usually the CTA. Then apply the table in SKILL.md → W
 
 If the page shows nothing about the product (a cooking blog, a news front page), it may be cloaked: mark unverifiable.
 
-`scripts/cb_check.py` does steps 3–4 for a list of URLs with Playwright, without a browser extension.
+`scripts/cb_check.py` does steps 3–4 for a list of URLs with Playwright, without a browser extension. With `--follow`, it also inspects `final` redirect URLs for `hopId=` / `hop=` / `affiliate=` and traces custom tracker click links (`/click`, `/go`, `/offers/`) plus flags JS postback CTAs (`__doPostBack` / button-only pages) so long-running media buyers are not misclassified as `none`.
 
-## 5. Rank
+For any high-priority candidate (running 20+ days or 3+ active ads) that still shows `js-cta-detected` or `none`, open it in headless Playwright, capture a `390×844` mobile screenshot, inspect rendered buttons/forms, and click one informational CTA (never submit personal data or enter checkout) to record the HTTP 302 / final vendor URL and compare the final offer title against the ad (catching tracker offer swaps).
 
-1. Active now and started 60+ days ago.
-2. Several ads, or several versions, from the same page or to the same bridge page.
-3. Sub-tracking in the CTA (`traffic_source`, `campaign`, `creative`, `ad`, `tid`): a working media-buying setup.
-4. Newer funnels (under 30 days) go below, marked as "testing".
+## 5. Score & Tier for V1 Testing (3-Filter Matrix)
+
+Never rank by days active alone. Combine three filters to separate offers you can actually profit on with a fresh Meta account from traps:
+
+1. **Longevity & Volume:** active 20–60+ days, multiple ads to one bridge (or Meta grouping multiple ads under one creative), and sub-tracking parameters (`tid`, `traffic_source`, `campaign`, `creative`, `ad`).
+2. **Front-End EPC Headroom:** compute break-even CPC at a 30% Bridge CTR (`public EPC × 0.30`). Compare against realistic US Meta CPC (`$0.50–$1.50`).
+   - Strong headroom: public EPC `>= $1.20` (break-even CPC `>= $0.36`, where a strong bridge beats public average).
+   - Tight / backend-dependent: public EPC `< $0.80` (e.g., `$0.74` → `$0.22`, `$0.19` → `$0.06`). Long-running funnels here usually monetize via email backends or private CPA bumps, not cold front-end clicks.
+3. **Meta Fresh-Account Safety:** inspect the winning competitors' domains and hooks.
+   - **Green (best for V1):** non-ingestible digital/audio offers, physical household goods, or mild wellness offers already running clean, disclosed buying-guide bridges (`Advertisement` label, neutral review domain, no cure claims).
+   - **Red (skip on fresh accounts):** offers whose long-running affiliates rely on lookalike official domains (`eng-us-<brand>.com`, `<brand>sale.com`) or high-risk medical/cure/weight-loss claims (prostate, tinnitus, aggressive fat loss).
+
+Assign every checked offer to one bucket in the report:
+- **Tier 1 (Launch V1 First):** passes longevity/volume + strong EPC headroom (or physical/zero-ban-risk backup) + clean compliant benchmark.
+- **Tier 2 (Secondary):** long-running but tighter EPC or requires careful angle framing.
+- **Skip on Fresh Accounts:** low front-end EPC math or lookalike/high-risk medical dependency.
+- **Too New (<20 days):** watch only; insufficient longevity signal.
 
 ## 6. Next Round
 
