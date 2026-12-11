@@ -51,3 +51,5 @@ Only after V1 (Clean Guide or Classic Advertorial) has live traffic data (`CPC`,
 - Never use "you" + personal medical attributes ("Do you suffer from diabetes/gum disease?"). Frame in third-person or daily-habit terms ("Why brushing alone still leaves morning breath…").
 - Never promise cures, regrowth, guaranteed weight loss, or guaranteed income.
 - Never fabricate doctors, news outlet logos, countdown timers, or unverified reviews.
+- Never display FDA or government-agency-style badges/logos on supplement or affiliate bridge pages.
+- Never build deceptive micro-quiz buttons where negative answers (e.g. "No, Not Needed") hard-redirect to a sales HopLink — Meta flags this as misleading functionality. Any quiz must be genuine interaction or use honest, clearly labeled CTA buttons.

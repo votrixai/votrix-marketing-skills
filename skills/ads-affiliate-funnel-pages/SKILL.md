@@ -2,8 +2,8 @@
 name: ads-affiliate-funnel-pages
 description: "Build fast, compliant, direct-response affiliate bridge pages (presell, advertorial, buying guide) and noindex redirect hops for paid traffic (Meta, TikTok, Native) sending clicks to ClickBank, BuyGoods, Digistore24 or similar affiliate offers. Deliberately decoupled from `website-builder`: plain static HTML/CSS (<25 KB), mobile-first (390px), zero animation frameworks, zero AI full-page design drafts, V1 article-first (video reserved for V2 split tests), robots.txt + noindex blocked from search, modeled on proven long-running competitor bridges from `ads-affiliate-competitor-analysis`. Reuses `ads-funnel-pages` tracking/go-page primitives and `votrix-cli` deploy. Use when building or modeling an affiliate bridge page, advertorial, presell, or go/redirect hop for paid affiliate traffic. Do NOT use for brand websites, B2B lead forms, Shopify/DTC stores, or SEO content sites — use `ads-funnel-pages` + `website-builder` instead."
 metadata:
-  version: "0.1.3"
-  updated: "2026-12-10"
+  version: "0.1.4"
+  updated: "2026-12-11"
 ---
 
 # Ads Affiliate Funnel Pages
@@ -28,10 +28,9 @@ npx skills add votrixai/votrix-marketing-skills --skill votrix-cli
 1. **You control only two things: the ad and the bridge/squeeze page.** The vendor's VSL / sales page closes the sale. Never turn the bridge into a full sales page or spoil the VSL's mechanism, price tiers, or reveal. Warm the visitor, answer immediate skepticism, and push the click.
 2. **V1 is always an article; video is for V2 split tests.** Ship a fast text + 1–2 image bridge first (editorial advertorial or disclosed buying guide). Do not add explainer videos in V1. Only build a video-teaser bridge when split-testing against a live V1 baseline.
 3. **Match the consensus layout, art style, AND core buyer pain points of the longest-running winners (never copy exact words).** Read `<product>/research/affiliate/funnels.md` (or `affiliate-research/funnels-master.json`) and inspect the 2–3 longest-running competitor ads and bridges for that offer (plus ad comments, reviews, or the vendor VSL for real buyer wording). When multiple long-running campaigns converge on a similar bridge/squeeze layout and pain angle, treat that as the proven low-friction pattern: closely match its **layout, pain-point-first opening, section pacing, and visual/art style** (color palette, typography weight, highlight treatment, CTA contrast, imagery style) to minimize friction and maximize Bridge CTR — while writing **100% original wording** (never copy exact copy), using original/newly sourced visuals, and keeping a clean neutral domain.
-4. **Zero SEO — double-block search engines.** Every bridge host and `go.` host ships both:
-   - `<meta name="robots" content="noindex, nofollow">` in `<head>`, and
-   - `robots.txt` (`User-agent: *\nDisallow: /`) from [templates/robots.txt](templates/robots.txt).
-   Never run keyword research or SEO passes on affiliate bridge pages.
+4. **Zero SEO & strict domain isolation.**
+   - Use **one dedicated domain per offer** (do not stack unrelated offers as paths under the same domain), do not share the same Meta Pixel or GA ID across unrelated offers, and prefer wildcard SSL (`*.domain.com`) so `crt.sh` certificate logs do not expose subdomains.
+   - Every bridge host and `go.` host ships both `<meta name="robots" content="noindex, nofollow">` in `<head>` AND `robots.txt` (`User-agent: *\nDisallow: /`) from [templates/robots.txt](templates/robots.txt). Never run keyword research or SEO passes on affiliate bridge pages.
 5. **One ad angle = one bridge above-the-fold.** Keep the page skeleton reusable across variants; swap the headline, subheadline, and hero image so the first screen reads like the exact next sentence after the ad.
 6. **Own the asset when possible.** Include a lightweight, non-blocking email opt-in (below the fold or on a squeeze variant) and your own Meta Pixel on the bridge, since affiliate networks do not share buyer contact data.
 
@@ -66,7 +65,7 @@ Skip `gpt-image-2.6` full-page design mockups. At most 1–2 lightweight WebP im
    - **Speed & weight:** Static HTML `< 25 KB`, zero GSAP/Lenis/heavy animation libraries, compressed WebP images.
    - **Single conversion goal:** No top nav menu, no distracting outbound links; every CTA routes to `go.` or the tracker.
    - **Parameter passthrough:** `?utm_source=meta&utm_content=qa_test&tid=qa123` survives on CTA links and through `go/index.html` to the final target URL.
-   - **Compliance:** Top `Advertisement`/`Advertorial` label, affiliate & non-medical/financial footer disclaimers, working Privacy/Terms/Contact pages, zero cure/disease/guaranteed-result claims, identical content for bots and humans (no cloaking).
+   - **Compliance:** Top `Advertisement`/`Advertorial` label, affiliate & non-medical/financial footer disclaimers, working Privacy/Terms/Contact pages, zero cure/disease/guaranteed-result claims, **no FDA/government-style badges or logos**, **no deceptive quiz/button CTAs** (e.g. a "No, Not Needed" option hard-redirecting to a sales HopLink), and identical content for bots and humans (no cloaking).
    - **Search blocked:** `<meta name="robots" content="noindex, nofollow">` present AND `/robots.txt` returns `Disallow: /` on both bridge and `go.` hosts.
 6. **Deploy & test live:** deploy with `votrix tools site deploy` (quote any paid credits first if applicable), verify events arrive via `votrix tools site track events`, and log the live URLs in `<product>/state.json` and `workspace/log.md`.
 
