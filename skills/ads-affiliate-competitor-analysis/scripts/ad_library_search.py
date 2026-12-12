@@ -35,8 +35,11 @@ EXTRACT = r"""() => {
     let link = '';
     if (a) { try { link = new URL(a.href).searchParams.get('u') || ''; } catch (e) {} }
     const L = t.split('\n').filter(x => x.trim()), i = L.indexOf('Sponsored');
+    const lowImp = /Low impression count|Impressions:\s*<\s*100/i.test(t);
+    const grp = t.match(/(\d+)\s+ads?\s+use this creative and text/i);
     out.push({ id, start: (t.match(/Started running on ([^\n]+)/) || [])[1] || '',
                page: i > 0 ? L[i - 1] : '', status: (t.match(/\b(Active|Inactive)\b/) || [])[1] || '',
+               low_impression: lowImp, creative_ads: grp ? parseInt(grp[1], 10) : 1,
                text: (L[i + 1] || '').slice(0, 160), link });
   }
   return out;
@@ -89,6 +92,7 @@ def main():
     ap.add_argument("--vendor-domain", action="append", default=[], help="the offer's own domain(s)")
     ap.add_argument("--country", default="US")
     ap.add_argument("--all", action="store_true", help="include inactive ads")
+    ap.add_argument("--include-low-impressions", action="store_true", help="keep <100 impression ads as candidates")
     ap.add_argument("--max-scrolls", type=int, default=15)
     ap.add_argument("--out", default="ads.json")
     a = ap.parse_args()
@@ -107,7 +111,10 @@ def main():
                 print(f"{phrase}: failed: {str(e).splitlines()[0][:160]}", file=sys.stderr)
                 continue
             for ad in ads:
-                ad.update(phrase=phrase, search_url=url, kind=classify(ad["link"], vendors),
+                kind = classify(ad["link"], vendors)
+                if kind == "candidate" and ad.get("low_impression") and not a.include_low_impressions:
+                    kind = "low-impression"
+                ad.update(phrase=phrase, search_url=url, kind=kind,
                           library_url=f"https://www.facebook.com/ads/library/?id={ad['id']}")
             rows += ads
             kinds = {}
@@ -125,7 +132,8 @@ def main():
             key = u.netloc + u.path
             if key not in seen:
                 seen.add(key)
-                print(f"candidate  {r['link'][:150]}  ({r['page']}, {r['start']}, {r['library_url']})")
+                grp = f", {r['creative_ads']} ads" if r.get("creative_ads", 1) > 1 else ""
+                print(f"candidate  {r['link'][:150]}  ({r['page']}, {r['start']}{grp}, {r['library_url']})")
     print(f"{len(rows)} ads → {a.out}")
 
 

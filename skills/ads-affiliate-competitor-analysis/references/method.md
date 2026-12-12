@@ -96,7 +96,7 @@ For any high-priority candidate (running 20+ days or 3+ active ads) that still s
 
 Never rank by days active alone. Combine three filters to separate offers you can actually profit on with a fresh Meta account from traps:
 
-1. **Longevity & Volume:** active 20–60+ days, multiple ads to one bridge (or Meta grouping multiple ads under one creative), and sub-tracking parameters (`tid`, `traffic_source`, `campaign`, `creative`, `ad`).
+1. **Longevity & Volume (filter out `<100` impression zombies):** active 20–60+ days with **no `Low impression count` / `Impressions: <100` label** (`ad_library_search.py` now excludes `<100`-impression ads by default and records `creative_ads` for Meta's `N ads use this creative and text` grouping), multiple ads to one bridge, and sub-tracking parameters (`tid`, `traffic_source`, `campaign`, `creative`, `ad`).
 2. **Front-End EPC Headroom:** compute break-even CPC at a 30% Bridge CTR (`public EPC × 0.30`). Compare against realistic US Meta CPC (`$0.50–$1.50`).
    - Strong headroom: public EPC `>= $1.20` (break-even CPC `>= $0.36`, where a strong bridge beats public average).
    - Tight / backend-dependent: public EPC `< $0.80` (e.g., `$0.74` → `$0.22`, `$0.19` → `$0.06`). Long-running funnels here usually monetize via email backends or private CPA bumps, not cold front-end clicks.
