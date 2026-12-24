@@ -63,6 +63,24 @@ npx skills add votrixai/votrix-marketing-skills --skill website-scroll-story
 
 ---
 
+### Social Commerce
+
+Start with [`product-video-marketing-orchestrator`](skills/product-video-marketing-orchestrator/SKILL.md) for a multi-stage brief. Run a specialist directly when you already have a dataset, chosen reference or published results.
+
+| Skill | What it delivers |
+|---|---|
+| [`product-video-discovery`](skills/product-video-discovery/SKILL.md) | Comparable TikTok and Instagram candidate batches with product ideas and source links. |
+| [`product-video-eval`](skills/product-video-eval/SKILL.md) | Offline Python shortlists, comment and sales evidence, separate product and story recommendations, post-launch measurement. |
+| [`product-video-remix`](skills/product-video-remix/SKILL.md) | Timed hook breakdown, motion reference preparation, original product video adaptations and edit checks. |
+
+Install the coordinator and its three companions together.
+
+```bash
+npx skills add votrixai/votrix-marketing-skills --skill product-video-marketing-orchestrator product-video-discovery product-video-eval product-video-remix
+```
+
+---
+
 ### Ads & Funnels
 
 #### [`ads-orchestrator`](skills/ads-orchestrator/README.md) — End-to-End Paid-Ads Funnel
@@ -156,6 +174,10 @@ votrix-marketing-skills/
     ├── votrix-cli/                    # CLI foundation and per-command guides
     ├── website-builder/               # Local website build, checks and deployment
     ├── website-scroll-story/          # Scroll-triggered native-video chapters
+    ├── product-video-marketing-orchestrator/  # Multi-stage product video briefs
+    ├── product-video-discovery/       # Product and reference sourcing
+    ├── product-video-eval/            # Shortlisting and outcome measurement
+    ├── product-video-remix/           # Story adaptation and production
     ├── ads-orchestrator/              # Ads workflow and workspace templates
     ├── ads-affiliate-competitor-analysis/
     ├── ads-affiliate-funnel-pages/

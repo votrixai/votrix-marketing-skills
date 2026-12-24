@@ -4,6 +4,10 @@ Current versions of all skills in `votrix-marketing-skills`. Agents can compare 
 
 | Skill | Version | Updated | Latest Change |
 |---|---|---|---|
+| [`product-video-marketing-orchestrator`](skills/product-video-marketing-orchestrator/) | `0.1.0` | 2026-12-24 | Coordinates discovery, evaluation and production with optional entry points and post-launch feedback. |
+| [`product-video-discovery`](skills/product-video-discovery/) | `0.1.0` | 2026-12-24 | Collects comparable batches and records search context and public sources. |
+| [`product-video-eval`](skills/product-video-eval/) | `0.1.0` | 2026-12-24 | Owns the offline shortlist script, commercial review and performance measurement. Sales attribution requires separate data. |
+| [`product-video-remix`](skills/product-video-remix/) | `0.2.0` | 2026-12-24 | Focuses on reference breakdown, production and QA. Candidate ranking moved to product-video-eval. |
 | [`ads-orchestrator`](skills/ads-orchestrator/) | `0.1.1` | 2026-12-06 | New: end-to-end ads funnel (competitor research via ads-affiliate-competitor-analysis, creatives, launch, KPI with Meta Ads account rules, email) |
 | [`ads-affiliate-competitor-analysis`](skills/ads-affiliate-competitor-analysis/) | `0.2.2` | 2026-12-12 | Added `scripts/page_audit.py` to verify Facebook Page creation age (>=6m) + total active ad volume (>=10) + per-card non-low-impression ratio; filters `<100` impression zombies & throwaway pages |
 | [`ads-affiliate-funnel-pages`](skills/ads-affiliate-funnel-pages/) | `0.1.4` | 2026-12-11 | Added strict offer-level domain/Pixel/GA isolation + wildcard SSL, and explicit bans on deceptive quiz CTAs and FDA-style badges |
