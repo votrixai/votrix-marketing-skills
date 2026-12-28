@@ -29,6 +29,45 @@ Report coverage and the funnel counts. If both ranking metrics are absent, inspe
 
 **Worked example.** A historical 12-post TikTok search produced 9 eligible shorts, 4 unique shortlisted posts and 2 appearing on both lists. A rain suit recorded 95,881 shares across 2,838,703 views, or 33.78 shares per thousand. Its 11,854 saves gave only 4.18 per thousand. The strongest story candidate was the rain suit. Two separate dog flotation vest clips appeared on both lists. Check ownership, shared footage, SKU and verified performance before treating those as independent demand. The ranking is a retrospective screen, not a sales result.
 
+## Audience check
+
+Use the intended buyer from the brief. For audience-led picks, check the entire eligible pool, including videos outside the share/save leaders. A creator can have mostly female followers while a single breakout attracts mostly male viewers.
+
+### Inputs and priority
+
+Add aggregate observations to each post. The following fictional example deliberately gives conflicting signals.
+
+```json
+[{"id":"p1","duration":14,"views":80000,"shares":540,"saves":820,"audience":[
+  {"scope":"followers","method":"estimate","source":"sample creator report","as_of":"2026-12-20","percent":{"women":85,"age_18_34":62,"US":40}},
+  {"scope":"post_viewers","method":"first_party","source":"sample post insights","as_of":"2026-12-21","percent":{"women":27,"age_18_34":null,"US":42}}
+]}]
+```
+
+- Use 0–100 percentages and consistent keys. Preserve the reporting window, collection date and sampling limitations with the source. Compare the same platform and traffic type. Today's followers cannot establish an earlier video's audience.
+- Prefer `post_viewers`, then `account_viewers`, then `followers`. Within one population use `first_party` before `estimate`, then input order. Put the latest comparable report first. The helper considers observations with a source, date and at least one requested percentage. Unknown provenance or unsupported populations cannot establish fit.
+- Only first-party viewers of the exact post count as `post_report`. All other qualifying observations are `proxy`. Surface disagreement and report the population beside each percentage. Never infer gender or age from names, avatars or comment text. Keep buyers, viewers, followers and engaged users separate.
+- Never multiply independent gender, age and region percentages to infer their intersection. Only combine disjoint age bands covering the exact range within one report. Leave gaps unknown. If the brief needs a joint percentage, require a directly reported joint field.
+
+### Trial settings for a US women's fashion cold start
+
+```bash
+python3 scripts/shortlist.py posts.json --platform tiktok --max-seconds 45 --audience women=70:80
+```
+
+`--audience KEY=MIN[:PREFERRED]` is optional and repeatable. Use thresholds supplied by the brief for other projects. Review `audience_review.ids` and counts before selecting references. Look up each ID in `shortlist` or `other_eligible` for `audience_fit.basis` and ordered evidence. The original spread lists remain available. With no audience flags the output stays unchanged.
+
+| Tier | How to use it |
+|---|---|
+| preferred | All minimums and any stated preferences met. In the example experiment, at least 80% women. |
+| meets_minimum | All minimums met without reaching a stated preference, or only minimums specified. Here, 70% to under 80%. |
+| unknown | Missing or partial evidence. Keep in a separate test pool. Report the missing fields. |
+| below_minimum | At least one observed share misses its floor. Keep as a comparison or creative reference. The example post lands here at 27% despite its estimated 85% female followers. |
+
+One observation supplies the decision. If it covers only some targets, never fill the rest from another population. Within each tier the helper lists direct reports first, then uses existing spread ranks, views and ID for review order. Keep proxy-supported candidates provisional. For similar evidence, favor stronger US and 18–34 representation. Add further numeric floors only when justified by the brief.
+
+For this experiment, prioritize the first 20 visible posts and breakouts at least 10× the median of prior comparable posts. Flag incomplete histories, tiny baselines and follow-up performance. Review the first three seconds for a clear styling or product decision and compare it with the actual reveal. Check for spontaneous product questions (trial signal of 10% or more, always report count and denominator). A small sample or a high inquiry rate cannot establish viewer gender. Treat these thresholds as hypotheses to recalibrate using first-party post insights, saves, inquiries and attributable follows in matched windows.
+
 ## Validate only promising candidates
 
 1. **Creator.** Where possible, pull 20–30 other recent posts of comparable age and format. Exclude the target and mismatched reposts, flag pins and ads, and give the actual sample size. A zero or missing median yields an unknown outlier ratio. Do not estimate the baseline from search winners.

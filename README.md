@@ -63,20 +63,22 @@ npx skills add votrixai/votrix-marketing-skills --skill website-scroll-story
 
 ---
 
-### Social Commerce
+### Social Commerce and Creator Growth
 
-Start with [`product-video-marketing-orchestrator`](skills/product-video-marketing-orchestrator/SKILL.md) for a multi-stage brief. Run a specialist directly when you already have a dataset, chosen reference or published results.
+Choose the coordinator by what the audience should return for. Run a specialist directly for a narrower request.
 
-| Skill | What it delivers |
-|---|---|
-| [`product-video-discovery`](skills/product-video-discovery/SKILL.md) | Comparable TikTok and Instagram candidate batches with product ideas and source links. |
-| [`product-video-eval`](skills/product-video-eval/SKILL.md) | Offline Python shortlists, comment and sales evidence, separate product and story recommendations, post-launch measurement. |
-| [`product-video-remix`](skills/product-video-remix/SKILL.md) | Timed hook breakdown, motion reference preparation, original product video adaptations and edit checks. |
+| Goal | Coordinator | Find references | Evaluate |
+|---|---|---|---|
+| Grow a recurring creator or persona, e.g. Paloma Vega | [`influencer-video-marketing-orchestrator`](skills/influencer-video-marketing-orchestrator/SKILL.md) | [`influencer-video-discovery`](skills/influencer-video-discovery/SKILL.md) | [`influencer-video-eval`](skills/influencer-video-eval/SKILL.md) |
+| Test products, offers and sales, e.g. Pawket Finds | [`product-video-marketing-orchestrator`](skills/product-video-marketing-orchestrator/SKILL.md) | [`product-video-discovery`](skills/product-video-discovery/SKILL.md) | [`product-video-eval`](skills/product-video-eval/SKILL.md) |
 
-Install the coordinator and its three companions together.
+Both routes use [`video-audience-analysis`](skills/video-audience-analysis/SKILL.md) for audience evidence and comment intent, and [`video-remix`](skills/video-remix/SKILL.md) for a chosen reference, timed breakdown, prompt or reshoot. The creator screen uses prior post histories. The product screen ranks comparable shorts by sharing and saving and evaluates commercial evidence separately.
+
+Install either route with both shared skills. The Python 3 helpers work offline. Keep `video-audience-analysis` alongside the evaluation skills to enable `--audience`.
 
 ```bash
-npx skills add votrixai/votrix-marketing-skills --skill product-video-marketing-orchestrator product-video-discovery product-video-eval product-video-remix
+npx skills add votrixai/votrix-marketing-skills --skill influencer-video-marketing-orchestrator influencer-video-discovery influencer-video-eval video-audience-analysis video-remix
+npx skills add votrixai/votrix-marketing-skills --skill product-video-marketing-orchestrator product-video-discovery product-video-eval video-audience-analysis video-remix
 ```
 
 ---
@@ -174,10 +176,14 @@ votrix-marketing-skills/
     ├── votrix-cli/                    # CLI foundation and per-command guides
     ├── website-builder/               # Local website build, checks and deployment
     ├── website-scroll-story/          # Scroll-triggered native-video chapters
+    ├── influencer-video-marketing-orchestrator/  # Creator growth campaigns
+    ├── influencer-video-discovery/    # Creator and early post research
+    ├── influencer-video-eval/         # Breakouts and follow yield
+    ├── video-audience-analysis/       # Demographics and comment intent
     ├── product-video-marketing-orchestrator/  # Multi-stage product video briefs
     ├── product-video-discovery/       # Product and reference sourcing
     ├── product-video-eval/            # Shortlisting and outcome measurement
-    ├── product-video-remix/           # Story adaptation and production
+    ├── video-remix/                   # Product and creator video production
     ├── ads-orchestrator/              # Ads workflow and workspace templates
     ├── ads-affiliate-competitor-analysis/
     ├── ads-affiliate-funnel-pages/

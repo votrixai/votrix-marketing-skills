@@ -1,4 +1,4 @@
-# From reference to an original product short
+# From reference to an original short
 
 ## Map the beats
 
@@ -27,6 +27,8 @@ The first trial opened on the dog already dressed. It gave the answer before cre
 
 ## Guide the model
 
+For a full-color reference with a recurring presenter, use the [two-part Muse Video 2 reshoot example](muse-video-2-reshoot.md). If the brief requires the original full-color video, keep it in the video input and get approval before switching to a motion guide.
+
 Use a reference the user can use with the chosen provider. A direct clip can preserve too much visual identity. A motion guide can help when timing matters more than appearance. An original blocking clip or timed storyboard can substitute if the source cannot be supplied to the model. Describe the actual input method accurately.
 
 For a permitted vertical clip, this optional FFmpeg example recreates the edge-guide approach. Use a clean source without overlaid captions when possible. Inspect the guide for lost gestures or retained lettering. Keep the original untouched.
@@ -39,7 +41,7 @@ ffmpeg -n -i reference.mp4 -map 0:v:0 -an \
 
 With Votrix, check `votrix tools media list` and `votrix tools media explore <model> --mode <mode>` for supported inputs, duration, aspect ratio and cost. With another requested provider use its live schema. Verify the actual video-reference field before submission. If unsupported, disclose that limitation before changing the reference method. The trial used Muse Video 2.0 in generate mode, one silent motion reference, a 15 s vertical output and no separate face images. Text recasting is a reasonable first attempt for a disposable character. A fixed identity or exact SKU may need additional references.
 
-### Example production prompt
+### Dog rain suit motion guide prompt
 
 ```text
 Create a full-color believable handheld phone video. Use the motion guide for timing, gestures and edit points. Recast the shopper as a curly-haired woman in burgundy and the dog as a ginger-and-white corgi. Natural indoor lighting and everyday textures. Keep the verified garment consistent throughout.
@@ -53,7 +55,7 @@ Silent clean picture. No added titles or interface graphics.
 
 ## Edit and verify
 
-1. Compare matching timestamps for reaction, object release, pointing direction, reveal scale, product continuity, leg count, closure, fit and payoff. Watch the motion around every cut. Fix repeated unboxing, blurred caption remnants, visual artifacts or dead air before paying for another full generation.
+1. Compare the opening, reaction, reveal and payoff at matching timestamps. For recurring presenters, check facial features, proportions, voice and wardrobe through cuts and turns. For the rain suit, check object release, pointing direction, product continuity, leg count, closure and fit. Watch the motion around every cut. Fix repeated unboxing, blurred caption remnants, visual artifacts or dead air before paying for another full generation.
 2. Add audience-language captions in post. Example beats are “When a dog mom sees THIS…”, “A raincoat for all FOUR little legs”, and a single truthful next action. Keep captions off the eyes, product and platform controls. Only offer a keyword-to-link flow when fulfillment is available.
 3. If audio is in scope, derive the mood, instrumentation and accent timing. Use an authorized track or make an original instrumental with Sound. In the example, buoyant disco with brass and bass builds through the reaction, leaves a brief space for cup impact, hits the reveal near 3.5 seconds and lifts the final walk. Layer footsteps, fabric, splash and a short closing sound where useful. Lower music briefly around key effects. Listen to the mixed export through the end.
 4. Verify duration, dimensions, audio, caption readability and playback. Keep the clean render and edit separate. Record the tested variable, source, prompt, model, actual inputs, quote, job ID, cut changes and unresolved issues in the project work area. Avoid putting private links, customer media or run data in the skill repository.

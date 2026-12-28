@@ -3,6 +3,7 @@
 import argparse
 import json
 import math
+import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -67,9 +68,36 @@ def normalize(row, platform):
     return item
 
 
-def shortlist(data, platform, minimum, seconds, top):
+def audience_tools():
+    directory = Path(__file__).resolve().parents[2] / "video-audience-analysis" / "scripts"
+    if not (directory / "audience.py").is_file():
+        raise ValueError("Install video-audience-analysis alongside product-video-eval for --audience.")
+    if str(directory) not in sys.path:
+        sys.path.insert(0, str(directory))
+    import audience
+    return audience
+
+
+def audience_review(pool, targets):
+    # Include even low-volume engagement and missing counters in the audience review.
+    groups = {key: [] for key in ("preferred", "meets_minimum", "unknown", "below_minimum")}
+    for post in pool:
+        groups[post["audience_fit"]["tier"]].append(post)
+
+    def order(post):
+        fit = post["audience_fit"]
+        return (fit["basis"] != "post_report", post.get("shares_rank", math.inf),
+                post.get("saves_rank", math.inf), -post["views"], post["id"])
+
+    return {"targets": targets, "counts": {k: len(v) for k, v in groups.items()},
+            "ids": {k: [p["id"] for p in sorted(v, key=order)] for k, v in groups.items()}}
+
+
+def shortlist(data, platform, minimum, seconds, top, targets=None):
     if not isinstance(data, list) or not all(isinstance(r, dict) for r in data):
         raise ValueError("Expected a JSON array of posts.")
+    if targets:
+        audience_fit = audience_tools().audience_fit
     seen, pool, excluded = set(), [], []
     for i, row in enumerate(data, 1):
         post = normalize(row, platform)
@@ -88,6 +116,8 @@ def shortlist(data, platform, minimum, seconds, top):
                 reason = "low_views"
             else:
                 post["lists"] = []
+                if targets:
+                    post["audience_fit"] = audience_fit(row, targets)
                 pool.append(post)
                 continue
         excluded.append({"row": i, "id": key, "reason": reason})
@@ -101,6 +131,7 @@ def shortlist(data, platform, minimum, seconds, top):
         for rank, post in enumerate(ranked[:top], 1):
             post["lists"].append(metric)
             post[metric + "_rank"] = rank
+    review = audience_review(pool, targets) if targets else None
     for p in pool:
         for field in list(p):
             if field.endswith("_per_1k") and p[field] is not None:
@@ -116,6 +147,7 @@ def shortlist(data, platform, minimum, seconds, top):
                             key=lambda p: (p.get("shares_rank", top + 1), p.get("saves_rank", top + 1))),
         "other_eligible": [p for p in pool if not p["lists"]],
         "excluded": excluded,
+        **({"audience_review": review} if review else {}),
     }
 
 
@@ -126,12 +158,15 @@ def main():
     parser.add_argument("--min-views", type=int, default=10000)
     parser.add_argument("--max-seconds", type=float, default=20)
     parser.add_argument("--top", type=int, default=3)
+    parser.add_argument("--audience", action="append", default=[], metavar="KEY=MIN[:PREFERRED]",
+                        help="Review all eligible posts by audience percentage. Repeat for multiple criteria.")
     args = parser.parse_args()
     if args.min_views < 0 or args.top < 1 or not number(args.max_seconds):
         parser.error("Use nonnegative minimum views and positive duration and list size.")
     try:
         data = json.loads(args.posts.read_text(encoding="utf-8-sig"))
-        result = shortlist(data, args.platform, args.min_views, args.max_seconds, args.top)
+        result = shortlist(data, args.platform, args.min_views, args.max_seconds, args.top,
+                           audience_tools().audience_targets(args.audience) if args.audience else None)
         print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
